@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1080"
+     height="1350"
+     viewBox="0 0 1080 1350"
+     preserveAspectRatio="xMidYMid meet"
+     style="width:100%;height:auto;max-width:1080px;display:block;margin:0 auto;">
+<defs>
+  <linearGradient id="pmDesk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#b07a45"/>
+    <stop offset="1" stop-color="#7d4f28"/>
+  </linearGradient>
+  <pattern id="pmRules" x="0" y="120" width="1080" height="40" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="39.5" x2="1080" y2="39.5" stroke="#cfe0f0" stroke-width="1.4"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="1080" height="1350" fill="url(#pmDesk)"/>
+<path d="M0 420 C 300 380, 700 470, 1080 410" fill="none" stroke="#3a2411" stroke-width="3" opacity=".12"/>
+<path d="M0 980 C 350 940, 720 1030, 1080 960" fill="none" stroke="#3a2411" stroke-width="3" opacity=".12"/>
+<rect x="40" y="38" width="1012" height="1290" fill="#3a2411" opacity=".18"/>
+<rect x="34" y="30" width="1012" height="1290" fill="#fffdf7"/>
+<rect x="67" y="120" width="946" height="1152" fill="url(#pmRules)"/>
+<rect x="67" y="64" width="946" height="1222" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+
+<defs>
+  <linearGradient id="ilPanel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#dff1f7"/>
+    <stop offset="1" stop-color="#ffffff"/>
+  </linearGradient>
+</defs>
+
+<!-- Shadows -->
+<rect x="109" y="128" width="870" height="728" rx="16" fill="#22303f" opacity=".12"/>
+<rect x="129" y="888" width="830" height="362" rx="20" fill="#22303f" opacity=".18"/>
+
+<!-- Info card -->
+<rect x="105" y="122" width="870" height="728" rx="16" fill="#eaf2fb" stroke="#9db9d6" stroke-width="2"/>
+<rect x="961" y="138" width="6" height="696" rx="3" fill="#2f7fb5"/>
+
+<!-- Card icon: cloud -->
+<g transform="translate(150 626)">
+  <path d="M14 44 Q4 44 4 35 Q4 26 14 26 Q16 14 28 14 Q40 14 42 26 Q52 26 52 35 Q52 44 42 44 Z" fill="#ffffff" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M18 34 Q20 28 26 28" fill="none" stroke="#8fc9f2" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+
+<!-- Card icon: chip -->
+<g transform="translate(222 620)">
+  <line x1="20" y1="4" x2="20" y2="12" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="28" y1="4" x2="28" y2="12" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="36" y1="4" x2="36" y2="12" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="20" y1="44" x2="20" y2="52" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="28" y1="44" x2="28" y2="52" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="36" y1="44" x2="36" y2="52" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="4" y1="20" x2="12" y2="20" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="4" y1="28" x2="12" y2="28" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="4" y1="36" x2="12" y2="36" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="44" y1="20" x2="52" y2="20" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="44" y1="28" x2="52" y2="28" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="44" y1="36" x2="52" y2="36" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="12" y="12" width="32" height="32" rx="4" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="21" y="21" width="14" height="14" rx="2" fill="#8fc9f2" stroke="#22303f" stroke-width="2.5"/>
+</g>
+
+<!-- Card icon: star -->
+<g transform="translate(800 788)">
+  <polygon points="28,2 34.5,19.1 52.7,20 38.5,31.4 43.3,49 28,39 12.7,49 17.5,31.4 3.3,20 21.5,19.1" fill="#ffd24a" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+</g>
+
+<!-- Card icon: open book -->
+<g transform="translate(870 784)">
+  <path d="M32 16 Q20 8 4 12 L4 52 Q20 48 32 56 Z" fill="#ffffff" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M32 16 Q44 8 60 12 L60 52 Q44 48 32 56 Z" fill="#dff1f7" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="10" y1="22" x2="26" y2="24" stroke="#8fc9f2" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="10" y1="32" x2="26" y2="34" stroke="#8fc9f2" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="38" y1="24" x2="54" y2="22" stroke="#2f7fb5" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="38" y1="34" x2="54" y2="32" stroke="#2f7fb5" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+
+<!-- Memory illustration panel -->
+<rect x="125" y="882" width="830" height="368" rx="20" fill="url(#ilPanel)" stroke="#22303f" stroke-width="2.5"/>
+
+<!-- Ground -->
+<rect x="145" y="1220" width="790" height="10" rx="5" fill="#a9dcbe" stroke="#22303f" stroke-width="2.5"/>
+
+<!-- Cloud outline above the data center -->
+<path d="M235 972 Q205 972 205 950 Q205 928 232 928 Q240 902 275 902 Q302 898 318 916 Q338 896 372 904 Q402 912 404 932 Q434 932 436 952 Q436 972 410 972 Z" fill="#ffffff" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M240 944 Q244 930 260 928" fill="none" stroke="#8fc9f2" stroke-width="2.5" stroke-linecap="round"/>
+
+<!-- Data center building -->
+<rect x="169" y="996" width="340" height="224" fill="#22303f" opacity=".18"/>
+<rect x="165" y="990" width="340" height="230" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+<rect x="155" y="980" width="360" height="14" rx="3" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5"/>
+<rect x="183" y="1008" width="304" height="200" fill="#dff1f7" stroke="#22303f" stroke-width="2.5"/>
+
+<!-- Storage: stacked disks -->
+<g>
+  <rect x="208" y="1050" width="64" height="100" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5"/>
+  <ellipse cx="240" cy="1150" rx="32" ry="10" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="209" y="1138" width="62" height="12" fill="#2f7fb5"/>
+  <path d="M208 1083 Q240 1096 272 1083" fill="none" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M208 1116 Q240 1129 272 1116" fill="none" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="240" cy="1050" rx="32" ry="10" fill="#8fc9f2" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="258" cy="1072" r="3" fill="#4fc3e8"/>
+  <circle cx="258" cy="1105" r="3" fill="#a9dcbe"/>
+  <circle cx="258" cy="1138" r="3" fill="#4fc3e8"/>
+</g>
+
+<!-- Processing: chip -->
+<g>
+  <line x1="323" y1="1072" x2="323" y2="1082" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="335" y1="1072" x2="335" y2="1082" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="347" y1="1072" x2="347" y2="1082" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="323" y1="1138" x2="323" y2="1148" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="335" y1="1138" x2="335" y2="1148" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="347" y1="1138" x2="347" y2="1148" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="297" y1="1098" x2="307" y2="1098" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="297" y1="1110" x2="307" y2="1110" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="297" y1="1122" x2="307" y2="1122" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="363" y1="1098" x2="373" y2="1098" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="363" y1="1110" x2="373" y2="1110" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="363" y1="1122" x2="373" y2="1122" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="307" y="1082" width="56" height="56" rx="6" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="322" y="1097" width="26" height="26" rx="3" fill="#4fc3e8" stroke="#22303f" stroke-width="2.5"/>
+</g>
+
+<!-- Software: app window -->
+<g>
+  <rect x="395" y="1060" width="76" height="90" rx="6" fill="#ffffff" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="396" y="1061" width="74" height="14" fill="#17457f"/>
+  <circle cx="404" cy="1068" r="2.5" fill="#ffffff"/>
+  <circle cx="412" cy="1068" r="2.5" fill="#ffffff"/>
+  <path d="M405 1084h16v16h-16z m22 0h16v16h-16z m22 0h16v16h-16z M405 1108h16v16h-16z m22 0h16v16h-16z m22 0h16v16h-16z" fill="#4fc3e8"/>
+  <rect x="405" y="1132" width="56" height="8" rx="4" fill="#a9dcbe"/>
+</g>
+
+<!-- Status lights -->
+<circle cx="215" cy="1185" r="4" fill="#2e7d32"/>
+<circle cx="235" cy="1185" r="4" fill="#4fc3e8"/>
+<circle cx="255" cy="1185" r="4" fill="#a9dcbe"/>
+<circle cx="315" cy="1185" r="4" fill="#4fc3e8"/>
+<circle cx="335" cy="1185" r="4" fill="#2e7d32"/>
+<circle cx="355" cy="1185" r="4" fill="#4fc3e8"/>
+<circle cx="413" cy="1185" r="4" fill="#a9dcbe"/>
+<circle cx="433" cy="1185" r="4" fill="#2e7d32"/>
+<circle cx="453" cy="1185" r="4" fill="#4fc3e8"/>
+
+<!-- Connection line: laptop to data center -->
+<path d="M778 1130 C 730 1030, 570 1030, 507 1080" fill="none" stroke="#17457f" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="700" cy="1062" r="6" fill="#4fc3e8" stroke="#22303f" stroke-width="2.5"/>
+<circle cx="640" cy="1053" r="6" fill="#4fc3e8" stroke="#22303f" stroke-width="2.5"/>
+<circle cx="575" cy="1060" r="6" fill="#4fc3e8" stroke="#22303f" stroke-width="2.5"/>
+
+<!-- Usage meter: pay for what you use -->
+<g>
+  <path d="M584 1154 A50 50 0 0 1 684 1154 Z" fill="#22303f" opacity=".18"/>
+  <path d="M580 1150 A50 50 0 0 1 680 1150 Z" fill="#ffffff" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M592 1146 A38 38 0 0 1 611 1117" fill="none" stroke="#a9dcbe" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M618 1113 A38 38 0 0 1 642 1113" fill="none" stroke="#ffd24a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M649 1117 A38 38 0 0 1 668 1146" fill="none" stroke="#c96a1b" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="630" y1="1150" x2="652" y2="1122" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="630" cy="1150" r="6" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="574" y="1150" width="112" height="22" rx="4" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+  <ellipse cx="610" cy="1206" rx="18" ry="6" fill="#ffd24a" stroke="#22303f" stroke-width="2.5"/>
+  <ellipse cx="610" cy="1198" rx="18" ry="6" fill="#ffd24a" stroke="#22303f" stroke-width="2.5"/>
+  <ellipse cx="650" cy="1206" rx="18" ry="6" fill="#ffd24a" stroke="#22303f" stroke-width="2.5"/>
+</g>
+
+<!-- Desk and laptop -->
+<g>
+  <rect x="762" y="1192" width="8" height="28" fill="#7d4f28" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="910" y="1192" width="8" height="28" fill="#7d4f28" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="750" y="1180" width="180" height="12" rx="4" fill="#b07a45" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="784" y="1096" width="120" height="80" rx="6" fill="#22303f" opacity=".18"/>
+  <rect x="780" y="1090" width="120" height="80" rx="6" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="788" y="1098" width="104" height="64" rx="3" fill="#4fc3e8"/>
+  <path d="M812 1140 Q806 1140 806 1133 Q806 1126 813 1126 Q816 1116 828 1116 Q840 1116 843 1126 Q852 1126 852 1133 Q852 1140 845 1140 Z" fill="#ffffff"/>
+  <rect x="860" y="1112" width="22" height="5" rx="2" fill="#dff1f7"/>
+  <rect x="860" y="1124" width="16" height="5" rx="2" fill="#dff1f7"/>
+  <polygon points="765,1180 915,1180 905,1170 775,1170" fill="#e8dfd1" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+</g>
+
+<!-- Face: smile -->
+<g transform="translate(845 1010)">
+  <circle cx="0" cy="0" r="26" fill="#ffd24a" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="-9" cy="-6" r="3.5" fill="#22303f"/>
+  <circle cx="9" cy="-6" r="3.5" fill="#22303f"/>
+  <path d="M -11 7 Q 0 17 11 7" fill="none" stroke="#22303f" stroke-width="3" stroke-linecap="round"/>
+</g>
+
+<!-- Text: card header -->
+<text x="935"
+      y="154"
+      direction="rtl"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Tahoma, Arial, Segoe UI, sans-serif"
+      font-size="32"
+      font-weight="bold"
+      fill="#17457f">
+  <tspan x="935" dy="0">مصطلحات المحطة 5</tspan>
+</text>
+
+<text x="140"
+      y="194"
+      direction="ltr"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Segoe Print, Comic Sans MS, Arial, sans-serif"
+      font-size="31"
+      font-weight="bold"
+      fill="#17457f">
+  <tspan x="140" dy="0">STATION 5 TERMS</tspan>
+</text>
+
+<!-- Text: term 1 -->
+<text x="935"
+      y="234"
+      direction="rtl"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Tahoma, Arial, Segoe UI, sans-serif"
+      font-size="30"
+      fill="#225f9c">
+  <tspan x="935" dy="0"><tspan font-weight="bold" fill="#c0392b">الحوسبة السحابية</tspan> — استخدام موارد حوسبة</tspan>
+  <tspan x="935" dy="40">مثل التخزين والمعالجة والبرامج، موجودة</tspan>
+  <tspan x="935" dy="40">في <tspan font-weight="bold" fill="#17457f">مراكز بيانات بعيدة،</tspan> عبر الإنترنت</tspan>
+  <tspan x="935" dy="40"><tspan font-weight="bold" fill="#17457f">وعند الحاجة،</tspan> بدلًا من امتلاكها على جهازك.</tspan>
+</text>
+
+<text x="140"
+      y="394"
+      direction="ltr"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Segoe Print, Comic Sans MS, Arial, sans-serif"
+      font-size="29"
+      fill="#152b42">
+  <tspan x="140" dy="0"><tspan font-weight="bold" fill="#c0392b">cloud computing</tspan> — using computing</tspan>
+  <tspan x="140" dy="40">resources such as storage, processing,</tspan>
+  <tspan x="140" dy="40">and software in <tspan font-weight="bold" fill="#17457f">distant data centers,</tspan></tspan>
+  <tspan x="140" dy="40">over the Internet and <tspan font-weight="bold" fill="#17457f">when needed,</tspan></tspan>
+  <tspan x="140" dy="40">instead of owning them on your device.</tspan>
+</text>
+
+<!-- Text: term 2 -->
+<text x="935"
+      y="594"
+      direction="rtl"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Tahoma, Arial, Segoe UI, sans-serif"
+      font-size="30"
+      fill="#225f9c">
+  <tspan x="935" dy="0"><tspan font-weight="bold" fill="#c0392b">تكنولوجيا المعلومات كخدمة</tspan> — أن تستأجر</tspan>
+  <tspan x="935" dy="40">التقنية <tspan font-weight="bold" fill="#17457f">وتدفع حسب استخدامك،</tspan> بدلًا من</tspan>
+  <tspan x="935" dy="40">شراء الأجهزة وإدارتها بنفسك.</tspan>
+</text>
+
+<text x="140"
+      y="714"
+      direction="ltr"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Segoe Print, Comic Sans MS, Arial, sans-serif"
+      font-size="29"
+      fill="#152b42">
+  <tspan x="140" dy="0"><tspan font-weight="bold" fill="#c0392b">IT as a service</tspan> — renting technology</tspan>
+  <tspan x="140" dy="40">and <tspan font-weight="bold" fill="#17457f">paying for what you use,</tspan></tspan>
+  <tspan x="140" dy="40">instead of buying and managing</tspan>
+  <tspan x="140" dy="40">the equipment yourself.</tspan>
+</text>
+</svg>

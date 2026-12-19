@@ -1,0 +1,1801 @@
+/* ==========================================================================
+   Layer 1 — Tokens
+   ========================================================================== */
+
+:root {
+  /* Neutral shadow token — not tied to any theme.
+     Kept deliberately soft: shadows only separate one surface from the one
+     below it. The raw value stays inside :root. */
+  --pg-shadow: rgb(60 40 20 / 18%);
+
+  /* Parmaga Memo Palette — the applied theme as of Patch B.
+     This palette is the single source of truth for colour. */
+  --pg-wood-700: #7A4E28;
+  --pg-wood-500: #96633A;
+  --pg-paper: #FDFBF2;
+  --pg-paper-2: #FAF6E9;
+  --pg-rule: #CFE0EA;
+  --pg-navy-700: #1B4C7E;
+  --pg-navy-900: #163C63;
+  --pg-blue-500: #2E6DA4;
+  --pg-slate-600: #3A5A63;
+  --pg-red-600: #C8372C;
+  /* ⚠ 2.3:1 on paper — use only over navy surfaces. */
+  --pg-gold-500: #C9A227;
+  /* ⚠ fails 4.5:1 on paper — decorative only. Use --pg-orange-text for text. */
+  --pg-orange-500: #E07B2A;
+  --pg-orange-text: #A85410;
+  --pg-green-600: #2E7247;
+  --pg-purple-600: #6F4FA0;
+  --pg-callout-bg: #FCF3D6;
+  --pg-callout-border: #E3BF63;
+
+  /* Spacing scale — extracted from the current styles. */
+  --pg-space-0: 0;
+  --pg-space-1: 8px;
+  --pg-space-2: 10px;
+  --pg-space-3: 12px;
+  --pg-space-4: 16px;
+  --pg-space-5: 18px;
+  --pg-space-6: 20px;
+  --pg-space-7: 24px;
+  --pg-space-8: 28px;
+  --pg-space-9: 32px;
+  --pg-space-10: 48px;
+
+  /* Radii.
+     Patch B: cards, panels and paper surfaces sit square, like ruled paper.
+     Only interactive controls keep a small radius. */
+  --pg-radius-control: 10px;
+  --pg-radius-panel: 0;
+  --pg-radius-media: 0;
+
+  /* Typography. */
+  --pg-font-family-base: Arial, Tahoma, sans-serif;
+  --pg-font-size-heading-1: clamp(2rem, 8vw, 4rem);
+  --pg-font-size-heading-1-error: clamp(2rem, 8vw, 3rem);
+  --pg-font-size-heading-2: clamp(1.7rem, 6vw, 2.6rem);
+  --pg-font-size-heading-3: 1.25rem;
+  --pg-font-size-description: clamp(1.05rem, 4vw, 1.35rem);
+  --pg-font-size-value: 1.1rem;
+  --pg-font-weight-strong: 700;
+  --pg-line-height-body: 1.7;
+  --pg-line-height-heading-1: 1.2;
+  --pg-line-height-heading-2: 1.3;
+  --pg-line-height-heading-3: 1.4;
+
+  /* Borders, focus, sizing, and layout. */
+  --pg-border-width: 1px;
+  --pg-border-width-strong: 2px;
+  --pg-focus-width: 3px;
+  --pg-focus-offset: 3px;
+  --pg-rule-cycle: var(--pg-space-9);
+  --pg-touch-target: 44px;
+  --pg-float-gap: 8px;
+  --pg-float-inset: 12px;
+  --pg-content-width: 1200px;
+  --pg-error-content-width: 620px;
+  --pg-size-full: 100%;
+  --pg-viewport-height: 100vh;
+  --pg-small-viewport-height: 100svh;
+  --pg-grid-hero-wide: 1fr 1fr;
+  --pg-grid-centers-medium: repeat(2, minmax(0, 1fr));
+  --pg-grid-centers-wide: repeat(3, minmax(0, 1fr));
+
+  /* Shadows — restrained, only to lift a surface off the one below it. */
+  --pg-shadow-paper: 0 6px 18px var(--pg-shadow);
+  --pg-shadow-panel: 0 2px 6px var(--pg-shadow);
+
+  /* Breakpoints are recorded here but remain literal in @media conditions,
+     because standard CSS custom properties cannot be used in media queries. */
+  --pg-breakpoint-medium: 800px;
+  --pg-breakpoint-wide: 1100px;
+
+  /* No transition-duration token is defined in Patch A:
+     the current CSS contains no transition value to extract. */
+}
+
+/* ==========================================================================
+   Layer 2 — Base / Reset
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: var(--pg-size-full);
+  margin: var(--pg-space-0);
+}
+
+body {
+  min-height: var(--pg-viewport-height);
+  min-height: var(--pg-small-viewport-height);
+  padding: var(--pg-space-4);
+  background-color: var(--pg-wood-700);
+  background-image: linear-gradient(
+    160deg,
+    var(--pg-wood-500) 0%,
+    var(--pg-wood-700) 45%,
+    var(--pg-wood-500) 100%
+  );
+  color: var(--pg-slate-600);
+  font-family: var(--pg-font-family-base);
+  line-height: var(--pg-line-height-body);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: var(--pg-space-0);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--pg-navy-700);
+}
+
+a {
+  color: inherit;
+}
+
+/* ==========================================================================
+   Layer 3 — Components
+   ========================================================================== */
+
+.button,
+.action-link,
+.phone-link,
+.links a {
+  display: inline-flex;
+  min-height: var(--pg-touch-target);
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--pg-radius-control);
+  font-weight: var(--pg-font-weight-strong);
+  text-decoration: none;
+}
+
+.button {
+  padding: var(--pg-space-3) var(--pg-space-6);
+  border: var(--pg-border-width) solid var(--pg-navy-700);
+  background: var(--pg-navy-700);
+  color: var(--pg-paper);
+}
+
+.action-link,
+.phone-link {
+  padding: var(--pg-space-2) var(--pg-space-3);
+  border: var(--pg-border-width) solid var(--pg-navy-700);
+  background: var(--pg-paper-2);
+  color: var(--pg-navy-700);
+}
+
+.button:hover {
+  border-color: var(--pg-navy-900);
+  background: var(--pg-navy-900);
+  color: var(--pg-paper);
+}
+
+.action-link:hover,
+.phone-link:hover {
+  border-color: var(--pg-navy-900);
+  background: var(--pg-navy-700);
+  color: var(--pg-paper);
+}
+
+/* Active: a clearly visible difference that does not rely on colour alone
+   (inset rule + underline). No motion, no transform, no scale. */
+.button:active,
+.action-link:active,
+.phone-link:active,
+.links a:active {
+  border-color: var(--pg-navy-900);
+  box-shadow: inset 0 0 0 var(--pg-border-width-strong) var(--pg-paper);
+  text-decoration: underline;
+  text-underline-offset: var(--pg-space-1);
+}
+
+.action-link:active,
+.phone-link:active {
+  background: var(--pg-navy-700);
+  color: var(--pg-paper);
+}
+
+/* Two-tone focus indicator: navy outline plus a paper ring in the offset gap,
+   so it stays visible on paper, on wood and on navy surfaces.
+   The UA outline is replaced, never removed. Hover is not a focus substitute. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: var(--pg-focus-width) solid var(--pg-navy-700);
+  outline-offset: var(--pg-focus-offset);
+  box-shadow: 0 0 0 var(--pg-focus-offset) var(--pg-paper);
+}
+
+/* ==========================================================================
+   Layer 4 — Page Scopes
+   ========================================================================== */
+
+/* Home page — index.html */
+
+.page-home main {
+  width: min(var(--pg-size-full), var(--pg-content-width));
+  margin: auto;
+  padding: var(--pg-space-4);
+  border: var(--pg-border-width) solid var(--pg-red-600);
+  background-color: var(--pg-paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--pg-paper) 0,
+    var(--pg-paper) calc(var(--pg-rule-cycle) - var(--pg-border-width)),
+    var(--pg-rule) calc(var(--pg-rule-cycle) - var(--pg-border-width)),
+    var(--pg-rule) var(--pg-rule-cycle)
+  );
+  box-shadow: var(--pg-shadow-paper);
+}
+
+.page-home main h1 {
+  margin-bottom: var(--pg-space-3);
+  font-size: var(--pg-font-size-heading-1);
+  line-height: var(--pg-line-height-heading-1);
+}
+
+.page-home main h2 {
+  margin-bottom: var(--pg-space-7);
+  font-size: var(--pg-font-size-heading-2);
+  line-height: var(--pg-line-height-heading-2);
+}
+
+.page-home main h3 {
+  margin-bottom: var(--pg-space-3);
+  font-size: var(--pg-font-size-heading-3);
+  line-height: var(--pg-line-height-heading-3);
+}
+
+.hero {
+  display: grid;
+  gap: var(--pg-space-8);
+  align-items: center;
+  min-height: calc(var(--pg-viewport-height) - var(--pg-space-9));
+  min-height: calc(var(--pg-small-viewport-height) - var(--pg-space-9));
+  padding-block: var(--pg-space-9);
+}
+
+.hero-description {
+  margin-bottom: var(--pg-space-1);
+  color: var(--pg-blue-500);
+  font-size: var(--pg-font-size-description);
+}
+
+.hero-value {
+  margin-bottom: var(--pg-space-7);
+  padding: var(--pg-space-3) var(--pg-space-4);
+  border: var(--pg-border-width) solid var(--pg-callout-border);
+  border-inline-start: var(--pg-border-width-strong) solid var(--pg-callout-border);
+  background: var(--pg-callout-bg);
+  color: var(--pg-slate-600);
+  font-size: var(--pg-font-size-value);
+  font-weight: var(--pg-font-weight-strong);
+}
+
+.advertisement-picture {
+  display: block;
+  padding: var(--pg-space-2) var(--pg-space-2) 0;
+  border: var(--pg-border-width) solid var(--pg-navy-700);
+}
+
+.advertisement {
+  display: block;
+  width: var(--pg-size-full);
+  height: auto;
+  max-height: calc(var(--pg-small-viewport-height) - var(--pg-space-9));
+  margin: auto;
+  object-fit: contain;
+}
+
+.page-section {
+  padding-block: var(--pg-space-10);
+}
+
+#centers {
+  scroll-margin-top: var(--pg-space-4);
+}
+
+.centers-grid {
+  display: grid;
+  gap: var(--pg-space-4);
+}
+
+.center-card {
+  padding: var(--pg-space-6);
+  border: var(--pg-border-width) solid var(--pg-navy-700);
+  border-radius: var(--pg-radius-panel);
+  background: var(--pg-paper-2);
+  box-shadow: var(--pg-shadow-panel);
+}
+
+.center-address {
+  margin-bottom: var(--pg-space-4);
+  color: var(--pg-slate-600);
+}
+
+.center-actions,
+.phone-list,
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pg-space-2);
+}
+
+.center-actions {
+  margin-bottom: var(--pg-space-2);
+}
+
+.phone-list {
+  margin: var(--pg-space-0);
+  padding: var(--pg-space-0);
+  list-style: none;
+}
+
+.contact-panel {
+  padding: var(--pg-space-7);
+  border: var(--pg-border-width) solid var(--pg-navy-700);
+  border-radius: var(--pg-radius-panel);
+  background: var(--pg-paper-2);
+  box-shadow: var(--pg-shadow-panel);
+}
+
+/* Homepage contact buttons: depth without layout borders. */
+@media screen {
+  .page-home .contact-links {
+    gap: var(--pg-rule-cycle);
+    padding-inline-start: 12px;
+  }
+
+  .page-home .contact-links .action-link {
+    --pg-contact-slab-depth:
+      -1px 1px 0 var(--pg-wood-700), -2px 2px 0 var(--pg-wood-700),
+      -3px 3px 0 var(--pg-wood-700), -4px 4px 0 var(--pg-wood-700),
+      -5px 5px 0 var(--pg-wood-700), -6px 6px 0 var(--pg-wood-700),
+      -7px 7px 0 var(--pg-wood-700), -8px 8px 0 var(--pg-wood-700);
+    block-size: calc(2 * var(--pg-rule-cycle));
+    min-inline-size: min(160px, 100%);
+    max-inline-size: 100%;
+    gap: 12px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--pg-navy-700);
+    color: #fff;
+    font-size: 1.05rem;
+    line-height: var(--pg-rule-cycle);
+    box-shadow: var(--pg-contact-slab-depth), -14px 22px 22px rgba(122, 78, 40, .3);
+  }
+
+  .page-home .contact-icon { flex: none; }
+
+  .page-home .contact-links .action-link:hover,
+  .page-home .contact-links .action-link:focus-visible {
+    box-shadow: var(--pg-contact-slab-depth),
+      -9px 9px 0 var(--pg-wood-700), -10px 10px 0 var(--pg-wood-700),
+      -11px 11px 0 var(--pg-wood-700), -18px 28px 26px rgba(122, 78, 40, .34);
+  }
+
+  .page-home .contact-links .action-link:active {
+    box-shadow: -1px 1px 0 var(--pg-wood-700), -2px 2px 0 var(--pg-wood-700), -3px 3px 0 var(--pg-wood-700), -6px 8px 8px rgba(122, 78, 40, .25);
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .page-home .contact-links { flex-direction: column; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .page-home .contact-links .action-link {
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+
+  .page-home .contact-links .action-link:hover,
+  .page-home .contact-links .action-link:focus-visible { transform: translate(3px, -3px); }
+  .page-home .contact-links .action-link:active { transform: translate(-5px, 5px); }
+}
+
+@media (min-width: 800px) {
+  .page-home main {
+    padding: var(--pg-space-7);
+  }
+
+  .hero {
+    grid-template-columns: var(--pg-grid-hero-wide);
+  }
+
+  .centers-grid {
+    grid-template-columns: var(--pg-grid-centers-medium);
+  }
+}
+
+@media (min-width: 1100px) {
+  .centers-grid {
+    grid-template-columns: var(--pg-grid-centers-wide);
+  }
+}
+
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/Cairo-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/Cairo-700.woff2") format("woff2");
+}
+
+/* Home-only typography; lesson pages and cover SVGs keep their existing fonts. */
+.page-home {
+  --pg-font-family-base: "Cairo", Tahoma, Arial, "Segoe UI", sans-serif;
+}
+
+.page-home .hero .mk-word {
+  color: #C0501F;
+}
+
+.page-home .hero .mk-name {
+  color: var(--pg-navy-700);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Stage picker: screen-only styles for the homepage. */
+@media screen {
+  #stages {
+    padding-block: 0 var(--pg-rule-cycle);
+  }
+
+  #stages-title {
+    margin: 0 0 var(--pg-rule-cycle);
+    font-size: 1.7rem;
+    line-height: var(--pg-rule-cycle);
+  }
+
+  #stages-title > .mk-h2word {
+    color: #C0501F;
+  }
+
+  #stages .mk-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--pg-rule-cycle);
+    align-items: start;
+  }
+
+  #stages .mk-card {
+    min-inline-size: 0;
+    padding: var(--pg-rule-cycle) 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .5);
+    backdrop-filter: blur(6px);
+    box-shadow: inset 0 0 0 1.5px rgba(122, 78, 40, .55), 0 8px 24px rgba(122, 78, 40, .16);
+  }
+
+  #stages .mk-card:hover,
+  #stages .mk-card:focus-within {
+    background: rgba(255, 255, 255, .78);
+    box-shadow: inset 0 0 0 1.5px var(--pg-wood-700), 0 14px 30px rgba(122, 78, 40, .28);
+  }
+
+  #stages .mk-link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 14px;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #stages summary.mk-link { cursor: pointer; list-style: none; }
+  #stages summary.mk-link::-webkit-details-marker { display: none; }
+
+  #stages .mk-ic,
+  #stages .mk-arr { grid-row: 1 / span 2; color: var(--pg-wood-700); }
+  #stages .mk-ic { grid-column: 1; }
+  #stages .mk-arr { grid-column: 3; line-height: var(--pg-rule-cycle); }
+
+  #stages .mk-big,
+  #stages .mk-line { grid-column: 2; overflow-wrap: anywhere; }
+  #stages .mk-big { color: var(--pg-navy-700); font-size: 1.25rem; font-weight: 700; }
+  #stages .mk-line { color: #3B2F24; }
+
+  #stages .mk-big,
+  #stages .mk-line,
+  #stages .mk-note { line-height: var(--pg-rule-cycle); }
+  #stages .mk-note { margin: 0; color: var(--pg-wood-700); }
+}
+
+@media screen and (min-width: 600px) {
+  #stages-title {
+    font-size: 2.6rem;
+    line-height: calc(2 * var(--pg-rule-cycle));
+    position: relative;
+    top: 8px;
+  }
+}
+
+@media screen and (min-width: 800px) {
+  #stages .mk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  #stages .mk-card { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
+  #stages .mk-card:hover,
+  #stages .mk-card:focus-within { transform: translateY(-3px); }
+}
+
+.page-home main .home-unit-title {
+  margin: var(--pg-space-7) var(--pg-space-0) var(--pg-space-3);
+  color: var(--pg-navy-700);
+  font-size: var(--pg-font-size-heading-3);
+  font-weight: normal;
+  line-height: var(--pg-line-height-body);
+}
+
+.page-home .home-unit-label {
+  padding-inline: var(--pg-space-1);
+  background: var(--pg-callout-bg);
+  color: var(--pg-wood-700);
+  font-weight: var(--pg-font-weight-strong);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.page-home .home-grade-label {
+  padding-inline: var(--pg-space-1);
+  background: var(--pg-callout-bg);
+  color: var(--pg-navy-900);
+  font-weight: var(--pg-font-weight-strong);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.page-home .home-unpublished-note {
+  margin-bottom: var(--pg-space-7);
+  color: var(--pg-slate-600);
+}
+
+/* Home lesson cards — experimental layout.
+   Keep publisher-owned action-link opening tags unchanged.
+   One real link per card; its pseudo-element expands the pointer target. */
+
+.page-home .home-lesson-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--pg-space-4);
+  margin: var(--pg-space-0) var(--pg-space-0) var(--pg-space-9);
+  padding: var(--pg-space-0);
+  list-style: none;
+}
+
+.page-home .home-lesson-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--pg-space-3);
+  align-items: center;
+  min-width: 0;
+  padding: var(--pg-space-3);
+  border: var(--pg-border-width) solid var(--pg-navy-700);
+  border-radius: var(--pg-radius-panel);
+  background: var(--pg-paper-2);
+  box-shadow: var(--pg-shadow-panel);
+}
+
+.page-home .home-lesson-preview {
+  display: block;
+  width: var(--pg-size-full);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+}
+
+.page-home .home-lesson-title {
+  min-width: 0;
+  margin: var(--pg-space-0);
+  color: var(--pg-navy-700);
+  font-size: var(--pg-font-size-value);
+  font-weight: normal;
+  line-height: var(--pg-line-height-body);
+  overflow-wrap: anywhere;
+}
+
+.page-home .home-lesson-title .action-link {
+  font-weight: inherit;
+}
+
+.page-home .home-lesson-question {
+  display: block;
+  width: var(--pg-size-full);
+  direction: rtl;
+  text-align: start;
+  line-height: max(var(--pg-rule-cycle), 1.7em);
+}
+
+.page-home .home-lesson-sr-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.page-home .home-lesson-title .action-link {
+  display: flex;
+  width: var(--pg-size-full);
+  justify-content: flex-start;
+  padding: var(--pg-space-1) var(--pg-space-0);
+  border: 0;
+  border-radius: var(--pg-radius-panel);
+  background: transparent;
+  color: var(--pg-navy-700);
+  text-align: start;
+  text-decoration: none;
+}
+
+.page-home .home-lesson-title .action-link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.page-home .home-lesson-card:hover {
+  border-color: var(--pg-navy-900);
+  background: var(--pg-paper);
+}
+
+.page-home .home-lesson-card:hover .action-link,
+.page-home .home-lesson-title .action-link:active {
+  background: transparent;
+  color: var(--pg-navy-900);
+}
+
+.page-home .home-lesson-card:focus-within {
+  outline: var(--pg-focus-width) solid var(--pg-navy-700);
+  outline-offset: var(--pg-focus-offset);
+  box-shadow: 0 0 0 var(--pg-focus-offset) var(--pg-paper);
+}
+
+@media (min-width: 800px) {
+  .page-home .home-lesson-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page-home .home-lesson-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: var(--pg-space-4);
+    padding: var(--pg-space-4);
+  }
+}
+
+@media (min-width: 1100px) {
+  .page-home .home-lesson-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Home cards retain the existing frozen print contract. */
+
+/* Term dividers: stronger than unit headings, without ruled backgrounds. */
+.page-home #lessons > h3 {
+  margin-block: var(--pg-space-9) var(--pg-space-7);
+  padding: var(--pg-space-3) var(--pg-space-4);
+  border-inline-start: var(--pg-border-width-strong) solid var(--pg-gold-500);
+  background: var(--pg-navy-700);
+  color: var(--pg-paper);
+  line-height: var(--pg-line-height-body);
+}
+
+/* Keep the continuous notebook ruling on main.
+   Local measured ruling is intentionally disabled. */
+
+/* Error page — 404.html */
+
+.page-not-found {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.page-not-found main {
+  width: min(var(--pg-size-full), var(--pg-error-content-width));
+  padding: var(--pg-space-9) var(--pg-space-7);
+  border: var(--pg-border-width) solid var(--pg-red-600);
+  border-radius: var(--pg-radius-media);
+  background-color: var(--pg-paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--pg-paper) 0,
+    var(--pg-paper) calc(var(--pg-rule-cycle) - var(--pg-border-width)),
+    var(--pg-rule) calc(var(--pg-rule-cycle) - var(--pg-border-width)),
+    var(--pg-rule) var(--pg-rule-cycle)
+  );
+  box-shadow: var(--pg-shadow-paper);
+}
+
+.page-not-found main h1 {
+  margin: var(--pg-space-0) var(--pg-space-0) var(--pg-space-3);
+  font-size: var(--pg-font-size-heading-1-error);
+  line-height: var(--pg-line-height-heading-2);
+}
+
+.page-not-found main p {
+  margin: var(--pg-space-0) var(--pg-space-0) var(--pg-space-7);
+  color: var(--pg-slate-600);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pg-space-3);
+  justify-content: center;
+}
+
+.links a {
+  padding: var(--pg-space-3) var(--pg-space-5);
+  border: var(--pg-border-width) solid var(--pg-navy-700);
+  background: var(--pg-paper-2);
+  color: var(--pg-navy-700);
+}
+
+.links a:first-child {
+  background: var(--pg-navy-700);
+  color: var(--pg-paper);
+}
+
+.links a:hover {
+  border-color: var(--pg-navy-900);
+  background: var(--pg-navy-900);
+  color: var(--pg-paper);
+}
+
+/* --------------------------------------------------------------------------
+   Page scope — Lesson
+   الأساس الساكن يعمل دون JavaScript. أدوات العارض مخفية حتى نجاح التهيئة،
+   ولا تُخفى أي صفحة ساكنة إلا عندما يعلّم السكربت القائمة بـdata-viewer-active.
+   -------------------------------------------------------------------------- */
+
+.page-lesson main {
+  width: var(--pg-size-full);
+  max-width: var(--pg-content-width);
+  margin: var(--pg-space-0) auto;
+  padding: var(--pg-space-6) var(--pg-space-4);
+  background-color: var(--pg-paper);
+}
+
+.lesson-head {
+  margin-bottom: var(--pg-space-8);
+}
+
+.lesson-eyebrow {
+  margin: var(--pg-space-0) var(--pg-space-0) var(--pg-space-2);
+  color: var(--pg-slate-600);
+}
+
+.page-lesson main h1 {
+  margin: var(--pg-space-0) var(--pg-space-0) var(--pg-space-3);
+  font-size: var(--pg-font-size-heading-2);
+  line-height: var(--pg-line-height-heading-2);
+  color: var(--pg-navy-900);
+}
+
+.lesson-lede {
+  margin: var(--pg-space-0);
+  color: var(--pg-slate-600);
+}
+
+.page-lesson main h2 {
+  margin: var(--pg-space-0) var(--pg-space-0) var(--pg-space-3);
+  font-size: var(--pg-font-size-heading-3);
+  line-height: var(--pg-line-height-heading-3);
+  color: var(--pg-navy-700);
+}
+
+.lesson-viewer-controls {
+  margin-bottom: var(--pg-space-6);
+}
+
+/* ADR-0010 §7: عقدة DOM واحدة لكل أداة داخل لوحتها، بلا نسخة للهاتف
+   وأخرى للشاشات الواسعة. responsive يغيّر الحاملة والتوزيع والكثافة.
+   إظهار اللوحة محكوم بسمة hidden الأصلية، فيُشرَط :not([hidden]) على كل
+   إعلان display حتى لا يتغلب التنسيق على السمة أو على كتلة الطباعة. */
+.viewer-panel {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pg-float-gap);
+}
+
+.viewer-panel:not([hidden]) {
+  display: flex;
+}
+
+.viewer-bar {
+  display: flex;
+  gap: var(--pg-float-gap);
+}
+
+/* الأساس هو التدفق: لو تعذّرت نقطة الكسر يبقى التحكم كاملًا قابلًا للاستخدام. */
+.viewer-fab {
+  display: none;
+}
+
+.viewer-speed {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--pg-touch-target);
+  color: var(--pg-navy-700);
+}
+
+.viewer-jump {
+  display: flex;
+  align-items: center;
+  gap: var(--pg-space-2);
+  min-width: 0;
+}
+
+.viewer-jump-label {
+  color: var(--pg-navy-700);
+}
+
+.viewer-btn,
+.viewer-select {
+  min-height: var(--pg-touch-target);
+  max-width: var(--pg-size-full);
+  padding: var(--pg-space-2) var(--pg-space-4);
+  border: var(--pg-border-width-strong) solid var(--pg-navy-700);
+  border-radius: var(--pg-radius-control);
+  background-color: var(--pg-paper);
+  color: var(--pg-navy-700);
+  font-family: var(--pg-font-family-base);
+  font-size: var(--pg-font-size-value);
+  cursor: pointer;
+}
+
+.viewer-select:hover {
+  background-color: var(--pg-navy-700);
+  color: var(--pg-paper);
+}
+
+.viewer-select:focus-visible {
+  outline: var(--pg-focus-width) solid var(--pg-navy-700);
+  outline-offset: var(--pg-focus-offset);
+  box-shadow: 0 0 0 var(--pg-focus-offset) var(--pg-paper);
+}
+
+.viewer-btn[disabled] {
+  border-color: var(--pg-slate-600);
+  color: var(--pg-slate-600);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.viewer-status {
+  margin: var(--pg-space-3) var(--pg-space-0) var(--pg-space-0);
+  color: var(--pg-slate-600);
+}
+
+/* ADR-0012 §1: يستبدل هذا القرار جزئيًا نموذج العرض داخل التدفق على
+   الشاشات الواسعة المقرر في ADR-0010 §8، والتنفيذ المشتق منه الذي كان
+   يفتح لوحتين في وقت واحد ويخفي زري الكشف عند 800px. فحُذفت الكتلة، وضبط
+   المقاسات الواسعة صار كتلة حجم وموضع وحدها بعد الطبقة العائمة أدناه. */
+
+/* ADR-0012 §4: طبقة التحكم عائمة على جميع أحجام الشاشة، لا على الهاتف
+   وحده — نموذج تفاعل واحد لا نموذجان، ولا عتبة عرض تبدّل معنى أداة ولا
+   حالتها ولا مستمعها ولا مصدر حقيقتها. وهي مرتبة رأسيًا: سطر الحالة أعلى
+   — فلا تحجبه لوحة مفتوحة لأنه خارجهما وفوقهما — ثم اللوحة الواحدة
+   المفتوحة، ثم زرا الكشف. وتوسعة النطاق هذه هي ما وسّع به ADR-0012 نموذج
+   ADR-0009 §2 من الشاشات الصغيرة إلى كل المقاسات.
+   القيد screen يمنع أي تنازع مع كتلة @media print القائمة. */
+@media screen {
+  .page-lesson .lesson-viewer-controls:not([hidden]) {
+    position: fixed;
+    inset-inline: var(--pg-float-inset);
+    bottom: calc(var(--pg-float-inset) + env(safe-area-inset-bottom, 0px));
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--pg-float-gap);
+    margin: var(--pg-space-0);
+    padding: var(--pg-space-0);
+    border: 0;
+    background: none;
+    pointer-events: none;
+  }
+
+  /* سطر الحالة لا يحجب المسرح: يُخفى بصريًا بـclip وحده ويبقى حاضرًا في
+     شجرة الوصولية دائمًا، فلا يتوقف role="status" عن إعلان تغيّر الصفحة
+     والفشل ووضع تقليل الحركة. hidden أو display:none يُسكت المنطقة الحيّة
+     فهما ممنوعان هنا. ويظهر بصريًا عند فتح لوحة، فوقها لا تحتها. */
+  .page-lesson .viewer-status {
+    order: 1;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: var(--pg-space-0);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .page-lesson .lesson-viewer-controls[data-panel-open] .viewer-status {
+    position: static;
+    width: auto;
+    height: auto;
+    max-width: var(--pg-size-full);
+    margin: var(--pg-space-0);
+    padding: var(--pg-space-2) var(--pg-space-3);
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    border: var(--pg-border-width) solid var(--pg-rule);
+    background-color: var(--pg-paper);
+    pointer-events: none;
+  }
+
+  .page-lesson .viewer-panel {
+    order: 2;
+    width: var(--pg-size-full);
+    max-height: 50vh;
+    max-height: 50dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--pg-space-3);
+    border: var(--pg-border-width-strong) solid var(--pg-navy-700);
+    background-color: var(--pg-paper);
+    box-shadow: var(--pg-shadow-panel);
+    pointer-events: auto;
+  }
+
+  .page-lesson .viewer-panel .viewer-btn,
+  .page-lesson .viewer-panel .viewer-select {
+    flex: 1 1 auto;
+  }
+
+  .page-lesson .viewer-bar {
+    order: 3;
+    pointer-events: auto;
+  }
+
+  .page-lesson .viewer-fab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: var(--pg-touch-target);
+    min-height: var(--pg-touch-target);
+    padding: var(--pg-space-2) var(--pg-space-4);
+    border: var(--pg-border-width-strong) solid var(--pg-navy-700);
+    border-radius: var(--pg-radius-control);
+    background-color: var(--pg-paper);
+    color: var(--pg-navy-700);
+    font-family: var(--pg-font-family-base);
+    font-size: var(--pg-font-size-value);
+    box-shadow: var(--pg-shadow-panel);
+    cursor: pointer;
+  }
+
+  /* لا حالة تعتمد على اللون وحده: نمط الحدّ يتغير مع التعبئة. */
+  .page-lesson .viewer-fab[aria-expanded="true"] {
+    border-style: double;
+    background-color: var(--pg-navy-700);
+    color: var(--pg-paper);
+  }
+
+  .page-lesson .viewer-fab-text {
+    font-size: inherit;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* ADR-0012 §5: زر «كتابة» في FULL hidden بمعناه الدلالي الكامل. وإعلان
+     display على الزر يتغلب على سمة hidden لو تُرك بلا حرس، فيصير الإخفاء
+     بصريًا وحده ويبلغه Tab — فهذا الحرس شرط صحة لا تجميل. */
+  .page-lesson .viewer-fab[hidden] {
+    display: none;
+  }
+
+  /* فراغ سفلي يمنع الطبقة العائمة من حجب آخر سطر قابل للقراءة. */
+  .page-lesson main {
+    padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ADR-0012 §4: responsive يغيّر الحجم والموضع فقط. هذه الكتلة لا تنشئ
+   أداة ولا تحذف واحدة ولا تبدّل معنى ولا مستمعًا ولا مصدر حالة: تحدّ عرض
+   اللوحة على الشاشات الواسعة، وترفع فسحتها الرأسية، وتُرسي الطبقة إلى
+   جانب واحد بدل تمديدها عبر الشاشة، وتزيد الفراغ السفلي بما يناسب. */
+@media screen and (min-width: 800px) {
+  .page-lesson .lesson-viewer-controls:not([hidden]) {
+    inset-inline: auto;
+    inset-inline-end: var(--pg-space-6);
+    align-items: flex-end;
+  }
+
+  .page-lesson .viewer-panel {
+    width: auto;
+    min-width: 320px;
+    max-width: 520px;
+    max-height: 60vh;
+    max-height: 60dvh;
+  }
+
+  .page-lesson main {
+    padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.lesson-notice {
+  margin: var(--pg-space-0) var(--pg-space-0) var(--pg-space-4);
+  padding: var(--pg-space-3) var(--pg-space-4);
+  border: var(--pg-border-width) solid var(--pg-callout-border);
+  background-color: var(--pg-callout-bg);
+  color: var(--pg-slate-600);
+}
+
+/* تُحجز نسبة 1080×1350 قبل وصول الصفحة، فلا يتحرك التخطيط عند التركيب. */
+.lesson-stage {
+  aspect-ratio: 1080 / 1350;
+  max-width: 1080px;
+  margin: var(--pg-space-0) auto var(--pg-space-6);
+  border: var(--pg-border-width) solid var(--pg-rule);
+  background-color: var(--pg-paper);
+}
+
+.lesson-stage-svg {
+  display: block;
+  width: var(--pg-size-full);
+  height: auto;
+  margin: var(--pg-space-0) auto;
+  max-width: 1080px;
+}
+
+/* ADR-0012 §11 + الانحراف D3: قلم واحد واقعي محلي بالكامل — لا dependency
+   ولا CDN ولا أصل مجلوب ولا خط أيقونات ولا صورة. الهندسة في JS معرّفة حول
+   السنّ، وهذه الكتلة تلوّن أجزاءه السبعة فيُقرأ قلمًا لا علامة موضع. */
+.lesson-pen {
+  pointer-events: none;
+  stroke-linejoin: round;
+}
+
+.lesson-pen-nib {
+  fill: var(--pg-navy-700);
+}
+
+.lesson-pen-tip {
+  fill: var(--pg-paper);
+  stroke: var(--pg-navy-700);
+  stroke-width: 0.8;
+}
+
+.lesson-pen-collar {
+  fill: var(--pg-slate-600);
+}
+
+.lesson-pen-body {
+  fill: var(--pg-red-600);
+  stroke: var(--pg-navy-700);
+  stroke-width: 0.8;
+}
+
+.lesson-pen-grip {
+  fill: var(--pg-navy-700);
+  fill-opacity: 0.85;
+}
+
+.lesson-pen-gloss {
+  fill: var(--pg-paper);
+  fill-opacity: 0.3;
+}
+
+.lesson-pen-cap {
+  fill: var(--pg-navy-700);
+}
+
+.lesson-pages {
+  margin: var(--pg-space-0);
+  padding: var(--pg-space-0);
+  list-style: none;
+}
+
+.lesson-page {
+  margin-bottom: var(--pg-space-9);
+}
+
+.lesson-page-image {
+  display: block;
+  width: var(--pg-size-full);
+  height: auto;
+  max-width: 1080px;
+  margin: var(--pg-space-0) auto var(--pg-space-3);
+  border: var(--pg-border-width) solid var(--pg-rule);
+  background-color: var(--pg-paper);
+}
+
+.lesson-transcript {
+  border: var(--pg-border-width) solid var(--pg-rule);
+  background-color: var(--pg-paper-2);
+}
+
+.lesson-transcript > summary {
+  min-height: var(--pg-touch-target);
+  padding: var(--pg-space-3) var(--pg-space-4);
+  color: var(--pg-navy-700);
+  cursor: pointer;
+}
+
+.transcript-body {
+  padding: var(--pg-space-0) var(--pg-space-4) var(--pg-space-4);
+}
+
+.transcript-body p {
+  margin: var(--pg-space-0) var(--pg-space-0) var(--pg-space-3);
+  line-height: var(--pg-line-height-body);
+}
+
+.transcript-body p[lang="en"] {
+  color: var(--pg-slate-600);
+}
+
+.lesson-foot {
+  margin-top: var(--pg-space-9);
+  padding-top: var(--pg-space-4);
+  border-top: var(--pg-border-width) solid var(--pg-rule);
+}
+
+@media screen {
+  .page-lesson .lesson-nav {
+    display: grid;
+    direction: rtl;
+    grid-template-columns: repeat(3, minmax(var(--pg-touch-target), 1fr));
+    gap: var(--pg-space-3);
+    padding-inline: var(--pg-space-1);
+  }
+
+  .page-lesson .lesson-nav > .action-link {
+    grid-row: 1;
+    display: grid;
+    place-items: center;
+    min-inline-size: var(--pg-touch-target);
+    padding-inline: var(--pg-space-1);
+    text-align: center;
+    overflow-wrap: anywhere;
+    scroll-margin-block-end: var(--pg-space-10);
+  }
+
+  .page-lesson .lesson-nav-prev {
+    grid-column: 1;
+  }
+
+  .page-lesson .lesson-nav-home {
+    grid-column: 2;
+  }
+
+  .page-lesson .lesson-nav-next {
+    grid-column: 3;
+  }
+
+  /* Extra scroll room while the existing fixed viewer panel is open. */
+  .page-lesson main:has(.lesson-viewer-controls[data-panel-open]:not([hidden])) .lesson-foot {
+    padding-block-end: 60vh;
+    padding-block-end: 60dvh;
+  }
+}
+
+/* Interactive Mode — يُفعَّل بعد أول تركيب تفاعلي ناجح وحده.
+   تُطوى الصفحات غير النشطة بصريًا، وتُطوى صورة الصفحة النشطة لأن المسرح
+   يعرضها، ويبقى نصها الكامل ظاهرًا لقارئ الشاشة وللقراءة. لا يُحذف شيء
+   من DOM، فرفع السمة وحده يعيد الدرس كاملًا دون إعادة تحميل. */
+.lesson-pages[data-viewer-active] .lesson-page:not([data-current]) {
+  display: none;
+}
+
+.lesson-pages[data-viewer-active] .lesson-page[data-current] {
+  margin-bottom: var(--pg-space-4);
+}
+
+.lesson-pages[data-viewer-active] .lesson-page[data-current] .lesson-page-image {
+  display: none;
+}
+
+/* ADR-0014: affordance ساكن لعناصر تحكم العارض. */
+@media (hover: hover) and (pointer: fine) {
+  .viewer-btn:hover,
+  .page-lesson .viewer-fab:hover {
+    border-color: var(--pg-navy-900);
+    background-color: var(--pg-navy-700);
+    color: var(--pg-paper);
+  }
+
+  .page-lesson .viewer-fab:hover {
+    box-shadow: var(--pg-shadow-paper);
+  }
+
+  .viewer-btn[disabled]:hover {
+    border-color: var(--pg-slate-600);
+    background-color: var(--pg-paper);
+    color: var(--pg-slate-600);
+  }
+}
+
+.viewer-btn:active,
+.page-lesson .viewer-fab:active {
+  border-color: var(--pg-navy-900);
+  box-shadow: inset 0 0 0 var(--pg-border-width-strong) var(--pg-paper);
+  text-decoration: underline;
+  text-underline-offset: var(--pg-space-1);
+}
+
+/* FAB يعرّف ظلًا خاصًا بعد عقد focus العام، لذلك تُركّب الحلقة والظل هنا
+   معًا بدل أن يلغي أحدهما الآخر في cascade. */
+.page-lesson .viewer-fab:focus-visible {
+  outline: var(--pg-focus-width) solid var(--pg-navy-700);
+  outline-offset: var(--pg-focus-offset);
+  box-shadow:
+    0 0 0 var(--pg-focus-offset) var(--pg-paper),
+    var(--pg-shadow-panel);
+}
+
+.page-lesson .viewer-fab:active:focus-visible {
+  box-shadow:
+    0 0 0 var(--pg-focus-offset) var(--pg-paper),
+    inset 0 0 0 var(--pg-border-width-strong) var(--pg-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* ADR-0009 §4: أدوات الحركة تبقى ظاهرة وعاملة، والمنع يقع على كل ما
+     يبدأ تلقائيًا. لا يُنشأ القلم إلا داخل تشغيل طلبه المستخدم صراحة،
+     فلا حاجة إلى إخفائه بالتنسيق ولا إلى إخفاء أي أداة. */
+  .page-lesson * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Mobile viewport reclaim — امتثال لـADR-0008 §11 و§12: مقروئية النص
+   العربي داخل SVG على 320px. لا نقطة كسر للجوال في الملف، فتقتطع حشوتا
+   body و main‏ 64px من أصل 320 فيهبط مقياس ملف 1080 إلى 23.7%. تُقلَّص
+   الحشوة الأفقية لصفحة الدرس وحدها دون 480px. لا يُمسّ التخطيط الرأسي،
+   ولا نقطتا الكسر القائمتان، ولا أي صفحة أخرى. */
+@media (max-width: 479px) {
+  .page-lesson {
+    padding-inline: var(--pg-space-0);
+  }
+
+  .page-lesson main {
+    padding-inline: var(--pg-space-1);
+  }
+}
+
+/* ==========================================================================
+   BEGIN pwa-install — Install Promotion UI (ADR-0019 D3، D7، §11 + ADR-0020)
+   قسم مكوّن معزول واحد. سحب الإذن = حذف كل ما بين BEGIN وEND.
+   لا قاعدة قائمة تُمسّ، ولا إعادة ترتيب لما قبله أو بعده.
+   صفر transform، وصفر filter، وصفر perspective، وصفر contain،
+   وصفر will-change، وصفر animation، وصفر transition.
+   الأساس display: none، والإظهار داخل @media screen وحده، فيبقى المكوّن
+   غير مطبوع بلا لمس كتلة الطباعة المجمدة (§11.8).
+   الطبقة 20، أدنى من 30 طبقة أدوات الدرس (§11.1)، والحوار في top layer
+   بلا z-index (§5). خصائص منطقية لأن الموقع RTL، وsafe-area محترمة.
+
+   ADR-0020: شريط سفلي كامل العرض على index وعلى 404 وحدهما، ولا شريط في
+   صفحة الدرس (E4 = تفعيل مسار F1 المنصوص في §11.6). والحجز دائم غير مشروط
+   اقتداءً بحجز أدوات العارض القائم، فصفر إزاحة عند الظهور والإخفاء. وخانة
+   CTA محجوزة داخل ابن .hero الأول فظهور الزر لا يغيّر ارتفاعه (E7). وثلاث
+   قواعد على عناصر مضيفة فقط ولا رابعة (E2). ولا قاعدة :focus-visible هنا:
+   القاعدة العامة element-based وثنائية الطبقة وأقوى على كل سطح (E10).
+   ========================================================================== */
+
+.pg-install,
+.pg-install-banner,
+.pg-install-cta,
+.pg-install-dialog {
+  display: none;
+}
+
+@media screen {
+  /* الحاضن: صفر أبعاد وخارج التدفق، فلا يصير عنصر شبكة في body الموسَّط في
+     404، ولا يحجز مساحة، ولا يعترض النقر. وz-index هنا وحده يضع المكوّن كله
+     في الطبقة 20 أدنى من 30 (§11.1)، والنافذة في top layer تتجاوزه (§5). */
+  .pg-install {
+    position: fixed;
+    display: block;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    inline-size: 0;
+    block-size: 0;
+    z-index: 20;
+  }
+
+  /* قاعدة مضيفة 1 و2 (E4): حجز دائم غير مشروط. يضمّ حشوة body القائمة
+     var(--pg-space-4) ولا يستبدلها، ويستعمل عين الخاصية التي تحدد ارتفاع
+     الشريط فلا توجد قيمة تخمينية مستقلة يمكن أن تنقص. */
+  .page-home,
+  .page-not-found {
+    --pg-install-bar-block-size: calc(var(--pg-touch-target) * 2 + var(--pg-space-7));
+    padding-block-end: calc(
+      var(--pg-space-4) + var(--pg-install-bar-block-size) +
+        env(safe-area-inset-bottom, 0px)
+    );
+  }
+
+  /* قاعدة مضيفة 3 (E7): خانة CTA محجوزة من أول رسم، فظهور الزر لا يغيّر
+     ارتفاع الحاضن ولا مرة، ولا يحرّك h1 عبر align-items: center في .hero. */
+  .hero > div:first-child {
+    --pg-install-cta-slot: calc(var(--pg-touch-target) + var(--pg-space-9));
+    position: relative;
+    padding-block-end: var(--pg-install-cta-slot);
+  }
+
+  /* الشريط: ارتفاعه معرَّف صراحةً لا مشتقًا من المحتوى، وطوله الكلي يساوي
+     المحجوز بالضبط. صفّان على الضيق وصف واحد عند 800px. */
+  .pg-install-banner {
+    position: fixed;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--pg-space-2) var(--pg-space-3);
+    align-items: center;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: calc(
+      var(--pg-install-bar-block-size) + env(safe-area-inset-bottom, 0px)
+    );
+    padding-inline: var(--pg-space-4);
+    padding-block-start: var(--pg-space-1);
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+    border-block-start: var(--pg-border-width) solid var(--pg-wood-700);
+    background-color: var(--pg-paper);
+    box-shadow: var(--pg-shadow-panel);
+  }
+
+  .pg-install-banner[hidden] {
+    display: none;
+  }
+
+  .pg-install-logo {
+    grid-row: 1;
+    grid-column: 1;
+    inline-size: 2rem;
+    block-size: 2rem;
+  }
+
+  .pg-install-heading {
+    grid-row: 1;
+    grid-column: 2;
+    min-inline-size: 0;
+    margin: var(--pg-space-0);
+    color: var(--pg-wood-700);
+    font-weight: var(--pg-font-weight-strong);
+    line-height: 1.2;
+  }
+
+  .pg-install-dismiss {
+    grid-row: 1;
+    grid-column: 3;
+    min-inline-size: var(--pg-touch-target);
+    min-block-size: var(--pg-touch-target);
+    padding-inline: var(--pg-space-1);
+    border: var(--pg-border-width) solid var(--pg-wood-700);
+    border-radius: var(--pg-radius-control);
+    background-color: var(--pg-paper);
+    color: var(--pg-wood-700);
+    font-family: inherit;
+    font-size: inherit;
+    line-height: 1.2;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  /* CTA في خانته المحجوزة. التطبيع بخصائص مفردة لا شورت-هاند: font: inherit
+     يمسح font-weight: 700 الموروث من مجموعة .button لأن قسمنا لاحق (E10). */
+  .pg-install-cta {
+    position: absolute;
+    display: inline-flex;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    max-inline-size: 100%;
+    margin-block: var(--pg-space-0);
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    appearance: none;
+    border-color: var(--pg-blue-500);
+    background: var(--pg-blue-500);
+    color: var(--pg-paper);
+  }
+
+  .pg-install-cta[hidden] {
+    display: none;
+  }
+
+  /* الخلفية تبقى زرقاء في hover فلا يعود CTA إلى Navy الموروث من
+     .button:hover ذي الوزن النوعي المساوي؛ والفرق غير اللوني تسطير وحدّ
+     أغمق. وقاعدة active العامة لا تضبط خلفية فتبقى الخانة زرقاء فيها. */
+  .pg-install-cta:hover {
+    border-color: var(--pg-navy-900);
+    background: var(--pg-blue-500);
+    color: var(--pg-paper);
+    text-decoration: underline;
+    text-underline-offset: var(--pg-space-1);
+  }
+
+  .pg-install-button {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    min-inline-size: var(--pg-touch-target);
+    min-block-size: var(--pg-touch-target);
+    padding-inline: var(--pg-space-1);
+    border: var(--pg-border-width-strong) solid var(--pg-wood-700);
+    border-radius: var(--pg-radius-control);
+    background-color: var(--pg-wood-700);
+    color: var(--pg-paper);
+    box-shadow: var(--pg-shadow-panel);
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: var(--pg-font-weight-strong);
+    line-height: 1.2;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .pg-install-dialog[open] {
+    display: block;
+    max-inline-size: min(30rem, 92vw);
+    padding: var(--pg-space-1);
+    border: var(--pg-border-width-strong) solid var(--pg-wood-700);
+    border-radius: var(--pg-radius-control);
+    background-color: var(--pg-paper);
+    color: var(--pg-wood-700);
+    box-shadow: var(--pg-shadow-panel);
+  }
+
+  .pg-install-panel {
+    display: block;
+  }
+
+  .pg-install-title {
+    display: flex;
+    align-items: center;
+    gap: var(--pg-space-1);
+  }
+
+  .pg-install-icon {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    flex: none;
+  }
+
+  .pg-install-steps {
+    padding-inline-start: var(--pg-space-1);
+  }
+
+  .pg-install-close {
+    min-inline-size: var(--pg-touch-target);
+    min-block-size: var(--pg-touch-target);
+    padding-inline: var(--pg-space-1);
+    border: var(--pg-border-width-strong) solid var(--pg-wood-700);
+    border-radius: var(--pg-radius-control);
+    background-color: var(--pg-paper);
+    color: var(--pg-wood-700);
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  html.pg-install-locked {
+    overflow: hidden;
+  }
+}
+
+@media screen and (min-width: 800px) {
+  .page-home,
+  .page-not-found {
+    --pg-install-bar-block-size: calc(var(--pg-touch-target) + var(--pg-space-7));
+  }
+
+  .hero > div:first-child {
+    --pg-install-cta-slot: calc(var(--pg-touch-target) + var(--pg-space-3));
+  }
+
+  .pg-install-banner {
+    grid-template-columns: auto 1fr auto auto;
+  }
+
+  .pg-install-button {
+    grid-row: 1;
+    grid-column: 3;
+  }
+
+  .pg-install-dismiss {
+    grid-column: 4;
+  }
+}
+
+/* END pwa-install */
+
+/* BEGIN lesson-board */
+
+.pg-lesson-board-root,
+.pg-lesson-board-dialog {
+  display: none;
+}
+
+@media screen {
+  .pg-lesson-board-root {
+    display: block;
+    position: fixed;
+    inset-inline-start: auto;
+    inset-inline-end: var(--pg-float-inset);
+    inset-block-end: calc(var(--pg-float-inset) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .pg-lesson-board-dialog[open] {
+    display: block;
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--pg-navy-700);
+    box-shadow: none;
+  }
+
+  .pg-lesson-board-dialog[open]:modal {
+    position: fixed;
+    inset: 0;
+  }
+
+  .pg-lesson-board-dialog::backdrop {
+    background: transparent;
+  }
+
+  .pg-lesson-board-title,
+  .pg-lesson-board-status {
+    position: absolute;
+    inline-size: var(--pg-border-width);
+    block-size: var(--pg-border-width);
+    margin: calc(var(--pg-border-width) * -1);
+    padding: var(--pg-space-0);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .pg-lesson-board-toolbar {
+    position: absolute;
+    inset-block: var(--pg-space-1);
+    inset-inline-end: var(--pg-space-1);
+    display: flex;
+    flex-direction: column;
+    gap: var(--pg-space-1);
+    max-block-size: calc(100% - (var(--pg-space-1) * 2));
+  }
+
+  .pg-lesson-board-tools {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pg-space-1);
+    min-block-size: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .pg-lesson-board-close {
+    flex: 0 0 auto;
+    margin-block-start: auto;
+  }
+
+  .pg-lesson-board-button {
+    flex: 0 0 auto;
+    min-inline-size: var(--pg-touch-target);
+    min-block-size: var(--pg-touch-target);
+    padding-block: var(--pg-space-1);
+    padding-inline: var(--pg-space-1);
+    border: var(--pg-focus-width) solid var(--pg-wood-700);
+    border-radius: var(--pg-radius-control);
+    background: var(--pg-paper);
+    color: var(--pg-navy-700);
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: var(--pg-font-weight-strong);
+    cursor: pointer;
+  }
+
+  .pg-lesson-board-button[aria-pressed="true"] {
+    background: var(--pg-navy-700);
+    color: var(--pg-paper);
+  }
+
+  .pg-lesson-board-button:disabled {
+    opacity: calc(1 / 2);
+    cursor: default;
+  }
+
+  .pg-lesson-board-open {
+    box-shadow: var(--pg-shadow-panel);
+  }
+
+  .pg-lesson-board-surface {
+    position: absolute;
+    inset: 0;
+    min-block-size: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .pg-lesson-board-canvas {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    min-block-size: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    touch-action: none;
+  }
+}
+
+@media screen and (min-width: 800px) {
+  .pg-lesson-board-root {
+    inset-inline-start: var(--pg-float-inset);
+    inset-inline-end: auto;
+  }
+}
+
+/* END lesson-board */
+
+/* ==========================================================================
+   Layer 5 — Print
+   ========================================================================== */
+
+@media print {
+  body {
+    padding: var(--pg-space-0);
+    background-color: var(--pg-paper);
+    background-image: none;
+    color: var(--pg-slate-600);
+  }
+
+  /* ADR-0011: هامش الصفحة عقد لا صدفة. */
+  @page {
+    margin: 10mm;
+  }
+
+
+  .page-home main,
+  .page-not-found main {
+    width: var(--pg-size-full);
+    border: var(--pg-border-width) solid var(--pg-slate-600);
+    background-color: var(--pg-paper);
+    background-image: none;
+    box-shadow: none;
+  }
+
+  .page-lesson main {
+    width: var(--pg-size-full);
+    padding: var(--pg-space-0);
+    background-color: var(--pg-paper);
+    background-image: none;
+    box-shadow: none;
+  }
+
+  .page-lesson .lesson-viewer-controls,
+  .page-lesson .lesson-stage,
+  .page-lesson .lesson-notice,
+  .page-lesson .lesson-pen {
+    display: none;
+  }
+
+  /* ADR-0011: ترويسة الطباعة صندوق حتمي — 24px كروم رأسي كلي. */
+  .page-lesson .lesson-page h2 {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  /* الطباعة تتجاوز طيّ العارض دائمًا: الصفحات الـ22 وصورها كاملة. */
+  .page-lesson .lesson-pages[data-viewer-active] .lesson-page,
+  .page-lesson .lesson-pages[data-viewer-active] .lesson-page[data-current] .lesson-page-image {
+    display: block;
+  }
+
+  /* 6.2R عقد الطباعة: ورقة واحدة لكل أصل درس، 22 ورقة بلا زيادة.
+     الترانسكربت وترويسة الدرس وتذييله مستبعدة في الطباعة وحدها. */
+  .page-lesson .lesson-head,
+  .page-lesson .lesson-foot,
+  .page-lesson .lesson-transcript {
+    display: none;
+  }
+
+  .page-lesson .lesson-page,
+  .page-lesson .lesson-pages[data-viewer-active] .lesson-page[data-current] {
+    margin-bottom: var(--pg-space-0);
+    page-break-inside: avoid;
+    break-inside: avoid;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .page-lesson .lesson-page:last-child,
+  .page-lesson .lesson-pages[data-viewer-active] .lesson-page[data-current]:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .page-lesson .lesson-page-image,
+  .page-lesson .lesson-pages[data-viewer-active] .lesson-page[data-current] .lesson-page-image {
+    width: auto;
+    max-width: var(--pg-size-full);
+    height: auto;
+    margin: 0;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .advertisement {
+    max-height: none;
+  }
+
+  .advertisement-picture,
+  .center-card,
+  .contact-panel,
+  .hero-value {
+    background: none;
+    box-shadow: none;
+  }
+}
+
+/* لغة الشرح الصوتي: زرّان صغيران بجانب أدوات التشغيل، والمختار منهما معكوس. */
+.viewer-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pg-space-2);
+}
+
+.viewer-lang-btn[aria-pressed="true"] {
+  background-color: var(--pg-navy-700);
+  color: var(--pg-paper);
+}
+
+.page-lesson .viewer-panel .viewer-lang-btn {
+  flex: 0 0 auto;
+  padding: var(--pg-space-2) var(--pg-space-3);
+}

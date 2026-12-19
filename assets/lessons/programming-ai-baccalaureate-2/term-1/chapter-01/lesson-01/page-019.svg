@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1080"
+     height="1350"
+     viewBox="0 0 1080 1350"
+     preserveAspectRatio="xMidYMid meet"
+     style="width:100%;height:auto;max-width:1080px;display:block;margin:0 auto;">
+<defs>
+  <linearGradient id="pmDesk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#b07a45"/>
+    <stop offset="1" stop-color="#7d4f28"/>
+  </linearGradient>
+  <pattern id="pmRules" x="0" y="120" width="1080" height="40" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="39.5" x2="1080" y2="39.5" stroke="#cfe0f0" stroke-width="1.4"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="1080" height="1350" fill="url(#pmDesk)"/>
+<path d="M0 420 C 300 380, 700 470, 1080 410" fill="none" stroke="#3a2411" stroke-width="3" opacity=".12"/>
+<path d="M0 980 C 350 940, 720 1030, 1080 960" fill="none" stroke="#3a2411" stroke-width="3" opacity=".12"/>
+<rect x="40" y="38" width="1012" height="1290" fill="#3a2411" opacity=".18"/>
+<rect x="34" y="30" width="1012" height="1290" fill="#fffdf7"/>
+<rect x="67" y="120" width="946" height="1152" fill="url(#pmRules)"/>
+<rect x="67" y="64" width="946" height="1222" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+
+<!-- Shadows -->
+<rect x="109" y="688" width="870" height="368" rx="16" fill="#22303f" opacity=".12"/>
+<rect x="169" y="1111" width="110" height="110" rx="10" fill="#22303f" opacity=".18"/>
+<rect x="349" y="1111" width="110" height="110" rx="10" fill="#22303f" opacity=".18"/>
+<rect x="529" y="1111" width="110" height="110" rx="10" fill="#22303f" opacity=".18"/>
+<rect x="709" y="1111" width="110" height="110" rx="10" fill="#22303f" opacity=".18"/>
+<rect x="876" y="1106" width="68" height="120" rx="4" fill="#22303f" opacity=".18"/>
+
+<!-- Info card -->
+<rect x="105" y="682" width="870" height="368" rx="16" fill="#eaf2fb" stroke="#9db9d6" stroke-width="2"/>
+<rect x="961" y="698" width="6" height="336" rx="3" fill="#2f7fb5"/>
+
+<!-- Bullets -->
+<circle cx="966" cy="264" r="6" fill="#c0392b"/>
+<circle cx="114" cy="344" r="6" fill="#c0392b"/>
+<circle cx="966" cy="504" r="6" fill="#c0392b"/>
+<circle cx="114" cy="584" r="6" fill="#c0392b"/>
+
+<!-- Arrows of the memory illustration -->
+<line x1="285" y1="1160" x2="326" y2="1160" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="338,1160 326,1153 326,1167" fill="#c0392b"/>
+<line x1="465" y1="1160" x2="506" y2="1160" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="518,1160 506,1153 506,1167" fill="#c0392b"/>
+<line x1="645" y1="1160" x2="686" y2="1160" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="698,1160 686,1153 686,1167" fill="#c0392b"/>
+<line x1="825" y1="1160" x2="853" y2="1160" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="865,1160 853,1153 853,1167" fill="#c0392b"/>
+
+<!-- Memory illustration: chips doubling transistors until a limit wall -->
+<g transform="translate(220 1160)">
+  <line x1="-30" y1="-55" x2="-30" y2="-65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-10" y1="-55" x2="-10" y2="-65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="10" y1="-55" x2="10" y2="-65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="30" y1="-55" x2="30" y2="-65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-30" y1="55" x2="-30" y2="65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-10" y1="55" x2="-10" y2="65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="10" y1="55" x2="10" y2="65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="30" y1="55" x2="30" y2="65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="-55" y="-55" width="110" height="110" rx="10" fill="#7f95ab" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="-40" y="-40" width="80" height="80" rx="6" fill="#17457f"/>
+  <rect x="-16" y="-7" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="2" y="-7" width="14" height="14" rx="2" fill="#4fc3e8"/>
+</g>
+<g transform="translate(400 1160)">
+  <line x1="-30" y1="-55" x2="-30" y2="-65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-10" y1="-55" x2="-10" y2="-65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="10" y1="-55" x2="10" y2="-65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="30" y1="-55" x2="30" y2="-65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-30" y1="55" x2="-30" y2="65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-10" y1="55" x2="-10" y2="65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="10" y1="55" x2="10" y2="65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="30" y1="55" x2="30" y2="65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="-55" y="-55" width="110" height="110" rx="10" fill="#7f95ab" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="-40" y="-40" width="80" height="80" rx="6" fill="#17457f"/>
+  <rect x="-16" y="-16" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="2" y="-16" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="-16" y="2" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="2" y="2" width="14" height="14" rx="2" fill="#4fc3e8"/>
+</g>
+<g transform="translate(580 1160)">
+  <line x1="-30" y1="-55" x2="-30" y2="-65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-10" y1="-55" x2="-10" y2="-65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="10" y1="-55" x2="10" y2="-65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="30" y1="-55" x2="30" y2="-65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-30" y1="55" x2="-30" y2="65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-10" y1="55" x2="-10" y2="65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="10" y1="55" x2="10" y2="65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="30" y1="55" x2="30" y2="65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="-55" y="-55" width="110" height="110" rx="10" fill="#7f95ab" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="-40" y="-40" width="80" height="80" rx="6" fill="#17457f"/>
+  <rect x="-34" y="-16" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="-16" y="-16" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="2" y="-16" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="20" y="-16" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="-34" y="2" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="-16" y="2" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="2" y="2" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="20" y="2" width="14" height="14" rx="2" fill="#4fc3e8"/>
+</g>
+<g transform="translate(760 1160)">
+  <line x1="-30" y1="-55" x2="-30" y2="-65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-10" y1="-55" x2="-10" y2="-65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="10" y1="-55" x2="10" y2="-65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="30" y1="-55" x2="30" y2="-65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-30" y1="55" x2="-30" y2="65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-10" y1="55" x2="-10" y2="65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="10" y1="55" x2="10" y2="65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="30" y1="55" x2="30" y2="65" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="-55" y="-55" width="110" height="110" rx="10" fill="#7f95ab" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="-40" y="-40" width="80" height="80" rx="6" fill="#17457f"/>
+  <rect x="-34" y="-34" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="-16" y="-34" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="2" y="-34" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="20" y="-34" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="-34" y="-16" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="-16" y="-16" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="2" y="-16" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="20" y="-16" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="-34" y="2" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="-16" y="2" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="2" y="2" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="20" y="2" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="-34" y="20" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="-16" y="20" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="2" y="20" width="14" height="14" rx="2" fill="#4fc3e8"/>
+  <rect x="20" y="20" width="14" height="14" rx="2" fill="#4fc3e8"/>
+</g>
+<g>
+  <rect x="872" y="1100" width="68" height="120" rx="4" fill="#e8dfd1" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="874" y="1102" width="64" height="12" rx="2" fill="#c0392b"/>
+  <line x1="872" y1="1130" x2="940" y2="1130" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="872" y1="1160" x2="940" y2="1160" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="872" y1="1190" x2="940" y2="1190" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="906" y1="1114" x2="906" y2="1130" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="889" y1="1130" x2="889" y2="1160" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="923" y1="1130" x2="923" y2="1160" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="906" y1="1160" x2="906" y2="1190" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="889" y1="1190" x2="889" y2="1220" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="923" y1="1190" x2="923" y2="1220" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<g transform="translate(312 1120)">
+  <circle cx="0" cy="0" r="16" fill="#ffd24a" stroke="#22303f" stroke-width="2.5"/>
+  <path d="M -7 -1 L 0 -8 L 7 -1 M -7 7 L 0 0 L 7 7" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(492 1120)">
+  <circle cx="0" cy="0" r="16" fill="#ffd24a" stroke="#22303f" stroke-width="2.5"/>
+  <path d="M -7 -1 L 0 -8 L 7 -1 M -7 7 L 0 0 L 7 7" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(672 1120)">
+  <circle cx="0" cy="0" r="16" fill="#ffd24a" stroke="#22303f" stroke-width="2.5"/>
+  <path d="M -7 -1 L 0 -8 L 7 -1 M -7 7 L 0 0 L 7 7" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+
+<!-- Icon: chip beside bullet 1 -->
+<g transform="translate(880 410)">
+  <line x1="-12" y1="-26" x2="-12" y2="-18" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="0" y1="-26" x2="0" y2="-18" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="12" y1="-26" x2="12" y2="-18" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-12" y1="18" x2="-12" y2="26" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="0" y1="18" x2="0" y2="26" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="12" y1="18" x2="12" y2="26" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-26" y1="-12" x2="-18" y2="-12" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-26" y1="0" x2="-18" y2="0" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-26" y1="12" x2="-18" y2="12" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="18" y1="-12" x2="26" y2="-12" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="18" y1="0" x2="26" y2="0" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="18" y1="12" x2="26" y2="12" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="-18" y="-18" width="36" height="36" rx="4" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="-9" y="-9" width="18" height="18" rx="2" fill="#4fc3e8"/>
+</g>
+
+<!-- Icon: warning triangle beside bullet 2 -->
+<g transform="translate(220 520)">
+  <polygon points="0,-24 26,20 -26,20" fill="#ffd24a" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="-3" y="-10" width="6" height="16" rx="3" fill="#22303f"/>
+  <circle cx="0" cy="12" r="3.5" fill="#22303f"/>
+</g>
+
+<!-- Icon: open book beside card header -->
+<g transform="translate(620 722)">
+  <path d="M 0 -16 Q -13 -24 -26 -18 L -26 18 Q -13 12 0 20 Z" fill="#ffffff" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 0 -16 Q 13 -24 26 -18 L 26 18 Q 13 12 0 20 Z" fill="#dff1f7" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="-20" y1="-8" x2="-6" y2="-6" stroke="#8fc9f2" stroke-width="1.4"/>
+  <line x1="-20" y1="0" x2="-6" y2="2" stroke="#8fc9f2" stroke-width="1.4"/>
+  <line x1="6" y1="-6" x2="20" y2="-8" stroke="#2f7fb5" stroke-width="1.4"/>
+  <line x1="6" y1="2" x2="20" y2="0" stroke="#2f7fb5" stroke-width="1.4"/>
+</g>
+
+<!-- Text -->
+<text x="950" y="154" direction="rtl" unicode-bidi="plaintext" text-anchor="start" font-family="Tahoma, Arial, Segoe UI, sans-serif" font-size="30" fill="#225f9c">
+  <tspan x="950" dy="0">والآن اربط اللعبة <tspan font-weight="bold" fill="#17457f">بالكمبيوتر:</tspan></tspan>
+</text>
+<text x="120" y="194" direction="ltr" unicode-bidi="plaintext" text-anchor="start" font-family="Segoe Print, Comic Sans MS, Arial, sans-serif" font-size="29" fill="#152b42">
+  <tspan x="120" dy="0">Now link the game to the <tspan font-weight="bold" fill="#17457f">computer:</tspan></tspan>
+</text>
+
+<text x="950" y="274" direction="rtl" unicode-bidi="plaintext" text-anchor="start" font-family="Tahoma, Arial, Segoe UI, sans-serif" font-size="30" fill="#225f9c">
+  <tspan x="950" dy="0"><tspan font-weight="bold" fill="#c0392b">التضاعف</tspan> = عدد <tspan font-weight="bold" fill="#17457f">الترانزستورات</tspan> في الشريحة</tspan>
+  <tspan x="950" dy="40">يتضاعف تقريبًا كل عامين.</tspan>
+</text>
+<text x="132" y="354" direction="ltr" unicode-bidi="plaintext" text-anchor="start" font-family="Segoe Print, Comic Sans MS, Arial, sans-serif" font-size="29" fill="#152b42">
+  <tspan x="132" dy="0"><tspan font-weight="bold" fill="#c0392b">Doubling</tspan> = the number of <tspan font-weight="bold" fill="#17457f">transistors</tspan></tspan>
+  <tspan x="132" dy="40">on a chip roughly doubles about</tspan>
+  <tspan x="132" dy="40">every two years.</tspan>
+</text>
+
+<text x="950" y="514" direction="rtl" unicode-bidi="plaintext" text-anchor="start" font-family="Tahoma, Arial, Segoe UI, sans-serif" font-size="30" fill="#225f9c">
+  <tspan x="950" dy="0"><tspan font-weight="bold" fill="#c0392b">العجز عن الطي</tspan> = التصغير يقترب</tspan>
+  <tspan x="950" dy="40">الآن من <tspan font-weight="bold" fill="#17457f">حد فيزيائي.</tspan></tspan>
+</text>
+<text x="132" y="594" direction="ltr" unicode-bidi="plaintext" text-anchor="start" font-family="Segoe Print, Comic Sans MS, Arial, sans-serif" font-size="29" fill="#152b42">
+  <tspan x="132" dy="0"><tspan font-weight="bold" fill="#c0392b">Being unable to fold</tspan> = miniaturization</tspan>
+  <tspan x="132" dy="40">is now approaching a <tspan font-weight="bold" fill="#17457f">physical limit.</tspan></tspan>
+</text>
+
+<text x="935" y="714" direction="rtl" unicode-bidi="plaintext" text-anchor="start" font-family="Tahoma, Arial, Segoe UI, sans-serif" font-size="32" font-weight="bold" fill="#17457f">
+  <tspan x="935" dy="0">مصطلحات أساسية</tspan>
+</text>
+<text x="140" y="754" direction="ltr" unicode-bidi="plaintext" text-anchor="start" font-family="Segoe Print, Comic Sans MS, Arial, sans-serif" font-size="31" font-weight="bold" fill="#17457f">
+  <tspan x="140" dy="0">KEY TERMS</tspan>
+</text>
+
+<text x="935" y="794" direction="rtl" unicode-bidi="plaintext" text-anchor="start" font-family="Tahoma, Arial, Segoe UI, sans-serif" font-size="30" fill="#225f9c">
+  <tspan x="935" dy="0"><tspan font-weight="bold" fill="#c0392b">قانون مور</tspan> (Moore's Law) — ملاحظة تقول</tspan>
+  <tspan x="935" dy="40">إن عدد الترانزستورات في الدائرة المتكاملة</tspan>
+  <tspan x="935" dy="40"><tspan font-weight="bold" fill="#17457f">يتضاعف</tspan> تقريبًا كل عامين.</tspan>
+</text>
+<text x="140" y="914" direction="ltr" unicode-bidi="plaintext" text-anchor="start" font-family="Segoe Print, Comic Sans MS, Arial, sans-serif" font-size="29" fill="#152b42">
+  <tspan x="140" dy="0"><tspan font-weight="bold" fill="#c0392b">Moore's Law</tspan> — the observation that</tspan>
+  <tspan x="140" dy="40">the number of transistors on an</tspan>
+  <tspan x="140" dy="40">integrated circuit roughly <tspan font-weight="bold" fill="#17457f">doubles</tspan></tspan>
+  <tspan x="140" dy="40">every two years.</tspan>
+</text>
+</svg>

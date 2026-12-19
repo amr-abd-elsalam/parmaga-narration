@@ -1,0 +1,334 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1080"
+     height="1350"
+     viewBox="0 0 1080 1350"
+     preserveAspectRatio="xMidYMid meet"
+     style="width:100%;height:auto;max-width:1080px;display:block;margin:0 auto;">
+<defs>
+  <linearGradient id="pmDesk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#b07a45"/>
+    <stop offset="1" stop-color="#7d4f28"/>
+  </linearGradient>
+  <pattern id="pmRules" x="0" y="120" width="1080" height="40" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="39.5" x2="1080" y2="39.5" stroke="#cfe0f0" stroke-width="1.4"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="1080" height="1350" fill="url(#pmDesk)"/>
+<path d="M0 420 C 300 380, 700 470, 1080 410" fill="none" stroke="#3a2411" stroke-width="3" opacity=".12"/>
+<path d="M0 980 C 350 940, 720 1030, 1080 960" fill="none" stroke="#3a2411" stroke-width="3" opacity=".12"/>
+<rect x="40" y="38" width="1012" height="1290" fill="#3a2411" opacity=".18"/>
+<rect x="34" y="30" width="1012" height="1290" fill="#fffdf7"/>
+<rect x="67" y="120" width="946" height="1152" fill="url(#pmRules)"/>
+<rect x="67" y="64" width="946" height="1222" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+
+<defs>
+  <linearGradient id="ilPanel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#dff1f7"/>
+    <stop offset="1" stop-color="#ffffff"/>
+  </linearGradient>
+  <linearGradient id="ilHome" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff"/>
+    <stop offset="1" stop-color="#dff1f7"/>
+  </linearGradient>
+</defs>
+
+<!-- Shadows -->
+<rect x="109" y="328" width="870" height="208" rx="10" fill="#22303f" opacity=".12"/>
+<rect x="109" y="568" width="870" height="420" rx="20" fill="#22303f" opacity=".18"/>
+
+<!-- Key sentence strip -->
+<rect x="105" y="322" width="870" height="208" rx="10" fill="#fdf6d8"/>
+<rect x="961" y="338" width="6" height="176" rx="3" fill="#e0a55e"/>
+
+<!-- Face: thinking (beside the question) -->
+<g transform="translate(905 248)">
+  <circle cx="0" cy="0" r="26" fill="#ffd24a" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="-9" cy="-6" r="3.5" fill="#22303f"/>
+  <circle cx="9" cy="-6" r="3.5" fill="#22303f"/>
+  <path d="M -8 11 L 8 9" fill="none" stroke="#22303f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 4 -14 L 14 -17" fill="none" stroke="#22303f" stroke-width="3" stroke-linecap="round"/>
+</g>
+
+<!-- Strip icon: cloud -->
+<g transform="translate(860 460)">
+  <path d="M14 44 Q4 44 4 35 Q4 26 14 26 Q16 14 28 14 Q40 14 42 26 Q52 26 52 35 Q52 44 42 44 Z" fill="#ffffff" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M18 34 Q20 28 26 28" fill="none" stroke="#8fc9f2" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+
+<!-- Requested illustration panel -->
+<rect x="105" y="562" width="870" height="420" rx="20" fill="url(#ilPanel)"/>
+
+<!-- Cloud outline above the building roof -->
+<path d="M215 680 Q185 680 185 655 Q185 630 215 630 Q222 595 262 595 Q292 590 310 612 Q330 590 365 600 Q395 610 395 635 Q425 635 425 658 Q425 680 398 680 Z" fill="#ffffff" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M222 650 Q226 634 244 632" fill="none" stroke="#8fc9f2" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M330 624 Q348 616 362 626" fill="none" stroke="#8fc9f2" stroke-width="2.5" stroke-linecap="round"/>
+
+<!-- Data center building, cut open -->
+<rect x="154" y="706" width="310" height="154" fill="#22303f" opacity=".18"/>
+<rect x="150" y="700" width="310" height="160" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+<rect x="140" y="690" width="330" height="14" rx="3" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5"/>
+<rect x="168" y="718" width="274" height="142" fill="#dff1f7" stroke="#22303f" stroke-width="2.5"/>
+
+<g transform="translate(182 730)">
+  <rect x="0" y="0" width="52" height="130" rx="3" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+  <path d="M7 10h38v12h-38z m0 20h38v12h-38z m0 20h38v12h-38z m0 20h38v12h-38z m0 20h38v12h-38z" fill="#2f7fb5"/>
+  <circle cx="38" cy="16" r="3" fill="#2e7d32"/>
+  <circle cx="38" cy="36" r="3" fill="#4fc3e8"/>
+  <circle cx="38" cy="56" r="3" fill="#a9dcbe"/>
+  <circle cx="38" cy="76" r="3" fill="#2e7d32"/>
+  <circle cx="38" cy="96" r="3" fill="#4fc3e8"/>
+  <circle cx="29" cy="16" r="3" fill="#4fc3e8"/>
+  <circle cx="29" cy="56" r="3" fill="#2e7d32"/>
+  <rect x="7" y="112" width="38" height="6" rx="3" fill="#2f7fb5"/>
+</g>
+<g transform="translate(248 730)">
+  <rect x="0" y="0" width="52" height="130" rx="3" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+  <path d="M7 10h38v12h-38z m0 20h38v12h-38z m0 20h38v12h-38z m0 20h38v12h-38z m0 20h38v12h-38z" fill="#2f7fb5"/>
+  <circle cx="38" cy="16" r="3" fill="#4fc3e8"/>
+  <circle cx="38" cy="36" r="3" fill="#2e7d32"/>
+  <circle cx="38" cy="56" r="3" fill="#4fc3e8"/>
+  <circle cx="38" cy="76" r="3" fill="#a9dcbe"/>
+  <circle cx="38" cy="96" r="3" fill="#2e7d32"/>
+  <circle cx="29" cy="36" r="3" fill="#a9dcbe"/>
+  <circle cx="29" cy="76" r="3" fill="#4fc3e8"/>
+  <rect x="7" y="112" width="38" height="6" rx="3" fill="#2f7fb5"/>
+</g>
+<g transform="translate(314 730)">
+  <rect x="0" y="0" width="52" height="130" rx="3" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+  <path d="M7 10h38v12h-38z m0 20h38v12h-38z m0 20h38v12h-38z m0 20h38v12h-38z m0 20h38v12h-38z" fill="#2f7fb5"/>
+  <circle cx="38" cy="16" r="3" fill="#a9dcbe"/>
+  <circle cx="38" cy="36" r="3" fill="#4fc3e8"/>
+  <circle cx="38" cy="56" r="3" fill="#2e7d32"/>
+  <circle cx="38" cy="76" r="3" fill="#4fc3e8"/>
+  <circle cx="38" cy="96" r="3" fill="#a9dcbe"/>
+  <circle cx="29" cy="16" r="3" fill="#2e7d32"/>
+  <circle cx="29" cy="96" r="3" fill="#4fc3e8"/>
+  <rect x="7" y="112" width="38" height="6" rx="3" fill="#2f7fb5"/>
+</g>
+<g transform="translate(380 730)">
+  <rect x="0" y="0" width="52" height="130" rx="3" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+  <path d="M7 10h38v12h-38z m0 20h38v12h-38z m0 20h38v12h-38z m0 20h38v12h-38z m0 20h38v12h-38z" fill="#2f7fb5"/>
+  <circle cx="38" cy="16" r="3" fill="#2e7d32"/>
+  <circle cx="38" cy="36" r="3" fill="#a9dcbe"/>
+  <circle cx="38" cy="56" r="3" fill="#4fc3e8"/>
+  <circle cx="38" cy="76" r="3" fill="#2e7d32"/>
+  <circle cx="38" cy="96" r="3" fill="#4fc3e8"/>
+  <circle cx="29" cy="56" r="3" fill="#a9dcbe"/>
+  <circle cx="29" cy="76" r="3" fill="#4fc3e8"/>
+  <rect x="7" y="112" width="38" height="6" rx="3" fill="#2f7fb5"/>
+</g>
+
+<!-- Student's home -->
+<rect x="674" y="706" width="270" height="154" fill="#22303f" opacity=".18"/>
+<rect x="670" y="700" width="270" height="160" fill="url(#ilHome)" stroke="#22303f" stroke-width="2.5"/>
+<polygon points="660,700 805,640 950,700" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="885" y="720" width="45" height="50" fill="#4fc3e8" stroke="#22303f" stroke-width="2.5"/>
+<line x1="907" y1="722" x2="907" y2="768" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="887" y1="745" x2="928" y2="745" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+
+<!-- Desk and laptop -->
+<rect x="698" y="828" width="8" height="32" fill="#7d4f28" stroke="#22303f" stroke-width="2.5"/>
+<rect x="690" y="818" width="130" height="10" rx="3" fill="#b07a45" stroke="#22303f" stroke-width="2.5"/>
+<rect x="716" y="772" width="52" height="40" rx="4" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+<rect x="721" y="777" width="42" height="30" rx="2" fill="#4fc3e8"/>
+<rect x="726" y="783" width="24" height="5" rx="2" fill="#ffffff"/>
+<rect x="726" y="793" width="16" height="5" rx="2" fill="#dff1f7"/>
+<polygon points="706,818 774,818 770,811 710,811" fill="#e8dfd1" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+
+<!-- Chair -->
+<rect x="878" y="770" width="10" height="70" rx="4" fill="#7d4f28" stroke="#22303f" stroke-width="2.5"/>
+<rect x="834" y="840" width="6" height="20" fill="#7d4f28" stroke="#22303f" stroke-width="2.5"/>
+<rect x="876" y="840" width="6" height="20" fill="#7d4f28" stroke="#22303f" stroke-width="2.5"/>
+<rect x="828" y="832" width="60" height="9" rx="4" fill="#b07a45" stroke="#22303f" stroke-width="2.5"/>
+
+<!-- Student -->
+<g>
+  <rect x="800" y="824" width="44" height="13" rx="6" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="800" y="826" width="13" height="32" rx="5" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+  <ellipse cx="800" cy="859" rx="13" ry="5" fill="#22303f"/>
+  <path d="M828 834 L832 792 Q834 780 848 780 Q864 780 866 794 L868 834 Z" fill="#2e7d32" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="842" y="768" width="10" height="14" fill="#e8b98d"/>
+  <circle cx="847" cy="756" r="16" fill="#e8b98d" stroke="#22303f" stroke-width="2.5"/>
+  <path d="M832 752 Q834 736 850 738 Q864 740 863 758 L858 764 Q856 748 846 746 Q838 746 832 752 Z" fill="#2b211c"/>
+  <circle cx="839" cy="756" r="2" fill="#22303f"/>
+  <path d="M836 764 Q840 767 844 765" fill="none" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M842 788 Q820 798 790 804 L788 813 Q822 812 850 800 Z" fill="#2e7d32" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="785" cy="809" r="6" fill="#e8b98d" stroke="#22303f" stroke-width="2.5"/>
+</g>
+
+<!-- Connection line: laptop to data center -->
+<path d="M714 798 C 640 830, 560 750, 462 792" fill="none" stroke="#17457f" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="657" cy="805" r="6" fill="#4fc3e8" stroke="#22303f" stroke-width="2.5"/>
+<circle cx="597" cy="791" r="6" fill="#4fc3e8" stroke="#22303f" stroke-width="2.5"/>
+<circle cx="532" cy="780" r="6" fill="#4fc3e8" stroke="#22303f" stroke-width="2.5"/>
+
+<!-- Ground -->
+<rect x="125" y="860" width="830" height="10" rx="5" fill="#a9dcbe" stroke="#22303f" stroke-width="2.5"/>
+
+<rect x="105" y="562" width="870" height="420" rx="20" fill="none" stroke="#22303f" stroke-width="2.5"/>
+
+<!-- Lower band icons: cloud, network nodes, smile face -->
+<g transform="translate(424 1190)">
+  <path d="M14 44 Q4 44 4 35 Q4 26 14 26 Q16 14 28 14 Q40 14 42 26 Q52 26 52 35 Q52 44 42 44 Z" fill="#ffffff" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M18 34 Q20 28 26 28" fill="none" stroke="#8fc9f2" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<g transform="translate(512 1192)">
+  <line x1="28" y1="14" x2="12" y2="42" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="28" y1="14" x2="44" y2="42" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="12" y1="42" x2="44" y2="42" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="28" cy="14" r="9" fill="#2e7d32" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="12" cy="42" r="9" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="44" cy="42" r="9" fill="#4fc3e8" stroke="#22303f" stroke-width="2.5"/>
+</g>
+<g transform="translate(628 1218)">
+  <circle cx="0" cy="0" r="26" fill="#ffd24a" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="-9" cy="-6" r="3.5" fill="#22303f"/>
+  <circle cx="9" cy="-6" r="3.5" fill="#22303f"/>
+  <path d="M -11 7 Q 0 17 11 7" fill="none" stroke="#22303f" stroke-width="3" stroke-linecap="round"/>
+</g>
+
+<!-- Text: paragraph -->
+<text x="950"
+      y="154"
+      direction="rtl"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Tahoma, Arial, Segoe UI, sans-serif"
+      font-size="30"
+      fill="#225f9c">
+  <tspan x="950" dy="0">ثم <tspan fill="#c96a1b">«طار»</tspan> الحاسوب إلى <tspan font-weight="bold" fill="#c0392b">السحابة،</tspan></tspan>
+  <tspan x="950" dy="40">فهل تعرف أين توجد السحابة فعلًا؟</tspan>
+</text>
+
+<text x="120"
+      y="234"
+      direction="ltr"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Segoe Print, Comic Sans MS, Arial, sans-serif"
+      font-size="29"
+      fill="#152b42">
+  <tspan x="120" dy="0">Then the computer <tspan fill="#c96a1b">"flew"</tspan> to the <tspan font-weight="bold" fill="#c0392b">cloud.</tspan></tspan>
+  <tspan x="120" dy="40">Do you know where the cloud really is?</tspan>
+</text>
+
+<!-- Text: key sentence strip -->
+<text x="935"
+      y="354"
+      direction="rtl"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Tahoma, Arial, Segoe UI, sans-serif"
+      font-size="30"
+      font-weight="bold"
+      fill="#17457f">
+  <tspan x="935" dy="0">السحابة = كمبيوتر حد تاني،</tspan>
+  <tspan x="935" dy="40">في مبنى حقيقي، بتأجّره بالإنترنت.</tspan>
+</text>
+
+<text x="140"
+      y="434"
+      direction="ltr"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Segoe Print, Comic Sans MS, Arial, sans-serif"
+      font-size="29"
+      font-weight="bold"
+      fill="#17457f">
+  <tspan x="140" dy="0">The cloud = someone else's computer,</tspan>
+  <tspan x="140" dy="40">in a real building, that you rent</tspan>
+  <tspan x="140" dy="40">over the Internet.</tspan>
+</text>
+
+<!-- Text: illustration labels -->
+<text x="440"
+      y="914"
+      direction="rtl"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Tahoma, Arial, Segoe UI, sans-serif"
+      font-size="30"
+      fill="#225f9c">
+  <tspan x="440" dy="0">مركز بيانات حقيقي</tspan>
+</text>
+
+<text x="150"
+      y="954"
+      direction="ltr"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Segoe Print, Comic Sans MS, Arial, sans-serif"
+      font-size="29"
+      fill="#152b42">
+  <tspan x="150" dy="0">A real data center</tspan>
+</text>
+
+<text x="830"
+      y="914"
+      direction="rtl"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Tahoma, Arial, Segoe UI, sans-serif"
+      font-size="30"
+      fill="#225f9c">
+  <tspan x="830" dy="0">أنت</tspan>
+</text>
+
+<text x="780"
+      y="954"
+      direction="ltr"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Segoe Print, Comic Sans MS, Arial, sans-serif"
+      font-size="29"
+      fill="#152b42">
+  <tspan x="780" dy="0">You</tspan>
+</text>
+
+<text x="640"
+      y="634"
+      direction="rtl"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Tahoma, Arial, Segoe UI, sans-serif"
+      font-size="30"
+      fill="#225f9c">
+  <tspan x="640" dy="0">الإنترنت</tspan>
+</text>
+
+<text x="465"
+      y="674"
+      direction="ltr"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Segoe Print, Comic Sans MS, Arial, sans-serif"
+      font-size="29"
+      fill="#152b42">
+  <tspan x="465" dy="0">The Internet</tspan>
+</text>
+
+<!-- Text: caption -->
+<text x="950"
+      y="1034"
+      direction="rtl"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Tahoma, Arial, Segoe UI, sans-serif"
+      font-size="30"
+      fill="#225f9c">
+  <tspan x="950" dy="0">السحابة ليست في السماء،</tspan>
+  <tspan x="950" dy="40">بل <tspan font-weight="bold" fill="#17457f">أجهزة حقيقية</tspan> في <tspan font-weight="bold" fill="#17457f">مكان حقيقي.</tspan></tspan>
+</text>
+
+<text x="120"
+      y="1114"
+      direction="ltr"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Segoe Print, Comic Sans MS, Arial, sans-serif"
+      font-size="29"
+      fill="#152b42">
+  <tspan x="120" dy="0">The cloud is not in the sky;</tspan>
+  <tspan x="120" dy="40">it is <tspan font-weight="bold" fill="#17457f">real machines</tspan> in a <tspan font-weight="bold" fill="#17457f">real place.</tspan></tspan>
+</text>
+</svg>

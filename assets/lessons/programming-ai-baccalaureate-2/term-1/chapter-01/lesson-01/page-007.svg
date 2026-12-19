@@ -1,0 +1,300 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1080"
+     height="1350"
+     viewBox="0 0 1080 1350"
+     preserveAspectRatio="xMidYMid meet"
+     style="width:100%;height:auto;max-width:1080px;display:block;margin:0 auto;">
+<defs>
+  <linearGradient id="pmDesk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#b07a45"/>
+    <stop offset="1" stop-color="#7d4f28"/>
+  </linearGradient>
+  <pattern id="pmRules" x="0" y="120" width="1080" height="40" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="39.5" x2="1080" y2="39.5" stroke="#cfe0f0" stroke-width="1.4"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="1080" height="1350" fill="url(#pmDesk)"/>
+<path d="M0 420 C 300 380, 700 470, 1080 410" fill="none" stroke="#3a2411" stroke-width="3" opacity=".12"/>
+<path d="M0 980 C 350 940, 720 1030, 1080 960" fill="none" stroke="#3a2411" stroke-width="3" opacity=".12"/>
+<rect x="40" y="38" width="1012" height="1290" fill="#3a2411" opacity=".18"/>
+<rect x="34" y="30" width="1012" height="1290" fill="#fffdf7"/>
+<rect x="67" y="120" width="946" height="1152" fill="url(#pmRules)"/>
+<rect x="67" y="64" width="946" height="1222" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+
+<defs>
+  <linearGradient id="ilPanel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#dff1f7"/>
+    <stop offset="1" stop-color="#ffffff"/>
+  </linearGradient>
+</defs>
+
+<!-- Shadows -->
+<rect x="109" y="128" width="870" height="488" rx="16" fill="#22303f" opacity=".12"/>
+<rect x="109" y="640" width="870" height="336" rx="20" fill="#22303f" opacity=".18"/>
+
+<!-- Info card -->
+<rect x="105" y="122" width="870" height="488" rx="16" fill="#eaf2fb" stroke="#9db9d6" stroke-width="2"/>
+<rect x="961" y="138" width="6" height="456" rx="3" fill="#2f7fb5"/>
+
+<!-- Illustration panel -->
+<rect x="105" y="634" width="870" height="336" rx="20" fill="url(#ilPanel)" stroke="#22303f" stroke-width="2.5"/>
+
+<!-- Arrows -->
+<line x1="792" y1="780" x2="676" y2="780" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="664,780 678,772 678,788" fill="#c0392b"/>
+<line x1="576" y1="810" x2="452" y2="810" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="440,810 454,802 454,818" fill="#c0392b"/>
+
+<!-- Vacuum tube -->
+<g>
+  <ellipse cx="850" cy="765" rx="70" ry="80" fill="#f0c48c" opacity=".35"/>
+  <path d="M844 664 L850 652 L856 664" fill="#dff1f7" stroke="#22303f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M805 820 L805 720 Q805 662 850 662 Q895 662 895 720 L895 820 Z" fill="#dff1f7" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="826" y="728" width="48" height="66" rx="4" fill="none" stroke="#7f95ab" stroke-width="2.5"/>
+  <path d="M838 800 L838 745 L850 760 L862 745 L862 800" fill="none" stroke="#c96a1b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="850" cy="760" r="5" fill="#c96a1b"/>
+  <path d="M815 730 Q815 690 836 680" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="800" y="818" width="100" height="34" rx="6" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+  <line x1="815" y1="835" x2="885" y2="835" stroke="#2f7fb5" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="825" y1="852" x2="825" y2="864" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="850" y1="852" x2="850" y2="864" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="875" y1="852" x2="875" y2="864" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+
+<!-- Transistor -->
+<g>
+  <rect x="601" y="804" width="6" height="56" rx="2" fill="#7f95ab" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="617" y="804" width="6" height="56" rx="2" fill="#7f95ab" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="633" y="804" width="6" height="56" rx="2" fill="#7f95ab" stroke="#22303f" stroke-width="2.5"/>
+  <path d="M590 806 L590 766 Q590 744 620 744 Q650 744 650 766 L650 806 Z" fill="#17457f" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="598" y="760" width="8" height="34" rx="3" fill="#2f7fb5"/>
+</g>
+
+<!-- Chip -->
+<g>
+  <line x1="388" y1="782" x2="388" y2="790" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="400" y1="782" x2="400" y2="790" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="412" y1="782" x2="412" y2="790" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="388" y1="830" x2="388" y2="838" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="400" y1="830" x2="400" y2="838" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="412" y1="830" x2="412" y2="838" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="372" y1="798" x2="380" y2="798" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="372" y1="810" x2="380" y2="810" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="372" y1="822" x2="380" y2="822" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="420" y1="798" x2="428" y2="798" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="420" y1="810" x2="428" y2="810" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="420" y1="822" x2="428" y2="822" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="380" y="790" width="40" height="40" rx="4" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="391" y="801" width="18" height="18" rx="2" fill="#4fc3e8" stroke="#22303f" stroke-width="2.5"/>
+</g>
+
+<!-- Magnified view -->
+<g>
+  <line x1="370" y1="796" x2="324" y2="722" stroke="#2f7fb5" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="370" y1="824" x2="324" y2="798" stroke="#2f7fb5" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="234" cy="766" r="100" fill="#22303f" opacity=".18"/>
+  <circle cx="230" cy="760" r="100" fill="#7f95ab" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="230" cy="760" r="90" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+  <path d="M172 702h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8z
+           M172 720h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8z
+           M172 738h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8z
+           M172 756h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8z
+           M172 774h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8z
+           M172 792h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8z
+           M172 810h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8zm18 0h8v8h-8z" fill="#4fc3e8"/>
+  <path d="M168 700 Q190 676 222 672" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+
+<!-- Card icons: chip and open book -->
+<g transform="translate(790 524)">
+  <line x1="20" y1="4" x2="20" y2="12" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="28" y1="4" x2="28" y2="12" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="36" y1="4" x2="36" y2="12" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="20" y1="44" x2="20" y2="52" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="28" y1="44" x2="28" y2="52" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="36" y1="44" x2="36" y2="52" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="4" y1="20" x2="12" y2="20" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="4" y1="28" x2="12" y2="28" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="4" y1="36" x2="12" y2="36" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="44" y1="20" x2="52" y2="20" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="44" y1="28" x2="52" y2="28" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="44" y1="36" x2="52" y2="36" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="12" y="12" width="32" height="32" rx="4" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="21" y="21" width="14" height="14" rx="2" fill="#8fc9f2" stroke="#22303f" stroke-width="2.5"/>
+</g>
+<g transform="translate(866 520)">
+  <path d="M32 16 Q20 8 4 12 L4 52 Q20 48 32 56 Z" fill="#ffffff" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M32 16 Q44 8 60 12 L60 52 Q44 48 32 56 Z" fill="#dff1f7" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="10" y1="22" x2="26" y2="24" stroke="#8fc9f2" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="10" y1="32" x2="26" y2="34" stroke="#8fc9f2" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="38" y1="24" x2="54" y2="22" stroke="#2f7fb5" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="38" y1="34" x2="54" y2="32" stroke="#2f7fb5" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+
+<!-- Lower band icons: bulb, smile face, star -->
+<g transform="translate(424 1190)">
+  <line x1="28" y1="0" x2="28" y2="2" stroke="#ffd24a" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="6" y1="8" x2="9" y2="10" stroke="#c96a1b" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="50" y1="8" x2="47" y2="10" stroke="#c96a1b" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="28" cy="22" r="16" fill="#ffd24a" stroke="#22303f" stroke-width="2.5"/>
+  <path d="M23 26 L28 20 L33 26" fill="none" stroke="#c96a1b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="21" y="38" width="14" height="12" rx="3" fill="#7f95ab" stroke="#22303f" stroke-width="2.5"/>
+  <line x1="24" y1="54" x2="32" y2="54" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<g transform="translate(540 1218)">
+  <circle cx="0" cy="0" r="26" fill="#ffd24a" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="-9" cy="-6" r="3.5" fill="#22303f"/>
+  <circle cx="9" cy="-6" r="3.5" fill="#22303f"/>
+  <path d="M -11 7 Q 0 17 11 7" fill="none" stroke="#22303f" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g transform="translate(600 1190)">
+  <polygon points="28,2 34.5,19.1 52.7,20 38.5,31.4 43.3,49 28,39 12.7,49 17.5,31.4 3.3,20 21.5,19.1" fill="#ffd24a" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+</g>
+
+<!-- Text: Info card -->
+<text x="935"
+      y="154"
+      direction="rtl"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Tahoma, Arial, Segoe UI, sans-serif"
+      font-size="32"
+      font-weight="bold"
+      fill="#17457f">
+  <tspan x="935" dy="0">مصطلحات المحطة 1</tspan>
+</text>
+
+<text x="140"
+      y="194"
+      direction="ltr"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Segoe Print, Comic Sans MS, Arial, sans-serif"
+      font-size="31"
+      font-weight="bold"
+      fill="#17457f">
+  <tspan x="140" dy="0">STATION 1 TERMS</tspan>
+</text>
+
+<text x="935"
+      y="234"
+      direction="rtl"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Tahoma, Arial, Segoe UI, sans-serif"
+      font-size="30"
+      fill="#225f9c">
+  <tspan x="935" dy="0"><tspan font-weight="bold" fill="#c0392b">الترانزستور</tspan> — <tspan font-weight="bold" fill="#17457f">مفتاح إلكتروني</tspan> صغير جدًا</tspan>
+  <tspan x="935" dy="40">يفتح مرور التيار أو يغلقه، فيمثل <tspan fill="#c96a1b">1 أو 0.</tspan></tspan>
+  <tspan x="935" dy="40">حل محل الصمام لأنه أصغر وأبرد</tspan>
+  <tspan x="935" dy="40">وأوفر في الطاقة.</tspan>
+</text>
+
+<text x="140"
+      y="394"
+      direction="ltr"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Segoe Print, Comic Sans MS, Arial, sans-serif"
+      font-size="29"
+      fill="#152b42">
+  <tspan x="140" dy="0"><tspan font-weight="bold" fill="#c0392b">transistor</tspan> — a very small</tspan>
+  <tspan x="140" dy="40"><tspan font-weight="bold" fill="#17457f">electronic switch</tspan> that turns current</tspan>
+  <tspan x="140" dy="40">on or off, representing <tspan fill="#c96a1b">1 or 0.</tspan></tspan>
+  <tspan x="140" dy="40">It replaced the vacuum tube</tspan>
+  <tspan x="140" dy="40">because it is smaller, cooler,</tspan>
+  <tspan x="140" dy="40">and uses less power.</tspan>
+</text>
+
+<!-- Text: Illustration labels -->
+<text x="945"
+      y="914"
+      direction="rtl"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Tahoma, Arial, Segoe UI, sans-serif"
+      font-size="30"
+      fill="#225f9c">
+  <tspan x="945" dy="0">الصمام المفرغ</tspan>
+</text>
+
+<text x="755"
+      y="954"
+      direction="ltr"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Segoe Print, Comic Sans MS, Arial, sans-serif"
+      font-size="29"
+      fill="#152b42">
+  <tspan x="755" dy="0">Vacuum tube</tspan>
+</text>
+
+<text x="700"
+      y="914"
+      direction="rtl"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Tahoma, Arial, Segoe UI, sans-serif"
+      font-size="30"
+      fill="#225f9c">
+  <tspan x="700" dy="0">الترانزستور</tspan>
+</text>
+
+<text x="533"
+      y="954"
+      direction="ltr"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Segoe Print, Comic Sans MS, Arial, sans-serif"
+      font-size="29"
+      fill="#152b42">
+  <tspan x="533" dy="0">Transistor</tspan>
+</text>
+
+<text x="450"
+      y="914"
+      direction="rtl"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Tahoma, Arial, Segoe UI, sans-serif"
+      font-size="30"
+      fill="#225f9c">
+  <tspan x="450" dy="0">الشريحة</tspan>
+</text>
+
+<text x="365"
+      y="954"
+      direction="ltr"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Segoe Print, Comic Sans MS, Arial, sans-serif"
+      font-size="29"
+      fill="#152b42">
+  <tspan x="365" dy="0">Chip</tspan>
+</text>
+
+<!-- Text: Caption -->
+<text x="950"
+      y="1034"
+      direction="rtl"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Tahoma, Arial, Segoe UI, sans-serif"
+      font-size="30"
+      fill="#225f9c">
+  <tspan x="950" dy="0">من مفتاح بحجم لمبة</tspan>
+  <tspan x="950" dy="40">إلى <tspan font-weight="bold" fill="#17457f">مليارات المفاتيح</tspan> على <tspan font-weight="bold" fill="#17457f">شريحة واحدة.</tspan></tspan>
+</text>
+
+<text x="120"
+      y="1114"
+      direction="ltr"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Segoe Print, Comic Sans MS, Arial, sans-serif"
+      font-size="29"
+      fill="#152b42">
+  <tspan x="120" dy="0">From a switch the size of a light bulb</tspan>
+  <tspan x="120" dy="40">to <tspan font-weight="bold" fill="#17457f">billions of switches</tspan> on <tspan font-weight="bold" fill="#17457f">one chip.</tspan></tspan>
+</text>
+</svg>
