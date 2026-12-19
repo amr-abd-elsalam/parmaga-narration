@@ -1837,6 +1837,22 @@ summary:focus-visible {
 /* زر البورد العائم لم يبق له دور: البورد من ورقة «المزيد». */
 .page-lesson .pg-lesson-board-root { display: none !important; }
 
+.page-lesson .lesson-viewer-controls .viewer-status.viewer-sr,
+.page-lesson .lesson-viewer-controls .viewer-status[data-viewer-status] {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  inset-inline-start: 0 !important;
+  inset-block-start: 0 !important;
+}
+
 .viewer-sr {
   position: absolute;
   inline-size: 1px; block-size: 1px;

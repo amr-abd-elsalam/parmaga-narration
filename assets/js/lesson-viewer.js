@@ -146,6 +146,8 @@
        وmode مشتق منه لا مستقل عنه: 'static' في FULL و'interactive' فيما
        سواه، ولا يُكتب إلا في setPhase. فلا مصدر حالة ثانٍ ولا مزامنة. */
     phase: 'FULL',
+    startAt: 0,
+    startTime: 0,
     mode: 'static',
     mounted: false,
     alignOnFirstMount: false,
@@ -3107,6 +3109,10 @@
     autoAdvance = true;
     state.prop = plan;
     state.queue = playOrder(queueProposed(plan, true));
+    var fromIdx = state.startAt || 0;
+    var fromTime = state.startTime || 0;
+    state.startAt = 0;
+    state.startTime = 0;
     state.at = 0;
     /* صفحة بلا مقطع: stopSync يعيد العامل إلى 1 ويُبقي السلوك كما هو اليوم. */
     stopSync();
@@ -3129,6 +3135,16 @@
     setPhase('INTERACTIVE_RUNNING');
     setStatus(statusLine('جارٍ العرض'));
     updateButtons();
+    if (fromIdx > 0) {
+      /* إعادة جملة: ما قبل المقطع يُعرض مكتملًا، والقلم يبدأ من أول عنصر فيه. */
+      for (var pi = 0; pi < fromIdx && pi < state.queue.length; pi += 1) {
+        try { completeItem(state.queue[pi]); sync.done += (state.queue[pi].__work || 0); } catch (err) { reportSoft(err); }
+      }
+      state.at = fromIdx;
+    }
+    if (fromTime > 0 && narration.el) {
+      try { narration.el.currentTime = fromTime; } catch (err2) { reportSoft(err2); }
+    }
     next(gen);
   }
 
@@ -3278,18 +3294,31 @@
   }
 
   /* أعد الجملة: يعود إلى بداية المقطع المنطوق الذي يحتوي الزمن الحالي. */
+  /* أعد الجملة: يُعاد تشغيل الكتابة والصوت معًا من أول عنصر في المقطع الحالي. */
   function onReplayLine() {
     var a = narration.el;
     if (!a || !isFinite(a.duration)) { return; }
     var segs = timelineFor(state.current, narration.lang);
-    var at = a.currentTime, target = 0;
+    var at = a.currentTime, k = -1;
     if (segs && segs.length) {
       for (var i = 0; i < segs.length; i += 1) {
-        if (at >= segs[i].t) { target = segs[i].t; }
+        if (at >= segs[i].t - 0.05) { k = i; }
       }
     }
-    try { a.currentTime = target; } catch (err) { reportSoft(err); }
-    if (a.paused && state.running) { resumeAnimation(); } else if (a.paused) { playNarration(narration.gen); }
+    if (k < 0) { return; }
+    var idx = -1;
+    for (var q = 0; q < state.queue.length; q += 1) {
+      if (state.queue[q].__seg === k) { idx = q; break; }
+    }
+    if (idx < 0) { return; }
+    if (state.mode === 'interactive' && state.mounted && activeRoot && activePlan) {
+      state.startAt = idx;
+      state.startTime = segs[k].t;
+      autoAdvance = true;
+      startAnimation();
+      return;
+    }
+    try { a.currentTime = segs[k].t; } catch (err) { reportSoft(err); }
     paintProgress();
   }
 
@@ -3479,11 +3508,7 @@
       for (var lb = 0; lb < el.langBtns.length; lb += 1) {
         el.langBtns[lb].addEventListener('click', onLangClick);
       }
-      if (el.status) {
-        el.status.addEventListener('click', onStatusSeek);
-        el.status.style.cursor = 'pointer';
-        el.status.setAttribute('title', 'انقر للانتقال داخل المقطع');
-      }
+      /* سطر الحالة منطقة إعلان صامتة فقط: لا عنوان ولا نقر، والشريط هو الموضع. */
       el.fabNav.addEventListener('click', function () { onDisclosureClick('nav'); });
       el.fabMotion.addEventListener('click', function () { onDisclosureClick('motion'); });
       controls.addEventListener('keydown', onControlsKeydown);
