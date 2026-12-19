@@ -412,8 +412,8 @@
      تقدير عمل الخطة ÷ مدة المقطع، ثم تصحّحه حلقة دورية من ساعة الصوت نفسه
      (currentTime) فلا يتراكم انحراف المؤقتات ولا الـjitter.
      sync.done وsync.total بالوحدات غير المقيسة نفسها التي تمرّ على scaled(). */
-  var PACE_MIN = 0.5, PACE_MAX = 2.5, RATE_MIN = 0.5, RATE_MAX = 2.5;
-  var sync = { on: false, factor: 1, total: 0, done: 0, timer: 0 };
+  var PACE_MIN = 0.5, PACE_MAX = 2.5, RATE_MIN = 0.5, RATE_MAX = 2.5, LINE_PACE_MAX = 6;
+  var sync = { on: false, factor: 1, total: 0, done: 0, timer: 0, timelineOn: false };
 
   function clampNum(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
 
@@ -2004,7 +2004,7 @@
   var LANG_KEY = 'parmaga.lang';
   var LANG_LIST = ['ar', 'en'];
   /* narration.gen هو حارس الجيل نفسه: أي callback بعده يُسقط نفسه. */
-  var narration = { el: null, gen: -1, page: 0, lang: 'ar', index: null };
+  var narration = { el: null, gen: -1, page: 0, lang: 'ar', index: null, timelines: { ar: null, en: null } };
 
   function readLang() {
     var v = null;
@@ -2040,6 +2040,84 @@
     return idx;
   }
 
+  /* خطوط الزمن: audio/timeline-<lang>.json. الصفحة بلا مدخل تعمل كما هي اليوم. */
+  function loadTimeline(lang) {
+    if (!NARRATION_MODE || typeof window.fetch !== 'function') { return; }
+    if (narration.timelines[lang] !== null) { return; }
+    narration.timelines[lang] = {};
+    window.fetch('audio/timeline-' + lang + '.json').then(function (res) {
+      return res.ok ? res.json() : null;
+    }).then(function (data) {
+      narration.timelines[lang] = (data && typeof data === 'object') ? data : {};
+    }).catch(function () { narration.timelines[lang] = {}; });
+  }
+
+  function timelineFor(page, lang) {
+    var tl = narration.timelines[lang];
+    if (!tl) { return null; }
+    var segs = tl['page-' + pad3(page)];
+    return (segs && segs.length) ? segs : null;
+  }
+
+  /* نوافذ السطور: سطور الصفحة المكتوبة تُوزَّع على مقاطع الصوت بحصة الحروف
+     المتراكمة، فتحصل كل جملة مكتوبة على نافذة [بداية، نهاية) من زمن المقطع. */
+  function applyLineWindows() {
+    sync.timelineOn = false;
+    var segs = timelineFor(state.current, narration.lang);
+    if (!segs) { return false; }
+    var lines = [], total = 0, i;
+    state.queue.forEach(function (it) {
+      if (it.type !== 'line') { return; }
+      var n = splitGraphemes(it.line.original).length;
+      it.__chars = n;
+      if (n > 0) { lines.push(it); total += n; }
+    });
+    if (!lines.length || !total) { return false; }
+    var D = 0;
+    for (i = 0; i < segs.length; i += 1) { D += segs[i].d; }
+    if (!(D > 0)) { return false; }
+    function timeAt(frac) {
+      var target = frac * D, acc = 0;
+      for (var k = 0; k < segs.length; k += 1) {
+        if (target <= acc + segs[k].d) { return segs[k].t + (target - acc); }
+        acc += segs[k].d;
+      }
+      var last = segs[segs.length - 1];
+      return last.t + last.d;
+    }
+    var acc2 = 0;
+    lines.forEach(function (it) {
+      var f0 = acc2 / total;
+      acc2 += it.__chars;
+      it.__win = { start: timeAt(f0), end: timeAt(acc2 / total) };
+    });
+    sync.timelineOn = true;
+    if (window.__pgTrace) {
+      window.__pgTrace.windows = lines.map(function (it) {
+        return { start: +it.__win.start.toFixed(2), end: +it.__win.end.toFixed(2), chars: it.__chars };
+      });
+    }
+    return true;
+  }
+
+  /* كم ينتظر السطر قبل نافذته، بالزمن الحقيقي (المقطع هو الساعة). */
+  function holdFor(item) {
+    var a = narration.el;
+    if (!a || a.paused || !isFinite(a.duration)) { return 0; }
+    var ms = ((item.__win.start - a.currentTime) / effRate()) * 1000;
+    if (!isFinite(ms) || ms < 0) { return 0; }
+    return Math.min(ms, 10000);
+  }
+
+  /* عامل السطر: يلحق بنهاية نافذته من موضعه الآن، لا من بدايتها. */
+  function setLineFactor(item) {
+    var a = narration.el;
+    var now = (a && isFinite(a.duration)) ? a.currentTime : item.__win.start;
+    var rem = Math.max(0.15, item.__win.end - now);
+    /* داخل السطر يُسمح بمدى أوسع: النافذة هي الحكم، والقلم يلحق بها. */
+    sync.factor = clampNum(lineWork(item.line) / (rem * 1000), PACE_MIN, LINE_PACE_MAX);
+  }
+
   function loadNarrationIndex() {
     if (!NARRATION_MODE || typeof window.fetch !== 'function') { return; }
     window.fetch('audio/manifest.json').then(function (res) {
@@ -2047,6 +2125,8 @@
     }).then(function (data) {
       narration.index = readNarrationIndex(data);
     }).catch(function () { narration.index = { ar: [], en: [] }; });
+    loadTimeline('ar');
+    if (readLang() === 'en') { loadTimeline('en'); }
   }
 
   function audioEl() {
@@ -2172,22 +2252,31 @@
     var a = narration.el;
     if (!sync.on || !a || state.paused) { return; }
     if (!isFinite(a.duration) || a.duration <= 0) { return; }
-    var remClip = a.duration - a.currentTime;
-    var remWork = sync.total - sync.done;
-    if (remWork <= 0) { return; }
-    var target = clampNum(remWork / (1000 * Math.max(0.15, remClip - 0.25)), PACE_MIN, PACE_MAX);
-    sync.factor = clampNum(sync.factor * 0.5 + target * 0.5, PACE_MIN, PACE_MAX);
-    /* الوقت المنقضي / الكلي في سطر الحالة، مرتين في الثانية. */
+    if (!sync.timelineOn) {
+      var remClip = a.duration - a.currentTime;
+      var remWork = sync.total - sync.done;
+      if (remWork > 0) {
+        var target = clampNum(remWork / (1000 * Math.max(0.15, remClip - 0.25)), PACE_MIN, PACE_MAX);
+        sync.factor = clampNum(sync.factor * 0.5 + target * 0.5, PACE_MIN, PACE_MAX);
+      }
+    }
     if (state.running && el.status) {
       setStatus(statusLine('جارٍ العرض') + ' · ' + fmtTime(a.currentTime) + ' / ' + fmtTime(a.duration));
     }
+    return;
   }
 
   /* العامل الأولي من مدة المقطع وحده، قبل أن تبدأ الحلقة في التصحيح.
      مرورتان: العامل يغيّر تكميم لقطات الرسم فيتغيّر التقدير معه. */
   function armSync(a) {
     var set = function () {
-      if (!isFinite(a.duration) || a.duration <= 0 || !sync.total) { return; }
+      if (!isFinite(a.duration) || a.duration <= 0) { return; }
+      if (sync.timelineOn) {
+        sync.on = true;
+        if (!sync.timer) { sync.timer = window.setInterval(syncTick, 200); }
+        return;
+      }
+      if (!sync.total) { return; }
       var sp = effRate();
       sync.factor = clampNum(planWork(sp) / (a.duration * 1000), PACE_MIN, PACE_MAX);
       sync.total = planWork(sp * sync.factor);
@@ -2274,8 +2363,21 @@
   function next(g) {
     if (isStale(g)) { return; }
     if (state.at >= state.queue.length) { finish(); return; }
+    var ahead = state.queue[state.at];
+    if (ahead && ahead.type === 'line' && ahead.__win && sync.timelineOn) {
+      var waitMs = holdFor(ahead);
+      if (waitMs > 30) {
+        state.inProg = null;
+        later(g, function () { next(g); }, waitMs);
+        return;
+      }
+      setLineFactor(ahead);
+    }
     var item = state.queue[state.at];
     state.at += 1; state.inProg = item; markLog();
+    if (window.__pgTrace && item.type === 'line' && item.__win && narration.el) {
+      window.__pgTrace.starts.push(+narration.el.currentTime.toFixed(2));
+    }
     if (item.type === 'block') {
       state.inProg = null;
       sync.done += BASE_BLOCK_MS;
@@ -2960,6 +3062,7 @@
     stopSync();
     sync.total = planWork(effRate());
     sync.done = 0;
+    applyLineWindows();
     prepare();
     if (state.penVisible) { ensurePen(activeRoot); }
     if (NARRATION_MODE) {
