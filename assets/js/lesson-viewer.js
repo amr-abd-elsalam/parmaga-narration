@@ -2888,7 +2888,7 @@
       }
     }
     if (el.count) {
-      el.count.innerHTML = '<span data-viewer-count-now>' + state.current + '</span><span class="viewer-count-total"> / ' + state.pages.length + '</span>';
+      el.count.textContent = String(state.current);
     }
     if (el.play) {
       /* اسم الفعل التالي لا وصف الحالة الحالية، والأيقونة تتبعه. */
@@ -3315,9 +3315,19 @@
   function onRangeInput(evt) {
     var v = parseFloat(evt.target.value);
     if (!isFinite(v)) { return; }
-    seekToFraction(v / 100);
-    /* أثناء السحب القيمة للمستخدم؛ وعند الإفلات يُعاد رسمها من الحالة. */
-    if (evt.type === 'change') { rangeBusy = false; paintProgress(true); }
+    var f = clampNum(v / 100, 0, 1);
+    var a = narration.el;
+    var t = (a && isFinite(a.duration)) ? f * a.duration : 0;
+    if (evt.type === 'change') {
+      rangeBusy = false;
+      /* عند الإفلات تُطابق الصفحة الموضع: يُعاد بناؤها من النقطة المطلوبة. */
+      if (resyncToTime(t, state.paused)) { paintProgress(true); return; }
+      seekToFraction(f);
+      paintProgress(true);
+      return;
+    }
+    /* أثناء السحب: الصوت والشريط يتحركان مع الإصبع، والصفحة تلحق عند الإفلات. */
+    seekToFraction(f);
   }
 
   /* أعد الجملة: يعود إلى بداية المقطع المنطوق الذي يحتوي الزمن الحالي. */
@@ -3400,6 +3410,31 @@
     try { a.currentTime = target; } catch (err) { reportSoft(err); }
     if (sync.total > 0) { sync.done = f * sync.total; }
     paintProgress(true);
+  }
+
+  /* فهرس أول عنصر لم يكتمل عند زمن معيّن: ما قبله مكتوب، وما بعده لم يُكتب. */
+  function queueIndexAt(t) {
+    var last = 0, i;
+    for (i = 0; i < state.queue.length; i += 1) {
+      var it = state.queue[i];
+      if (!it.__win) { continue; }                 /* شكل/رسم: يبقى في مكانه */
+      if (it.__win.end <= t + 0.02) { last = i + 1; } else { return i; }
+    }
+    return clampNum(last, 0, state.queue.length);   /* كل السطور انتهت: الرسوم تكمل */
+  }
+
+  /* سحب الشريط: يُعاد بناء الصفحة عند الزمن المطلوب — المكتوب قبل النقطة
+     يظهر كاملًا، وما بعدها يعود فارغًا ثم يُكتب من جديد. */
+  function resyncToTime(t, keepPaused) {
+    if (state.mode !== 'interactive' || !state.mounted || !activeRoot || !activePlan) { return false; }
+    var a = narration.el;
+    if (!a || !isFinite(a.duration) || a.duration <= 0) { return false; }
+    var idx = queueIndexAt(t);
+    state.startAt = idx;
+    state.startTime = clampNum(t, 0, a.duration);
+    startAnimation();
+    if (keepPaused && state.running && !state.paused) { pauseAnimation(); }
+    return true;
   }
 
   function stepSpeed(dir) {
