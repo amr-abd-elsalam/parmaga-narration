@@ -2340,6 +2340,7 @@
     narration.lang = lang;
     saveLang(lang);
     applyLang();
+    loadTimeline(lang);
     if (!NARRATION_MODE || !page) { return; }
     /* نفس الصفحة ومن البداية: تعمل الآن إن كان العرض يعمل، وإلا تُحمَّل فقط. */
     if (playing && state.mounted && activeRoot && activePlan) {
