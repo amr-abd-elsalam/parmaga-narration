@@ -27,7 +27,7 @@ Serve it over HTTP, not `file://`: the viewer fetches each page SVG, and a
 | `assets/fonts/Cairo-400.woff2`, `Cairo-700.woff2` | the only fonts the CSS asks for |
 | `assets/js/lesson-viewer.js` | the real viewer, patched (see below) |
 | `assets/lessons/programming-ai-baccalaureate-2/term-1/chapter-01/lesson-01/page-001…049.svg` | the 49 page drawings |
-| `audio/` | empty on purpose: this is where the recordings go |
+| `audio/` | the recordings: 49 Arabic clips (`page-001-ar.mp3` to `page-049-ar.mp3`) and 49 English clips (`page-001-en.mp3` to `page-049-en.mp3`) |
 | `audio/manifest.json` | the list of pages that have a recording |
 | `tools/audio-index.mjs` | regenerates that list from the files in `audio/` |
 | `favicon.svg`, `favicon.ico` | the two icons the page still asks for |
