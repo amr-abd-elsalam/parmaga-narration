@@ -1916,12 +1916,31 @@ summary:focus-visible {
 }
 
 .page-lesson .viewer-bar {
-  display: flex;
+  /* physical column order: prev group | play | next group, in both languages */
+  direction: ltr;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
   gap: 8px;
   max-inline-size: 880px;
   margin: 0 auto;
+}
+[dir="rtl"] .page-lesson .viewer-bar > span { direction: rtl; }
+[dir="ltr"] .page-lesson .viewer-bar > span { direction: ltr; }
+.page-lesson .viewer-centre {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+}
+.page-lesson .viewer-bar > span { grid-row: 1; }
+.page-lesson .viewer-nav-start { grid-column: 3; justify-self: end; }
+.page-lesson .viewer-nav-end { grid-column: 1; justify-self: start; }
+.page-lesson .viewer-centre { grid-column: 2; }
+@media (max-width: 430px) {
+  .page-lesson .viewer-bar { gap: 4px; }
+  .page-lesson .viewer-group { gap: 4px; }
+  .page-lesson .viewer-count { min-inline-size: 62px; padding: 6px 6px; }
 }
 .page-lesson .viewer-group { display: inline-flex; align-items: center; gap: 4px; }
 .page-lesson .viewer-lang { display: inline-flex; align-items: center; gap: 4px; }
@@ -1994,4 +2013,12 @@ summary:focus-visible {
   .page-lesson .viewer-bar { gap: 6px; }
   .page-lesson .viewer-count { min-inline-size: 78px; font-size: 13px; }
   .page-lesson .viewer-bar-btn { padding: 6px 8px; font-size: 14px; }
+}
+
+/* Bar at phone widths: keep the play button dead centre with 44px targets. */
+@media (max-width: 430px) {
+  .page-lesson .viewer-bar { gap: 4px; }
+  .page-lesson .viewer-group { gap: 4px; }
+  .page-lesson .viewer-count { min-inline-size: 44px; padding: 6px 4px; font-size: 13px; }
+  .page-lesson .viewer-count-total { display: none; }
 }

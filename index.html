@@ -32,21 +32,25 @@
 <p class="viewer-status viewer-sr" data-viewer-status role="status" aria-live="polite">جارٍ التحضير…</p>
 <div class="viewer-progress">
 <span class="viewer-time" data-viewer-cur>0:00</span>
-<input class="viewer-range" data-viewer-range type="range" min="0" max="0" step="0.1" value="0" aria-label="موضع التشغيل في المقطع">
+<input class="viewer-range" data-viewer-range type="range" min="0" max="100" step="0.1" value="0" aria-label="موضع التشغيل في المقطع">
 <span class="viewer-time" data-viewer-total>0:00</span>
 </div>
 <div class="viewer-bar" role="toolbar" aria-label="أدوات عرض الدرس" aria-orientation="horizontal">
-<button type="button" class="viewer-primary" data-viewer-play aria-label="تشغيل العرض"><span class="viewer-icon" aria-hidden="true">▶</span></button>
-<span class="viewer-group" role="group" aria-label="التنقل بين الصفحات">
-<button type="button" class="viewer-bar-btn" data-viewer-next aria-label="الصفحة التالية"><span aria-hidden="true">‹</span></button>
-<button type="button" class="viewer-bar-btn viewer-count" data-viewer-disclosure="nav" aria-expanded="false" aria-controls="viewer-panel-nav" aria-haspopup="dialog" aria-label="اختيار الصفحة"><span data-viewer-count>١ / ٤٩</span> <span aria-hidden="true">▾</span></button>
-<button type="button" class="viewer-bar-btn" data-viewer-prev aria-label="الصفحة السابقة"><span aria-hidden="true">›</span></button>
-</span>
+<span class="viewer-group viewer-nav-start" role="group" aria-label="لغة الشرح والتنقل">
 <span class="viewer-lang" role="group" aria-label="لغة الشرح الصوتي">
 <button type="button" class="viewer-bar-btn viewer-lang-btn" data-viewer-lang="ar" aria-pressed="true" aria-label="العربية">ع</button>
 <button type="button" class="viewer-bar-btn viewer-lang-btn" data-viewer-lang="en" aria-pressed="false" aria-label="الإنجليزية">EN</button>
 </span>
+<button type="button" class="viewer-bar-btn" data-viewer-next aria-label="الصفحة التالية"><span aria-hidden="true">›</span></button>
+</span>
+<span class="viewer-centre">
+<button type="button" class="viewer-primary" data-viewer-play aria-label="تشغيل العرض"><span class="viewer-icon" aria-hidden="true">▶</span></button>
+</span>
+<span class="viewer-group viewer-nav-end" role="group" aria-label="التنقل بين الصفحات">
+<button type="button" class="viewer-bar-btn" data-viewer-prev aria-label="الصفحة السابقة"><span aria-hidden="true">‹</span></button>
+<button type="button" class="viewer-bar-btn viewer-count" data-viewer-disclosure="nav" aria-expanded="false" aria-controls="viewer-panel-nav" aria-haspopup="dialog" aria-label="اختيار الصفحة"><span data-viewer-count>١ / ٤٩</span> <span aria-hidden="true">▾</span></button>
 <button type="button" class="viewer-bar-btn" data-viewer-disclosure="motion" aria-expanded="false" aria-controls="viewer-panel-motion" aria-haspopup="dialog" aria-label="المزيد">⋯</button>
+</span>
 </div>
 <dialog class="viewer-sheet" id="viewer-panel-nav" data-viewer-panel="nav" aria-label="اختيار الصفحة">
 <div class="viewer-sheet-head"><h2 class="viewer-sheet-title">الصفحات</h2><button type="button" class="viewer-sheet-close" data-viewer-close aria-label="إغلاق">✕</button></div>

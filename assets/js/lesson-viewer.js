@@ -2888,7 +2888,7 @@
       }
     }
     if (el.count) {
-      el.count.textContent = state.current + ' / ' + state.pages.length;
+      el.count.innerHTML = '<span data-viewer-count-now>' + state.current + '</span><span class="viewer-count-total"> / ' + state.pages.length + '</span>';
     }
     if (el.play) {
       /* اسم الفعل التالي لا وصف الحالة الحالية، والأيقونة تتبعه. */
@@ -3313,11 +3313,11 @@
 
   /* شريط التقدّم: سحب أو نقر أو أسهم/Home/End — والقلم يلحق بساعة الصوت. */
   function onRangeInput(evt) {
-    var a = narration.el;
     var v = parseFloat(evt.target.value);
-    if (!a || !isFinite(a.duration) || !isFinite(v)) { return; }
-    try { a.currentTime = clampNum(v, 0, a.duration); } catch (err) { reportSoft(err); }
-    paintProgress();
+    if (!isFinite(v)) { return; }
+    seekToFraction(v / 100);
+    /* أثناء السحب القيمة للمستخدم؛ وعند الإفلات يُعاد رسمها من الحالة. */
+    if (evt.type === 'change') { rangeBusy = false; paintProgress(true); }
   }
 
   /* أعد الجملة: يعود إلى بداية المقطع المنطوق الذي يحتوي الزمن الحالي. */
@@ -3362,20 +3362,44 @@
   }
 
   /* شريط التقدّم: القيمة والزمن والنص المعلن، مرتين في الثانية. */
-  function paintProgress() {
+  /* الشريط يقيس ما يُعرض لا ما يُسمع: نسبة عمل الخطة المنجز، فتصل إلى النهاية
+     مع آخر شيء مرئي على الصفحة. والزمنان يبقيان زمن المقطع. */
+  var rangeBusy = false;
+
+  function progressFraction() {
+    if (sync.total > 0) { return clampNum(sync.done / sync.total, 0, 1); }
+    var a = narration.el;
+    if (a && isFinite(a.duration) && a.duration > 0) { return clampNum(a.currentTime / a.duration, 0, 1); }
+    return 0;
+  }
+
+  function paintProgress(force) {
     var a = narration.el;
     var dur = (a && isFinite(a.duration)) ? a.duration : 0;
     var at = (a && isFinite(a.currentTime)) ? a.currentTime : 0;
+    var frac = progressFraction();
     if (el.total) { el.total.textContent = fmtTime(dur); }
     if (el.cur) { el.cur.textContent = fmtTime(at); }
     if (el.range) {
-      el.range.max = String(dur ? dur.toFixed(2) : 0);
-      if (document.activeElement !== el.range) { el.range.value = String(Math.min(at, dur || at)); }
+      el.range.max = '100';
+      if (force || !rangeBusy) { el.range.value = String((frac * 100).toFixed(1)); }
       el.range.setAttribute('aria-valuemin', '0');
-      el.range.setAttribute('aria-valuemax', String(Math.round(dur)));
-      el.range.setAttribute('aria-valuenow', String(Math.round(at)));
-      el.range.setAttribute('aria-valuetext', Math.round(at) + ' من ' + Math.round(dur) + ' ثانية');
+      el.range.setAttribute('aria-valuemax', '100');
+      el.range.setAttribute('aria-valuenow', String(Math.round(frac * 100)));
+      el.range.setAttribute('aria-valuetext', Math.round(frac * 100) + ' بالمئة من الصفحة، ' + fmtTime(at) + ' من ' + fmtTime(dur));
     }
+  }
+
+  /* موضع الشريط -> زمن المقطع، فيقفز الصوت إلى النسبة نفسها من المقطع
+     ويُضبط عمل الخطة على النسبة، ثم يُعاد رسم الشريط من الحالة الجديدة. */
+  function seekToFraction(frac) {
+    var a = narration.el;
+    if (!a || !isFinite(a.duration) || a.duration <= 0) { return; }
+    var f = clampNum(frac, 0, 1);
+    var target = clampNum(f * a.duration, 0, a.duration);
+    try { a.currentTime = target; } catch (err) { reportSoft(err); }
+    if (sync.total > 0) { sync.done = f * sync.total; }
+    paintProgress(true);
   }
 
   function stepSpeed(dir) {
@@ -3529,6 +3553,10 @@
         el.rates[rb].addEventListener('click', onRateClick);
       }
       if (el.range) {
+        el.range.addEventListener('pointerdown', function () { rangeBusy = true; });
+        el.range.addEventListener('pointerup', function () { rangeBusy = false; });
+        el.range.addEventListener('pointercancel', function () { rangeBusy = false; });
+        el.range.addEventListener('blur', function () { rangeBusy = false; });
         el.range.addEventListener('input', onRangeInput);
         el.range.addEventListener('change', onRangeInput);
       }
