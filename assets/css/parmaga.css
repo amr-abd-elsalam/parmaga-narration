@@ -1969,7 +1969,7 @@ summary:focus-visible {
   color: #fff;
   font-size: 20px;
 }
-.page-lesson .viewer-count { min-inline-size: 92px; font-variant-numeric: tabular-nums; }
+.page-lesson .viewer-count { min-inline-size: 92px; font-variant-numeric: tabular-nums; direction: ltr; }
 .page-lesson .viewer-bar-btn[aria-pressed="true"],
 .page-lesson .viewer-rate[aria-pressed="true"] {
   background: var(--pg-navy-700, #1b2a4a);
