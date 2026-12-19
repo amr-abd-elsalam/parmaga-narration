@@ -1613,6 +1613,21 @@ summary:focus-visible {
     overflow-x: hidden;
   }
 
+  /* شاشات ضيقة: سكة أدوات البورد تبقى داخل الشاشة، وحدودها تراعي الحواف الآمنة. */
+  @media screen and (max-width: 430px) {
+    .pg-lesson-board-toolbar {
+      inset-inline-end: auto;
+      inset-inline-start: max(var(--pg-space-1), env(safe-area-inset-left, 0px));
+      inset-block-start: max(var(--pg-space-1), env(safe-area-inset-top, 0px));
+      max-inline-size: calc(100% - (var(--pg-space-1) * 2) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+      max-block-size: calc(100% - (var(--pg-space-1) * 2) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    }
+    .pg-lesson-board-button {
+      max-inline-size: 100%;
+      white-space: nowrap;
+    }
+  }
+
   .pg-lesson-board-close {
     flex: 0 0 auto;
     margin-block-start: auto;

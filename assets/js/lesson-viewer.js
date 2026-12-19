@@ -164,6 +164,8 @@
      الإيماءة وحدها، تُستهلك في أول سطر من loadPage فلا تتسرب إلى نداء آخر.
      وpendingStart رقم جيل التحميل الذي طُلب بدؤه، فأي جيل أحدث أو إبطال أو
      فشل أو teardown يجعله غير مطابق فيسقط الطلب صامتًا. */
+  /* التشغيل المتصل: يبدا مع كل تشغيل ويُلغى بالاييقاف او التخطي. */
+  var autoAdvance = true;
   var startRequested = false;
   var pendingStart = null;
 
@@ -2118,16 +2120,24 @@
     return w;
   }
 
-  /* تقدير عمل الخطة بوحدات غير مقيسة: نفس الكميات التي تمرّ على scaled().
-     قاعدة عامة لكل صفحة، لا ثابت مضبوط يدويًا لأي صفحة. */
-  function planWork() {
+  /* تقدير عمل الخطة بوحدات غير مقيسة، بنفس كميات next() الفعلية: تأخير
+     السطر بعد كتابته، وفجوة الرسم بعد كل شكل، وتكميم لقطات الرسم (33ms).
+     قاعدة عامة لكل صفحة، لا ثابت مضبوط يدويًا. */
+  function workOfItem(it, sp) {
+    if (it.type === 'block') { return BASE_BLOCK_MS; }
+    if (it.type === 'line') { return lineWork(it.line); }
+    if (it.trace) {
+      var x = it.run || BASE_SHAPE_MS * 1.6;
+      var n = Math.max(it.run ? 1 : 3, Math.round(x / sp / 33));
+      return n * 33 * sp + (it.run ? 0 : DRAW_GAP_MS);
+    }
+    return BASE_SHAPE_MS;
+  }
+
+  function planWork(sp) {
     var total = 0;
     state.queue.forEach(function (it) {
-      var w;
-      if (it.type === 'block') { w = BASE_BLOCK_MS; }
-      else if (it.type === 'line') { w = lineWork(it.line); }
-      else if (it.trace) { w = (it.run || BASE_SHAPE_MS * 1.6) + (it.run ? 0 : DRAW_GAP_MS); }
-      else { w = BASE_SHAPE_MS; }
+      var w = workOfItem(it, sp);
       it.__work = w;
       total += w;
     });
@@ -2138,6 +2148,22 @@
     if (sync.timer) { window.clearInterval(sync.timer); sync.timer = 0; }
     sync.on = false;
     sync.factor = 1;
+  }
+
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) { sec = 0; }
+    var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  /* النقر على سطر الحالة يقفز داخل المقطع؛ القلم يُساق بساعة الصوت فيلحق. */
+  function onStatusSeek(evt) {
+    var a = narration.el;
+    if (!a || !isFinite(a.duration) || a.duration <= 0) { return; }
+    var r = el.status ? el.status.getBoundingClientRect() : null;
+    if (!r || !r.width) { return; }
+    var ratio = clampNum((evt.clientX - r.left) / r.width, 0, 1);
+    try { a.currentTime = ratio * a.duration; } catch (err) { reportSoft(err); }
   }
 
   /* حلقة التصحيح: الباقي من العمل ÷ الباقي من المقطع. مستقلة عن السرعة
@@ -2151,12 +2177,20 @@
     if (remWork <= 0) { return; }
     var target = clampNum(remWork / (1000 * Math.max(0.15, remClip - 0.25)), PACE_MIN, PACE_MAX);
     sync.factor = clampNum(sync.factor * 0.5 + target * 0.5, PACE_MIN, PACE_MAX);
+    /* الوقت المنقضي / الكلي في سطر الحالة، مرتين في الثانية. */
+    if (state.running && el.status) {
+      setStatus(statusLine('جارٍ العرض') + ' · ' + fmtTime(a.currentTime) + ' / ' + fmtTime(a.duration));
+    }
   }
 
-  /* العامل الأولي من مدة المقطع وحده، قبل أن تبدأ الحلقة في التصحيح. */
+  /* العامل الأولي من مدة المقطع وحده، قبل أن تبدأ الحلقة في التصحيح.
+     مرورتان: العامل يغيّر تكميم لقطات الرسم فيتغيّر التقدير معه. */
   function armSync(a) {
     var set = function () {
       if (!isFinite(a.duration) || a.duration <= 0 || !sync.total) { return; }
+      var sp = effRate();
+      sync.factor = clampNum(planWork(sp) / (a.duration * 1000), PACE_MIN, PACE_MAX);
+      sync.total = planWork(sp * sync.factor);
       sync.factor = clampNum(sync.total / (a.duration * 1000), PACE_MIN, PACE_MAX);
       sync.on = true;
       if (!sync.timer) { sync.timer = window.setInterval(syncTick, 200); }
@@ -2194,7 +2228,13 @@
     applyLang();
     if (!NARRATION_MODE || !page) { return; }
     /* نفس الصفحة ومن البداية: تعمل الآن إن كان العرض يعمل، وإلا تُحمَّل فقط. */
-    loadNarration(state.generation, page, lang, playing);
+    if (playing && state.mounted && activeRoot && activePlan) {
+      /* تبديل اللغة اثناء الجريان: الصفحة تعيد من الصفر مع المقطع الجديد حتى
+         يبدا القلم والصوت الجديد معا. وفي الايقاف او بعد الانتهاء: تحميل فقط. */
+      startAnimation();
+      return;
+    }
+    loadNarration(state.generation, page, lang, false);
   }
 
   /* ---------- save / restore / prepare ---------- */
@@ -2368,6 +2408,18 @@
     penTo(PEN.FINISHED);
     setPhase('INTERACTIVE_IDLE');
     setStatus(statusLine('اكتمل العرض')); updateButtons();
+    if (autoAdvance) { advancePage(); }
+  }
+
+  /* التشغيل المتصل: الصفحة التالية التي لها مقطع تبدأ وحدها، وتقف عند آخر
+     صفحة أو عند أول صفحة بلا مقطع. الإيقاف أو التخطي يلغيها لهذه الصفحة. */
+  function advancePage() {
+    if (state.mode !== 'interactive' || !NARRATION_MODE) { return; }
+    var n = state.current + 1;
+    if (n > state.pages.length) { return; }
+    if (!hasNarration(n, narration.lang)) { return; }
+    startRequested = true;
+    goTo(n);
   }
 
   /* buildPlan: used by loadPage to prepare the plan for this page */
@@ -2673,7 +2725,12 @@
     /* ADR-0012 §10: التعطيل عند طرفي القائمة المغلقة بحالة معلنة. */
     if (el.slower) { el.slower.disabled = state.speedIndex <= 0; }
     if (el.faster) { el.faster.disabled = state.speedIndex >= SPEEDS.length - 1; }
-    if (el.speed) { el.speed.textContent = SPEEDS[state.speedIndex] + '×'; }
+    if (el.speed) {
+      /* الرقم المعروض هو المعدّل الفعلي المطبّق على الصوت والقلم، لا الدرجة الاسمية. */
+      var shownRate = (state.mode === 'interactive' && NARRATION_MODE && hasNarration(state.current, narration.lang))
+        ? effRate() : state.speed;
+      el.speed.textContent = shownRate + '×';
+    }
     if (el.play) {
       /* اسم الفعل التالي لا وصف الحالة الحالية. */
       el.play.textContent = state.paused
@@ -2785,6 +2842,8 @@
           try { el.play.focus(); } catch (err2) { reportSoft(err2); }
         }
       } else {
+        /* الزر داخل لوحة مطوية: تُفتح لوحة الكتابة حتى يكون "اضغط تشغيل العرض" ممكنًا. */
+        setOpenPanel('motion');
         setStatus(statusLine('جاهزة — اضغط تشغيل العرض'));
         updateButtons();
       }
@@ -2854,6 +2913,7 @@
 
   function pauseAnimation() {
     if (!state.running || state.paused) { return; }
+    autoAdvance = false;
     state.paused = true;
     clearAllTimers();
     hidePen();
@@ -2892,12 +2952,13 @@
      الموضع الوحيد الذي يُنشأ فيه القلم بنص §11. */
   /* runPlan: the only entry to the animation engine (called from startAnimation). */
   function runPlan(gen, root, plan, saved, onDone) {
+    autoAdvance = true;
     state.prop = plan;
     state.queue = playOrder(queueProposed(plan, true));
     state.at = 0;
     /* صفحة بلا مقطع: stopSync يعيد العامل إلى 1 ويُبقي السلوك كما هو اليوم. */
     stopSync();
-    sync.total = planWork();
+    sync.total = planWork(effRate());
     sync.done = 0;
     prepare();
     if (state.penVisible) { ensurePen(activeRoot); }
@@ -3013,6 +3074,7 @@
   }
 
   function onSkip() {
+    autoAdvance = false;
     var gen = cancelEverything();
     try { Sound.stop(); } catch (err) { reportSoft(err); }
     destroyPen();
@@ -3188,6 +3250,11 @@
       el.penToggle.addEventListener('click', onPenToggle);
       for (var lb = 0; lb < el.langBtns.length; lb += 1) {
         el.langBtns[lb].addEventListener('click', onLangClick);
+      }
+      if (el.status) {
+        el.status.addEventListener('click', onStatusSeek);
+        el.status.style.cursor = 'pointer';
+        el.status.setAttribute('title', 'انقر للانتقال داخل المقطع');
       }
       el.fabNav.addEventListener('click', function () { onDisclosureClick('nav'); });
       el.fabMotion.addEventListener('click', function () { onDisclosureClick('motion'); });
