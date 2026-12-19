@@ -2285,9 +2285,7 @@
         sync.factor = clampNum(sync.factor * 0.5 + target * 0.5, PACE_MIN, PACE_MAX);
       }
     }
-    if (state.running && el.status) {
-      setStatus(statusLine('جارٍ العرض') + ' · ' + fmtTime(a.currentTime) + ' / ' + fmtTime(a.duration));
-    }
+    paintProgress();
     return;
   }
 
@@ -2538,7 +2536,7 @@
     state.running = false; state.paused = false; state.resume = null; state.inProg = null;
     penTo(PEN.FINISHED);
     setPhase('INTERACTIVE_IDLE');
-    setStatus(statusLine('اكتمل العرض')); updateButtons();
+    setStatus(statusLine('اكتمل العرض')); paintProgress(); updateButtons();
     if (autoAdvance) { advancePage(); }
   }
 
@@ -2796,7 +2794,20 @@
     if (state.openPanel === key) { armPanelTimer(); return; }
     var leaving = state.openPanel;
     var rescue = (leaving && focusedKey() === leaving) ? buttonFor(leaving) : null;
+    var prevEl = leaving === 'nav' ? el.panelNav : (leaving === 'motion' ? el.panelMotion : null);
+    if (prevEl && typeof prevEl.close === 'function' && prevEl.open) {
+      try { prevEl.close(); } catch (err) { reportSoft(err); }
+    }
     state.openPanel = key;
+    var nextEl = key === 'nav' ? el.panelNav : (key === 'motion' ? el.panelMotion : null);
+    if (nextEl && typeof nextEl.showModal === 'function') {
+      nextEl.removeAttribute('hidden');
+      if (!nextEl.open) {
+        try { nextEl.showModal(); } catch (err) { reportSoft(err); }
+      }
+      var focusFirst = nextEl.querySelector('.viewer-sheet-close');
+      if (focusFirst) { try { focusFirst.focus(); } catch (err2) { reportSoft(err2); } }
+    }
     applyDisclosure();
     if (rescue && !rescue.hidden) {
       try { rescue.focus(); } catch (err) { reportSoft(err); }
@@ -2854,20 +2865,26 @@
     if (el.jump) { el.jump.value = String(state.current); }
     var canAnimate = interactive && state.mounted && !!activePlan && !loading;
     /* ADR-0012 §10: التعطيل عند طرفي القائمة المغلقة بحالة معلنة. */
-    if (el.slower) { el.slower.disabled = state.speedIndex <= 0; }
-    if (el.faster) { el.faster.disabled = state.speedIndex >= SPEEDS.length - 1; }
-    if (el.speed) {
-      /* الرقم المعروض هو المعدّل الفعلي المطبّق على الصوت والقلم، لا الدرجة الاسمية. */
+    if (el.rates && el.rates.length) {
       var shownRate = (state.mode === 'interactive' && NARRATION_MODE && hasNarration(state.current, narration.lang))
         ? effRate() : state.speed;
-      el.speed.textContent = shownRate + '×';
+      for (var ri = 0; ri < el.rates.length; ri += 1) {
+        var rv = parseFloat(el.rates[ri].getAttribute('data-viewer-rate'));
+        el.rates[ri].setAttribute('aria-pressed', rv === shownRate ? 'true' : 'false');
+      }
+    }
+    if (el.count) {
+      el.count.textContent = state.current + ' / ' + state.pages.length;
     }
     if (el.play) {
-      /* اسم الفعل التالي لا وصف الحالة الحالية. */
-      el.play.textContent = state.paused
-        ? 'متابعة العرض'
-        : (state.running ? 'إيقاف مؤقت' : 'تشغيل العرض');
-      el.play.disabled = !canAnimate;
+      /* اسم الفعل التالي لا وصف الحالة الحالية، والأيقونة تتبعه. */
+      var act = state.paused ? 'متابعة العرض' : (state.running ? 'إيقاف مؤقت' : 'تشغيل العرض');
+      var icon = state.paused || !state.running ? '▶' : '⏸';
+      el.play.setAttribute('aria-label', act);
+      el.play.setAttribute('title', act);
+      var ic = el.play.querySelector('.viewer-icon');
+      if (ic) { ic.textContent = icon; } else { el.play.textContent = icon; }
+      el.play.disabled = !canAnimate && state.mode === 'interactive';
     }
     if (el.replay) { el.replay.disabled = !canAnimate; }
     if (el.skip) { el.skip.disabled = !canAnimate; }
@@ -2876,7 +2893,12 @@
        aria-pressed مع اسم متغيّر: الحالة تُعلن مرة واحدة لا مرتين. */
     if (el.penToggle) {
       el.penToggle.textContent = state.penVisible ? 'إخفاء القلم' : 'إظهار القلم';
+      el.penToggle.setAttribute('aria-pressed', state.penVisible ? 'true' : 'false');
       el.penToggle.disabled = !interactive;
+    }
+    if (el.board) {
+      var bd = document.querySelector('.pg-lesson-board-dialog');
+      el.board.setAttribute('aria-pressed', bd && bd.open ? 'true' : 'false');
     }
     /* ADR-0013 §4 و§5: الاسم في FULL يصدق في وعده — إيماءة واحدة تطلب الدخول
        والتشغيل معًا. وفي الحالات التفاعلية يحمل معنى العودة إلى العرض الكامل
@@ -2948,6 +2970,7 @@
       state.mounted = true;
       setPhase('INTERACTIVE_IDLE');
       applyViewMode();
+      paintProgress();
       alignFirstMount();
 
       var plan;
@@ -2967,14 +2990,11 @@
          صار كذلك لأن startAnimation ضبطت الجريان وحدّثت الأزرار تزامنيًا.
          ولا طلب ولا فشل ولا جيل بائت يبدأ حركة، فيبقى العرض الثابت وحده. */
       if (wantStart) {
-        setOpenPanel('motion');
         startAnimation();
         if (el.play && !el.play.disabled) {
           try { el.play.focus(); } catch (err2) { reportSoft(err2); }
         }
       } else {
-        /* الزر داخل لوحة مطوية: تُفتح لوحة الكتابة حتى يكون "اضغط تشغيل العرض" ممكنًا. */
-        setOpenPanel('motion');
         setStatus(statusLine('جاهزة — اضغط تشغيل العرض'));
         updateButtons();
       }
@@ -3052,6 +3072,7 @@
     penTo(PEN.PAUSED);
     pauseNarration();
     setPhase('INTERACTIVE_PAUSED');
+    paintProgress();
     updateButtons();
     setStatus(statusLine('موقوف مؤقتًا'));
   }
@@ -3129,6 +3150,7 @@
 
   function onPlayPause() {
     if (!NARRATION_MODE) { try { Sound.unlock(); } catch (err) { reportSoft(err); } }
+    if (state.mode !== 'interactive') { enterInteractive(); return; }
     if (state.paused) { resumeAnimation(); return; }
     if (state.running) { pauseAnimation(); return; }
     startAnimation();
@@ -3233,6 +3255,67 @@
 
   /* ADR-0012 §10: خطوة واحدة بين عناصر القائمة المغلقة، ولا تجاوز للطرفين.
      وتغيير السرعة لا يعيد الحركة من أولها ولا يبدأها إن كانت متوقفة. */
+  /* السرعة من الأزرار المعلنة: المعدّلات الحقيقية وحدها، والضغط يعكس الحالة. */
+  function onRateClick(evt) {
+    var v = parseFloat(evt.currentTarget.getAttribute('data-viewer-rate'));
+    var idx = SPEEDS.indexOf(v);
+    if (idx < 0) { return; }
+    state.speedIndex = idx;
+    state.speed = SPEEDS[idx];
+    if (narration.el) {
+      try { narration.el.playbackRate = effRate(); } catch (err) { reportSoft(err); }
+    }
+    updateButtons();
+  }
+
+  /* شريط التقدّم: سحب أو نقر أو أسهم/Home/End — والقلم يلحق بساعة الصوت. */
+  function onRangeInput(evt) {
+    var a = narration.el;
+    var v = parseFloat(evt.target.value);
+    if (!a || !isFinite(a.duration) || !isFinite(v)) { return; }
+    try { a.currentTime = clampNum(v, 0, a.duration); } catch (err) { reportSoft(err); }
+    paintProgress();
+  }
+
+  /* أعد الجملة: يعود إلى بداية المقطع المنطوق الذي يحتوي الزمن الحالي. */
+  function onReplayLine() {
+    var a = narration.el;
+    if (!a || !isFinite(a.duration)) { return; }
+    var segs = timelineFor(state.current, narration.lang);
+    var at = a.currentTime, target = 0;
+    if (segs && segs.length) {
+      for (var i = 0; i < segs.length; i += 1) {
+        if (at >= segs[i].t) { target = segs[i].t; }
+      }
+    }
+    try { a.currentTime = target; } catch (err) { reportSoft(err); }
+    if (a.paused && state.running) { resumeAnimation(); } else if (a.paused) { playNarration(narration.gen); }
+    paintProgress();
+  }
+
+  function onBoardToggle() {
+    var b = document.querySelector('[aria-label="فتح البورد"]');
+    if (b) { b.click(); }
+    updateButtons();
+  }
+
+  /* شريط التقدّم: القيمة والزمن والنص المعلن، مرتين في الثانية. */
+  function paintProgress() {
+    var a = narration.el;
+    var dur = (a && isFinite(a.duration)) ? a.duration : 0;
+    var at = (a && isFinite(a.currentTime)) ? a.currentTime : 0;
+    if (el.total) { el.total.textContent = fmtTime(dur); }
+    if (el.cur) { el.cur.textContent = fmtTime(at); }
+    if (el.range) {
+      el.range.max = String(dur ? dur.toFixed(2) : 0);
+      if (document.activeElement !== el.range) { el.range.value = String(Math.min(at, dur || at)); }
+      el.range.setAttribute('aria-valuemin', '0');
+      el.range.setAttribute('aria-valuemax', String(Math.round(dur)));
+      el.range.setAttribute('aria-valuenow', String(Math.round(at)));
+      el.range.setAttribute('aria-valuetext', Math.round(at) + ' من ' + Math.round(dur) + ' ثانية');
+    }
+  }
+
   function stepSpeed(dir) {
     var next = state.speedIndex + dir;
     if (next < 0 || next >= SPEEDS.length) { return; }
@@ -3320,10 +3403,15 @@
       el.mode = controls.querySelector('[data-viewer-mode]');
       el.replay = controls.querySelector('[data-viewer-replay]');
       el.skip = controls.querySelector('[data-viewer-skip]');
-      el.slower = controls.querySelector('[data-viewer-slower]');
-      el.faster = controls.querySelector('[data-viewer-faster]');
-      el.speed = controls.querySelector('[data-viewer-speed]');
       el.penToggle = controls.querySelector('[data-viewer-pen]');
+      el.range = controls.querySelector('[data-viewer-range]');
+      el.cur = controls.querySelector('[data-viewer-cur]');
+      el.total = controls.querySelector('[data-viewer-total]');
+      el.count = controls.querySelector('[data-viewer-count]');
+      el.rates = controls.querySelectorAll('[data-viewer-rate]');
+      el.replayLine = controls.querySelector('[data-viewer-replay-line]');
+      el.board = controls.querySelector('[data-viewer-board]');
+      el.closers = controls.querySelectorAll('[data-viewer-close]');
       el.langBtns = controls.querySelectorAll('[data-viewer-lang]');
       el.panelNav = controls.querySelector('[data-viewer-panel="nav"]');
       el.panelMotion = controls.querySelector('[data-viewer-panel="motion"]');
@@ -3331,10 +3419,8 @@
       el.fabMotion = controls.querySelector('[data-viewer-disclosure="motion"]');
 
       if (!el.status || !el.prev || !el.next || !el.jump || !el.play ||
-          !el.mode || !el.replay || !el.skip || !el.slower || !el.faster ||
-          !el.speed || !el.penToggle ||
-          !el.panelNav || !el.panelMotion ||
-          !el.fabNav || !el.fabMotion) {
+          !el.mode || !el.replay || !el.skip || !el.penToggle ||
+          !el.range || !el.rates.length || !el.panelNav || !el.panelMotion) {
         return;
       }
 
@@ -3377,8 +3463,18 @@
       el.mode.addEventListener('click', onToggleMode);
       el.replay.addEventListener('click', onReplay);
       el.skip.addEventListener('click', onSkip);
-      el.slower.addEventListener('click', function () { stepSpeed(-1); });
-      el.faster.addEventListener('click', function () { stepSpeed(1); });
+      for (var rb = 0; rb < el.rates.length; rb += 1) {
+        el.rates[rb].addEventListener('click', onRateClick);
+      }
+      if (el.range) {
+        el.range.addEventListener('input', onRangeInput);
+        el.range.addEventListener('change', onRangeInput);
+      }
+      if (el.replayLine) { el.replayLine.addEventListener('click', onReplayLine); }
+      if (el.board) { el.board.addEventListener('click', onBoardToggle); }
+      for (var cb = 0; cb < el.closers.length; cb += 1) {
+        el.closers[cb].addEventListener('click', function () { setOpenPanel(null); });
+      }
       el.penToggle.addEventListener('click', onPenToggle);
       for (var lb = 0; lb < el.langBtns.length; lb += 1) {
         el.langBtns[lb].addEventListener('click', onLangClick);
