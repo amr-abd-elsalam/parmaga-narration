@@ -1971,7 +1971,21 @@ summary:focus-visible {
   color: #fff;
   font-size: 20px;
 }
-.page-lesson .viewer-count { min-inline-size: 92px; font-variant-numeric: tabular-nums; direction: ltr; }
+.page-lesson .viewer-bar-btn.viewer-count {
+  min-inline-size: 62px;
+  padding-inline: 4px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  white-space: nowrap;
+}
+.page-lesson .viewer-divider {
+  inline-size: 1px;
+  block-size: 24px;
+  margin-inline: 6px;
+  background: rgba(27, 42, 74, 0.28);
+  flex: 0 0 auto;
+}
 .page-lesson .viewer-bar-btn[aria-pressed="true"],
 .page-lesson .viewer-rate[aria-pressed="true"] {
   background: var(--pg-navy-700, #1b2a4a);
@@ -2013,7 +2027,7 @@ summary:focus-visible {
 
 @media screen and (max-width: 430px) {
   .page-lesson .viewer-bar { gap: 6px; }
-  .page-lesson .viewer-count { min-inline-size: 78px; font-size: 13px; }
+  .page-lesson .viewer-count { font-size: 13px; }
   .page-lesson .viewer-bar-btn { padding: 6px 8px; font-size: 14px; }
 }
 
@@ -2021,6 +2035,6 @@ summary:focus-visible {
 @media (max-width: 430px) {
   .page-lesson .viewer-bar { gap: 4px; }
   .page-lesson .viewer-group { gap: 4px; }
-  .page-lesson .viewer-count { min-inline-size: 44px; padding: 6px 4px; font-size: 13px; }
-  .page-lesson .viewer-count-total { display: none; }
+  /* الصفحة أضيق: زر التشغيل 48px يبقي المجموعتين متساويتين حوله. */
+  .page-lesson .viewer-primary { inline-size: 48px; block-size: 48px; min-inline-size: 48px; min-block-size: 48px; font-size: 18px; }
 }
