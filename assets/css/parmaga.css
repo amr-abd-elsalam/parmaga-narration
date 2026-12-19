@@ -1934,6 +1934,8 @@ summary:focus-visible {
   justify-self: center;
 }
 .page-lesson .viewer-bar > span { grid-row: 1; }
+/* الشيفرون لا يُقلب: › يبقى يشير يمينًا و‹ يسارًا داخل الشريط RTL. */
+.page-lesson .viewer-bar-btn > span[aria-hidden="true"] { direction: ltr; unicode-bidi: isolate; }
 .page-lesson .viewer-nav-start { grid-column: 3; justify-self: end; }
 .page-lesson .viewer-nav-end { grid-column: 1; justify-self: start; }
 .page-lesson .viewer-centre { grid-column: 2; }
