@@ -413,7 +413,7 @@
      (currentTime) فلا يتراكم انحراف المؤقتات ولا الـjitter.
      sync.done وsync.total بالوحدات غير المقيسة نفسها التي تمرّ على scaled(). */
   var PACE_MIN = 0.5, PACE_MAX = 2.5, RATE_MIN = 0.5, RATE_MAX = 2.5, LINE_PACE_MAX = 6;
-  var sync = { on: false, factor: 1, total: 0, done: 0, timer: 0, timelineOn: false };
+  var sync = { on: false, factor: 1, total: 0, done: 0, timer: 0, timelineOn: false, segFactor: {} };
 
   function clampNum(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
 
@@ -2065,35 +2065,60 @@
     sync.timelineOn = false;
     var segs = timelineFor(state.current, narration.lang);
     if (!segs) { return false; }
-    var lines = [], total = 0, i;
-    state.queue.forEach(function (it) {
-      if (it.type !== 'line') { return; }
-      var n = splitGraphemes(it.line.original).length;
-      it.__chars = n;
-      if (n > 0) { lines.push(it); total += n; }
-    });
-    if (!lines.length || !total) { return false; }
-    var D = 0;
+    var D = 0, i;
     for (i = 0; i < segs.length; i += 1) { D += segs[i].d; }
     if (!(D > 0)) { return false; }
-    function timeAt(frac) {
-      var target = frac * D, acc = 0;
-      for (var k = 0; k < segs.length; k += 1) {
-        if (target <= acc + segs[k].d) { return segs[k].t + (target - acc); }
-        acc += segs[k].d;
-      }
-      var last = segs[segs.length - 1];
-      return last.t + last.d;
-    }
-    var acc2 = 0;
-    lines.forEach(function (it) {
-      var f0 = acc2 / total;
-      acc2 += it.__chars;
-      it.__win = { start: timeAt(f0), end: timeAt(acc2 / total) };
+
+    /* عمل كل عنصر في الخطة، سطورًا ورسمًا وفواصل، ثم توزيعه على المقاطع
+       المنطوقة بحصة العمل مقابل المدة. السطور التي تقع في مقطع واحد تتقاسم
+       نافذته بحصة عملها، فيسير القلم والرسم بمعامل واحد داخل المقطع ولا
+       تتراكم إزاحة بين جملة وأخرى. قاعدة واحدة، بلا ثوابت لصفحة بعينها. */
+    var items = [], total = 0;
+    state.queue.forEach(function (it) {
+      var w;
+      if (it.type === 'line') {
+        it.__chars = splitGraphemes(it.line.original).length;
+        w = lineWork(it.line);
+      } else if (it.type === 'block') { w = BASE_BLOCK_MS; }
+      else { w = it.__work || BASE_SHAPE_MS; }
+      it.__work = w;
+      items.push(it);
+      total += w;
     });
+    if (!items.length || !(total > 0)) { return false; }
+
+    var bounds = [], cum = 0;
+    for (i = 0; i < segs.length; i += 1) { cum += segs[i].d; bounds.push((cum / D) * total); }
+    var groups = [], cw = 0;
+    items.forEach(function (it) {
+      var k = 0;
+      while (k < segs.length - 1 && cw >= bounds[k]) { k += 1; }
+      if (!groups[k]) { groups[k] = []; }
+      groups[k].push(it);
+      cw += it.__work;
+    });
+    for (i = 0; i < segs.length; i += 1) {
+      var g = groups[i];
+      if (!g || !g.length) { continue; }
+      var gw = 0, j;
+      for (j = 0; j < g.length; j += 1) { gw += g[j].__work; }
+      if (!(gw > 0)) { continue; }
+      sync.segFactor[i] = clampNum(gw / (segs[i].d * 1000), PACE_MIN, LINE_PACE_MAX);
+      var a2 = 0;
+      for (j = 0; j < g.length; j += 1) {
+        g[j].__seg = i;
+        if (g[j].type === 'line') {
+          g[j].__win = {
+            start: segs[i].t + (a2 / gw) * segs[i].d,
+            end: segs[i].t + ((a2 + g[j].__work) / gw) * segs[i].d
+          };
+        }
+        a2 += g[j].__work;
+      }
+    }
     sync.timelineOn = true;
     if (window.__pgTrace) {
-      window.__pgTrace.windows = lines.map(function (it) {
+      window.__pgTrace.windows = items.filter(function (it) { return it.type === 'line'; }).map(function (it) {
         return { start: +it.__win.start.toFixed(2), end: +it.__win.end.toFixed(2), chars: it.__chars };
       });
     }
@@ -2364,6 +2389,9 @@
     if (isStale(g)) { return; }
     if (state.at >= state.queue.length) { finish(); return; }
     var ahead = state.queue[state.at];
+    if (ahead && sync.timelineOn && ahead.__seg != null && sync.segFactor[ahead.__seg]) {
+      sync.factor = sync.segFactor[ahead.__seg];
+    }
     if (ahead && ahead.type === 'line' && ahead.__win && sync.timelineOn) {
       var waitMs = holdFor(ahead);
       if (waitMs > 30) {
