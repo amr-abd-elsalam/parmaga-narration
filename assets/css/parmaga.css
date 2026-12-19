@@ -942,7 +942,21 @@ summary:focus-visible {
     white-space: nowrap;
   }
 
-  .page-lesson .lesson-viewer-controls[data-panel-open] .viewer-status {
+  .page-lesson .lesson-viewer-controls[data-panel-open] .viewer-status.viewer-sr,
+  .page-lesson .lesson-viewer-controls[data-panel-open] .viewer-status[data-viewer-status] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+    background: none;
+  }
+
+  .page-lesson .lesson-viewer-controls[data-panel-open] .viewer-status.legacy-only {
     position: static;
     width: auto;
     height: auto;
@@ -1836,6 +1850,16 @@ summary:focus-visible {
 }
 /* زر البورد العائم لم يبق له دور: البورد من ورقة «المزيد». */
 .page-lesson .pg-lesson-board-root { display: none !important; }
+
+/* كل ما يمكن الضغط عليه داخل الحاوية يستعيد المؤشر: الحاوية نفسها شفافة للنقر. */
+.page-lesson .lesson-viewer-controls .viewer-bar,
+.page-lesson .lesson-viewer-controls .viewer-progress,
+.page-lesson .lesson-viewer-controls .viewer-progress *,
+.page-lesson .lesson-viewer-controls .viewer-bar *,
+.page-lesson .lesson-viewer-controls .viewer-sheet,
+.page-lesson .lesson-viewer-controls .viewer-sheet * {
+  pointer-events: auto;
+}
 
 .page-lesson .lesson-viewer-controls .viewer-status.viewer-sr,
 .page-lesson .lesson-viewer-controls .viewer-status[data-viewer-status] {

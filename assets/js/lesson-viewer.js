@@ -148,6 +148,7 @@
     phase: 'FULL',
     startAt: 0,
     startTime: 0,
+    pendingAdvance: false,
     mode: 'static',
     mounted: false,
     alignOnFirstMount: false,
@@ -2195,6 +2196,8 @@
       p.catch(function () {
         if (isStale(gen)) { return; }        /* بعد cancel: لا أثر */
         narration.gen = -1;                  /* سياسة التشغيل أو ملف تالف: صمت */
+        /* الصوت لم يبدأ: الحالة تُعلن ذلك بدل أن يكذب زر التشغيل. */
+        if (state.running) { state.paused = true; updateButtons(); }
       });
     }
   }
@@ -2298,6 +2301,7 @@
       if (!isFinite(a.duration) || a.duration <= 0) { return; }
       if (sync.timelineOn) {
         sync.on = true;
+        paintProgress();
         if (!sync.timer) { sync.timer = window.setInterval(syncTick, 200); }
         return;
       }
@@ -2546,6 +2550,9 @@
      صفحة أو عند أول صفحة بلا مقطع. الإيقاف أو التخطي يلغيها لهذه الصفحة. */
   function advancePage() {
     if (state.mode !== 'interactive' || !NARRATION_MODE) { return; }
+    /* لا انتقال تلقائي تحت حوار مفتوح: ينتظر الإغلاق ثم يمضي. */
+    var openDlg = document.querySelector('.lesson-viewer-controls dialog[open]');
+    if (openDlg || state.openPanel) { state.pendingAdvance = true; return; }
     var n = state.current + 1;
     if (n > state.pages.length) { return; }
     if (!hasNarration(n, narration.lang)) { return; }
@@ -2765,7 +2772,8 @@
         try { el.fabNav.focus(); } catch (err) { reportSoft(err); }
       }
     }
-    if (el.fabMotion) { el.fabMotion.hidden = full; }
+    /* «المزيد» متاح دائمًا: السرعة والصور والتخطي والبورد ليست حكرًا على التشغيل. */
+    if (el.fabMotion) { el.fabMotion.hidden = false; }
   }
 
   function applyDisclosure() {
@@ -2792,7 +2800,6 @@
   function setOpenPanel(key) {
     if (key !== 'nav' && key !== 'motion') { key = null; }
     /* §12: FULL يسمح بحالة لوحة NONE أو PAGES فقط. */
-    if (key === 'motion' && state.phase === 'FULL') { key = null; }
     if (state.openPanel === key) { armPanelTimer(); return; }
     var leaving = state.openPanel;
     var rescue = (leaving && focusedKey() === leaving) ? buttonFor(leaving) : null;
@@ -2801,6 +2808,10 @@
       try { prevEl.close(); } catch (err) { reportSoft(err); }
     }
     state.openPanel = key;
+    if (!key && state.pendingAdvance) {
+      state.pendingAdvance = false;
+      window.setTimeout(function () { advancePage(); }, 60);
+    }
     var nextEl = key === 'nav' ? el.panelNav : (key === 'motion' ? el.panelMotion : null);
     if (nextEl && typeof nextEl.showModal === 'function') {
       nextEl.removeAttribute('hidden');
@@ -2998,6 +3009,11 @@
         }
       } else {
         setStatus(statusLine('جاهزة — اضغط تشغيل العرض'));
+        /* المدة تظهر قبل التشغيل: تحميل بيانات المقطع فقط، بلا تشغيل. */
+        if (NARRATION_MODE && hasNarration(state.current, narration.lang)) {
+          loadNarration(state.generation, state.current, narration.lang, false);
+        }
+        paintProgress();
         updateButtons();
       }
     }).catch(function (err) {
@@ -3045,6 +3061,7 @@
       }
       return;
     }
+    if (state.running && !state.paused) { startRequested = true; }
     loadPage(n);
   }
 
@@ -3240,6 +3257,9 @@
     var n = parseInt(el.jump.value, 10);
     if (isNaN(n) || n === state.current) { return; }
     if (state.openPanel === 'nav') { setOpenPanel(null); }
+    /* اختيار صفحة يعني تشغيلها: طلب بدء يُستهلك في تحميلها نفسه. */
+    startRequested = true;
+    if (state.phase === 'FULL') { enterInteractive(); return; }
     goTo(n, false);
   }
 
@@ -3274,10 +3294,11 @@
   /* السرعة من الأزرار المعلنة: المعدّلات الحقيقية وحدها، والضغط يعكس الحالة. */
   function onRateClick(evt) {
     var v = parseFloat(evt.currentTarget.getAttribute('data-viewer-rate'));
+    if (!(v > 0)) { return; }
+    /* المعدّل هو ما يسميه الزر بالضبط، ولو لم يكن في سلّم الدرجات القديم. */
     var idx = SPEEDS.indexOf(v);
-    if (idx < 0) { return; }
-    state.speedIndex = idx;
-    state.speed = SPEEDS[idx];
+    state.speedIndex = idx >= 0 ? idx : SPEEDS.length - 1;
+    state.speed = v;
     if (narration.el) {
       try { narration.el.playbackRate = effRate(); } catch (err) { reportSoft(err); }
     }
