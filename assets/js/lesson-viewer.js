@@ -405,9 +405,29 @@
     return Math.round((Math.random() - 0.5) * 2 * BASE_JITTER_MS);
   }
 
+  /* ---------- مزامنة الكتابة مع الشرح المسجل ---------- */
+  /* sync.factor عامل لكل صفحة يجعل الكتابة تنتهي مع نهاية مقطعها: يُحسب من
+     تقدير عمل الخطة ÷ مدة المقطع، ثم تصحّحه حلقة دورية من ساعة الصوت نفسه
+     (currentTime) فلا يتراكم انحراف المؤقتات ولا الـjitter.
+     sync.done وsync.total بالوحدات غير المقيسة نفسها التي تمرّ على scaled(). */
+  var PACE_MIN = 0.5, PACE_MAX = 2.5, RATE_MIN = 0.5, RATE_MAX = 2.5;
+  var sync = { on: false, factor: 1, total: 0, done: 0, timer: 0 };
+
+  function clampNum(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+  /* السرعة الفعلية: سقف واحد للقلم والصوت (0.5×–2.5×) فيبقيا معًا عند 3× و4×. */
+  function effRate() { return clampNum(state.speed, RATE_MIN, RATE_MAX); }
+
+  /* ارضية التاخير: 8ms كما هي، و4ms في وضع المزامنة وحدها حتى يستطيع القلم
+     ان يلحق بالمقطع عند السرعات العالية بدل ان توقفه الارضية. */
+  function floorMs() { return sync.on ? 4 : 8; }
+
   function scaled(ms) {
-    var v = ms / state.speed;
-    return v < 8 ? 8 : v;
+    var sp = state.speed;
+    if (sync.on) { sp = effRate() * sync.factor; }
+    var v = ms / sp;
+    var f = floorMs();
+    return v < f ? f : v;
   }
 
   /* markLog: no-op in the viewer (no log panel) */
@@ -2033,6 +2053,9 @@
     a.preload = 'auto';
     a.hidden = true;
     a.setAttribute('data-viewer-audio', '');
+    /* الصوت هو الساعة: لا تغيير لنبرة الكلام عند تسريعه. */
+    try { a.preservesPitch = true; } catch (err) { /* تجاهل */ }
+    try { a.webkitPreservesPitch = true; a.mozPreservesPitch = true; } catch (err) { /* تجاهل */ }
     /* ملف تالف أو مفقود: صمت بلا استثناء وبلا rejection. */
     a.addEventListener('error', function () { narration.gen = -1; });
     a.addEventListener('ended', function () {
@@ -2047,6 +2070,7 @@
   function stopNarration() {
     narration.gen = -1;
     narration.page = 0;
+    stopSync();
     var a = narration.el;
     if (!a) { return; }
     try { a.pause(); } catch (err) { /* تجاهل */ }
@@ -2078,11 +2102,68 @@
     narration.gen = gen;
     a.src = narrationSrc(n, lg);
     try { a.currentTime = 0; } catch (err) { /* قبل تحميل البيانات */ }
+    try { a.playbackRate = effRate(); } catch (err) { /* تجاهل */ }
+    armSync(a);
     if (play) { playNarration(gen); }
     return true;
   }
 
   function startNarration(gen) { return loadNarration(gen, state.current, narration.lang, true); }
+
+  /* ---------- حساب المزامنة: عامل الصفحة ثم حلقة التصحيح ---------- */
+
+  function lineWork(ln) {
+    var cl = splitGraphemes(ln.original), w = BASE_LINE_MS, i;
+    for (i = 0; i < cl.length; i += 1) { w += pauseFor(cl[i]); }
+    return w;
+  }
+
+  /* تقدير عمل الخطة بوحدات غير مقيسة: نفس الكميات التي تمرّ على scaled().
+     قاعدة عامة لكل صفحة، لا ثابت مضبوط يدويًا لأي صفحة. */
+  function planWork() {
+    var total = 0;
+    state.queue.forEach(function (it) {
+      var w;
+      if (it.type === 'block') { w = BASE_BLOCK_MS; }
+      else if (it.type === 'line') { w = lineWork(it.line); }
+      else if (it.trace) { w = (it.run || BASE_SHAPE_MS * 1.6) + (it.run ? 0 : DRAW_GAP_MS); }
+      else { w = BASE_SHAPE_MS; }
+      it.__work = w;
+      total += w;
+    });
+    return total;
+  }
+
+  function stopSync() {
+    if (sync.timer) { window.clearInterval(sync.timer); sync.timer = 0; }
+    sync.on = false;
+    sync.factor = 1;
+  }
+
+  /* حلقة التصحيح: الباقي من العمل ÷ الباقي من المقطع. مستقلة عن السرعة
+     لأن القلم والصوت يتقاسمان العامل نفسه، ومقيّدة بالمجال 0.5×–2.5×. */
+  function syncTick() {
+    var a = narration.el;
+    if (!sync.on || !a || state.paused) { return; }
+    if (!isFinite(a.duration) || a.duration <= 0) { return; }
+    var remClip = a.duration - a.currentTime;
+    var remWork = sync.total - sync.done;
+    if (remWork <= 0) { return; }
+    var target = clampNum(remWork / (1000 * Math.max(0.15, remClip - 0.25)), PACE_MIN, PACE_MAX);
+    sync.factor = clampNum(sync.factor * 0.5 + target * 0.5, PACE_MIN, PACE_MAX);
+  }
+
+  /* العامل الأولي من مدة المقطع وحده، قبل أن تبدأ الحلقة في التصحيح. */
+  function armSync(a) {
+    var set = function () {
+      if (!isFinite(a.duration) || a.duration <= 0 || !sync.total) { return; }
+      sync.factor = clampNum(sync.total / (a.duration * 1000), PACE_MIN, PACE_MAX);
+      sync.on = true;
+      if (!sync.timer) { sync.timer = window.setInterval(syncTick, 200); }
+    };
+    if (a.readyState >= 1) { set(); return; }
+    a.addEventListener('loadedmetadata', set, { once: true });
+  }
 
   function pauseNarration() {
     var a = narration.el;
@@ -2157,6 +2238,7 @@
     state.at += 1; state.inProg = item; markLog();
     if (item.type === 'block') {
       state.inProg = null;
+      sync.done += BASE_BLOCK_MS;
       penTo(PEN.TRANSITION, { ms: scaled(BASE_BLOCK_MS), block: true });
       later(g, function () { next(g); }, scaled(BASE_BLOCK_MS));
       return;
@@ -2170,6 +2252,7 @@
     }
     hidePen();
     if (item.trace) {
+      sync.done += (item.__work || 0);
       traceDraw(g, item, function () {
         state.inProg = null;
         later(g, function () { next(g); }, item.run ? 0 : scaled(DRAW_GAP_MS));
@@ -2179,6 +2262,7 @@
     item.recs.forEach(restoreRec);
     penTo(PEN.TRANSITION, { dab: true });
     state.inProg = null;
+    sync.done += (item.__work || 0);
     later(g, function () { next(g); }, scaled(BASE_SHAPE_MS));
   }
 
@@ -2192,6 +2276,7 @@
       if (idx >= cl.length) {
         movePen(target);
         penTo(PEN.TRANSITION, { ms: scaled(BASE_LINE_MS) });
+        sync.done += BASE_LINE_MS;
         done();
         return;
       }
@@ -2199,7 +2284,9 @@
       setLine(ln, buf);
       movePen(target);
       var w = scaled(pauseFor(cl[idx])) + jitter();
-      if (w < 8) { w = 8; }
+      var wf = floorMs();
+      if (w < wf) { w = wf; }
+      sync.done += pauseFor(cl[idx]);
       var kind = graphemeKind(cl[idx]);
       penTo(kind === 'char' ? PEN.WRITING : PEN.LIFT, {
         kind: kind, ms: w, ch: cl[idx], rtl: rtl,
@@ -2276,6 +2363,7 @@
 
   function finish() {
     hidePen();
+    stopSync();
     state.running = false; state.paused = false; state.resume = null; state.inProg = null;
     penTo(PEN.FINISHED);
     setPhase('INTERACTIVE_IDLE');
@@ -2807,6 +2895,10 @@
     state.prop = plan;
     state.queue = playOrder(queueProposed(plan, true));
     state.at = 0;
+    /* صفحة بلا مقطع: stopSync يعيد العامل إلى 1 ويُبقي السلوك كما هو اليوم. */
+    stopSync();
+    sync.total = planWork();
+    sync.done = 0;
     prepare();
     if (state.penVisible) { ensurePen(activeRoot); }
     if (NARRATION_MODE) {
@@ -2952,6 +3044,10 @@
     if (next < 0 || next >= SPEEDS.length) { return; }
     state.speedIndex = next;
     state.speed = SPEEDS[next];
+    /* السرعة تحرك الاثنين معًا: تأخيرات القلم وplaybackRate للصوت. */
+    if (narration.el) {
+      try { narration.el.playbackRate = effRate(); } catch (err) { /* تجاهل */ }
+    }
     updateButtons();
   }
 
