@@ -2185,6 +2185,7 @@
     if (!a) { return; }
     try { a.pause(); } catch (err) { /* تجاهل */ }
     try { a.removeAttribute('src'); a.load(); } catch (err) { /* تجاهل */ }
+    paintProgress();
   }
 
   function playNarration(gen) {
@@ -3274,6 +3275,11 @@
     setPhase('INTERACTIVE_IDLE');
     updateButtons();
     setStatus(statusLine('عُرضت الصفحة كاملة'));
+    /* الشريط لا يعرض موضعًا لا يملكه الصوت: يُصفَّر ثم تُقرأ مدة المقطع. */
+    if (NARRATION_MODE && hasNarration(state.current, narration.lang)) {
+      loadNarration(state.generation, state.current, narration.lang, false);
+    }
+    paintProgress();
   }
 
   /* إعادة التشغيل فعل صريح من المستخدم، فتعمل في تقليل الحركة أيضًا.
@@ -3345,6 +3351,12 @@
 
   function onBoardToggle() {
     var b = document.querySelector('[aria-label="فتح البورد"]');
+    var dlg = document.querySelector('.pg-lesson-board-dialog');
+    if (dlg && !dlg.__pgCloseHooked) {
+      dlg.__pgCloseHooked = true;
+      dlg.addEventListener('close', function () { updateButtons(); });
+      dlg.addEventListener('cancel', function () { updateButtons(); });
+    }
     if (b) { b.click(); }
     updateButtons();
   }

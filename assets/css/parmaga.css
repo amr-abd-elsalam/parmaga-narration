@@ -1848,8 +1848,11 @@ summary:focus-visible {
   border-block-start: 2px solid var(--pg-navy-700, #1b2a4a);
   box-shadow: 0 -2px 10px rgba(20, 30, 50, 0.12);
 }
-/* زر البورد العائم لم يبق له دور: البورد من ورقة «المزيد». */
+/* زر البورد العائم لم يبق له دور: البورد من ورقة «المزيد».
+   الحاوية تُخفى إلا حين يكون حوار البورد مفتوحًا، فترسم فعليًا بدل أن تبتلع النقر. */
 .page-lesson .pg-lesson-board-root { display: none !important; }
+.page-lesson .pg-lesson-board-root > button { display: none !important; }
+.page-lesson .pg-lesson-board-root:has(.pg-lesson-board-dialog[open]) { display: block !important; }
 
 /* كل ما يمكن الضغط عليه داخل الحاوية يستعيد المؤشر: الحاوية نفسها شفافة للنقر. */
 .page-lesson .lesson-viewer-controls .viewer-bar,
