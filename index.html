@@ -63,8 +63,8 @@
 </dialog>
 <dialog class="viewer-sheet" id="viewer-panel-motion" data-viewer-panel="motion" aria-label="المزيد من الأدوات">
 <div class="viewer-sheet-head"><h2 class="viewer-sheet-title">المزيد</h2><button type="button" class="viewer-sheet-close" data-viewer-close aria-label="إغلاق">✕</button></div>
-<div class="viewer-sheet-row">
-<span class="viewer-sheet-label">السرعة</span>
+<div class="viewer-sheet-group">
+<p class="viewer-sheet-label">السرعة</p>
 <div class="viewer-speeds" role="group" aria-label="سرعة العرض">
 <button type="button" class="viewer-rate" data-viewer-rate="0.75" aria-pressed="false">0.75×</button>
 <button type="button" class="viewer-rate" data-viewer-rate="1" aria-pressed="true">1×</button>
@@ -73,11 +73,17 @@
 <button type="button" class="viewer-rate" data-viewer-rate="2.5" aria-pressed="false">2.5×</button>
 </div>
 </div>
-<button type="button" class="viewer-btn" data-viewer-replay>إعادة الصفحة ↻</button>
-<button type="button" class="viewer-btn" data-viewer-replay-line>أعد الجملة ↺</button>
-<button type="button" class="viewer-btn" data-viewer-skip>إظهار الصفحة كاملة</button>
-<button type="button" class="viewer-btn" data-viewer-pen aria-pressed="true">إخفاء القلم</button>
-<button type="button" class="viewer-btn" data-viewer-board aria-pressed="false">بورد ✎</button>
+<div class="viewer-sheet-group is-grid" role="group" aria-label="التشغيل">
+<button type="button" class="viewer-btn viewer-tile" data-viewer-replay>إعادة الصفحة</button>
+<button type="button" class="viewer-btn viewer-tile" data-viewer-replay-line>أعد الجملة</button>
+</div>
+<div class="viewer-sheet-group" role="group" aria-label="الصفحة">
+<button type="button" class="viewer-btn viewer-tile viewer-tile-wide" data-viewer-skip>إظهار الصفحة كاملة</button>
+</div>
+<div class="viewer-sheet-group is-grid" role="group" aria-label="أدوات الرسم">
+<button type="button" class="viewer-btn viewer-tile" data-viewer-pen aria-pressed="true">إخفاء القلم</button>
+<button type="button" class="viewer-btn viewer-tile" data-viewer-board aria-pressed="false">بورد</button>
+</div>
 </dialog>
 </div>
 

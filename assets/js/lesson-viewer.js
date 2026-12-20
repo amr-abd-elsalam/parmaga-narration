@@ -2377,6 +2377,12 @@
     var lg = (lang === 'ar' || lang === 'en') ? lang : narration.lang;
     narration.lang = lg;
     stopNarration();
+    /* مقطع جديد يعني موضعًا جديدًا: نصفّر نسبة الصفحة هنا حتى لا يرث الشريط
+       نسبة الصفحة السابقة حين لا يكون للصوت مدة بعد (إظهار الصفحة كاملة، تبديل
+       اللغة، تغيير الصفحة). الشريط والزمن والمعلَن تقرأ كلها من هذا الموضع. */
+    sync.done = 0;
+    sync.total = 0;
+    paintProgress(true);
     if (!NARRATION_MODE || !hasNarration(n, lg)) { return false; }
     var a = audioEl();
     narration.page = n;
@@ -3886,7 +3892,8 @@
       for (var oi = 0; oi < pages.length; oi += 1) {
         var opt = document.createElement('option');
         opt.value = String(pages[oi].index);
-        opt.textContent = pages[oi].index + ' / ' + pages.length;
+        /* «5 من 49» بدل «5 / 49»: الشرطة المائلة تُقلب في RTL فتُقرأ «49 / 5». */
+        opt.textContent = pages[oi].index + ' من ' + pages.length;
         frag.appendChild(opt);
       }
       el.jump.appendChild(frag);
