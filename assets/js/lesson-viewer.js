@@ -3278,6 +3278,8 @@
   function resumeAnimation() {
     if (!state.paused) { return; }
     state.paused = false;
+    /* الإيقاف المؤقت لا يلغي التقدّم التلقائي: الطالب يكمل من حيث توقف. */
+    autoAdvance = true;
     var r = state.resume;
     if (r && !isStale(r.gen)) {
       if (!NARRATION_MODE) { Sound.resume(); }
@@ -3596,7 +3598,13 @@
       el.range.setAttribute('aria-valuemin', '0');
       el.range.setAttribute('aria-valuemax', '100');
       el.range.setAttribute('aria-valuenow', String(Math.round(frac * 100)));
-      el.range.setAttribute('aria-valuetext', Math.round(frac * 100) + ' بالمئة من الصفحة، ' + fmtTime(at) + ' من ' + fmtTime(dur));
+      if (dur > 0) {
+        state.lastDur = dur;
+        el.range.setAttribute('aria-valuetext', Math.round(frac * 100) + ' بالمئة من الصفحة، ' + fmtTime(at) + ' من ' + fmtTime(dur));
+      } else if (state.lastDur > 0) {
+        /* بيانات الصفحة الجديدة لم تصل بعد: لا ندّعي مدة 0:00. */
+        el.range.setAttribute('aria-valuetext', Math.round(frac * 100) + ' بالمئة من الصفحة، ' + fmtTime(at) + ' من ' + fmtTime(state.lastDur));
+      }
     }
   }
 
