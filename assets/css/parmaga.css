@@ -2270,3 +2270,7 @@ summary:focus-visible {
 .page-lesson #viewer-panel-nav .viewer-jump-label{ margin: 10px 0 8px; font-size: 13px; color: var(--pg-wood-700, #7A4E28); }
 .page-lesson #viewer-panel-nav .viewer-select{ min-block-size: 44px; padding: 8px 10px; font-size: 15px; }
 .page-lesson #viewer-panel-nav .viewer-btn{ inline-size: 100%; min-block-size: 48px; margin-block-start: 12px; text-align: center; }
+
+/* الحافة العلوية للشريط تأخذ بكسلًا واحدًا من حشو أعلاه، فيبقى صندوق الشريط
+   نفسه تمامًا كما قاسه الناقد: 106px ارتفاعًا، وصف التقدّم والشريط في موضعهما. */
+.page-lesson .lesson-viewer-controls{ padding-block-start: 5px !important; }
