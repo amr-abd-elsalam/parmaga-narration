@@ -1237,6 +1237,10 @@ summary:focus-visible {
   display: none;
 }
 
+/* وضع العرض: لا ترويسة درس فوق الصفحة، فالصفحة نفسها تبدأ من أول إطارها.
+   السمة يضعها العارض وحده عند تركيب المسرح، ورفعها يعيد الترويسة كما كانت. */
+.page-lesson[data-viewer-stage="on"] .lesson-head { display: none; }
+
 /* ADR-0014: affordance ساكن لعناصر تحكم العارض. */
 @media (hover: hover) and (pointer: fine) {
   .viewer-btn:hover,

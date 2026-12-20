@@ -150,7 +150,6 @@
     startTime: 0,
     mode: 'static',
     mounted: false,
-    alignOnFirstMount: false,
     openPanel: null,
     lastFocus: null,
     stage: null,
@@ -2884,6 +2883,12 @@
       else { el.list.removeAttribute('data-viewer-active'); }
     }
     if (el.stage) { el.stage.hidden = !interactive; }
+    /* سمة واحدة على body تحكم كروم وضع العرض: الترويسة تُخفى، والمالك الوحيد
+       لموضع التمرير يعرف أن الأعلى صار للصفحة نفسها. */
+    if (document.body) {
+      if (interactive) { document.body.setAttribute('data-viewer-stage', 'on'); }
+      else { document.body.removeAttribute('data-viewer-stage'); }
+    }
   }
 
   /* ---------- طبقة التحكم: زرا disclosure ولوحتان ---------- */
@@ -3095,11 +3100,39 @@
     }
   }
 
-  function alignFirstMount() {
-    if (!state.alignOnFirstMount) { return; }
-    state.alignOnFirstMount = false;
-    if (state.mode !== 'interactive' || !el.stage || el.stage.hidden) { return; }
-    try { el.stage.scrollIntoView(); } catch (err) { reportSoft(err); }
+  /* المالك الوحيد لموضع التمرير في وضع العرض.
+     عند كل صفحة — تلقائية أو يدوية — يصعد أعلى الصفحة إلى أعلى الشاشة، فلا
+     ترويسة ولا صف نص فوقها. وأثناء الكتابة يتبع القلم: إذا نزل تحت آخر ما
+     يُرى (فوق الشريط) تحرّك الموضع بمقداره. لا كاتب آخر لموضع التمرير. */
+  function stageTopY() {
+    if (!el.stage || el.stage.hidden) { return null; }
+    var r = el.stage.getBoundingClientRect();
+    return Math.max(0, Math.round(r.top + (window.pageYOffset || 0)));
+  }
+
+  function landOnSheet() {
+    var top = stageTopY();
+    if (top === null) { return; }
+    try {
+      window.scrollTo({ top: top, behavior: state.reduced ? 'auto' : 'smooth' });
+    } catch (err) {
+      try { window.scrollTo(0, top); } catch (err2) { reportSoft(err2); }
+    }
+  }
+
+  function keepPenInView() {
+    if (state.mode !== 'interactive' || !state.mounted) { return; }
+    if (!state.running || state.paused) { return; }
+    var pen = document.querySelector('.lesson-pen');
+    if (!pen || !pen.getBoundingClientRect) { return; }
+    var b = pen.getBoundingClientRect();
+    if (!b || !b.height) { return; }
+    var barH = el.controls ? el.controls.getBoundingClientRect().height : 0;
+    var limit = window.innerHeight - barH - 24;
+    var over = b.bottom - limit;
+    if (over > 8) {
+      try { window.scrollBy(0, over); } catch (err) { reportSoft(err); }
+    }
   }
 
   /* كل نص مسموع يتبع لغة الشرح المختارة: عربي في العربي وإنجليزي في الإنجليزي. */
@@ -3313,7 +3346,7 @@
       setPhase('INTERACTIVE_IDLE');
       applyViewMode();
       paintProgress();
-      alignFirstMount();
+      landOnSheet();
 
       var plan;
       try {
@@ -3536,7 +3569,6 @@
   function enterInteractive() {
     if (state.phase !== 'FULL') { return; }
     setOpenPanel(null);
-    state.alignOnFirstMount = true;
     startRequested = true;
     loadPage(state.current);
   }
@@ -3745,6 +3777,7 @@
   }
 
   function paintProgress(force) {
+    keepPenInView();
     var a = narration.el;
     var dur = (a && isFinite(a.duration)) ? a.duration : 0;
     var at = (a && isFinite(a.currentTime)) ? a.currentTime : 0;
@@ -4046,7 +4079,6 @@
       state.ready = true;
       controls.hidden = false;
       state.current = start;
-      state.alignOnFirstMount = false;
       setPhase('FULL');
       applyDisclosure();
       applyViewMode();
