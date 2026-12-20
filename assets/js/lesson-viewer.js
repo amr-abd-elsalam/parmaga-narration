@@ -148,7 +148,6 @@
     phase: 'FULL',
     startAt: 0,
     startTime: 0,
-    pendingAdvance: false,
     mode: 'static',
     mounted: false,
     alignOnFirstMount: false,
@@ -2338,15 +2337,27 @@
 
   /* انتقال واحد فقط: لا يتضاعف من نهاية الصوت ومن نهاية القلم معًا. */
   var advanceScheduled = false;
+  var advanceTimer = null;
   function scheduleAdvance() {
     if (advanceScheduled) { return; }
     if (!autoAdvance || state.current >= state.pages.length) { return; }
     if (!hasNarration(state.current + 1, narration.lang)) { return; }
     advanceScheduled = true;
-    window.setTimeout(function () {
+    advanceTimer = window.setTimeout(function () {
       advanceScheduled = false;
+      advanceTimer = null;
       advancePage();
     }, 500);
+  }
+
+  /* انتقال يدوي (زر أو منتقي صفحات أو تاريخ) يلغي الانتقال التلقائي المنتظر،
+     فلا تصل صفحتان بانتقالين. */
+  function cancelAdvance() {
+    if (advanceTimer !== null) {
+      window.clearTimeout(advanceTimer);
+      advanceTimer = null;
+    }
+    advanceScheduled = false;
   }
 
   /* تحميل بيانات المقطع للصفحة المعروضة بلا تشغيل، فيظهر الزمن الكلي قبل الضغط. */
@@ -2731,9 +2742,9 @@
      صفحة أو عند أول صفحة بلا مقطع. الإيقاف أو التخطي يلغيها لهذه الصفحة. */
   function advancePage() {
     if (state.mode !== 'interactive' || !NARRATION_MODE) { return; }
-    /* لا انتقال تلقائي تحت حوار مفتوح: ينتظر الإغلاق ثم يمضي. */
-    var openDlg = document.querySelector('.lesson-viewer-controls dialog[open]');
-    if (openDlg || state.openPanel) { state.pendingAdvance = true; return; }
+    /* الانتقال لا ينتظر إغلاق لوحة: اللوحة سطح إعدادات فُتح بفعل المستخدم،
+       والشريط يمضي تحته. ولو انتظر، توقّف العرض عند كل صفحة انتهت ولوحة
+       مفتوحة، وهو عكس ما طُلب. */
     var n = state.current + 1;
     if (n > state.pages.length) { return; }
     if (!hasNarration(n, narration.lang)) { return; }
@@ -2989,10 +3000,6 @@
       try { prevEl.close(); } catch (err) { reportSoft(err); }
     }
     state.openPanel = key;
-    if (!key && state.pendingAdvance) {
-      state.pendingAdvance = false;
-      window.setTimeout(function () { advancePage(); }, 60);
-    }
     var nextEl = key === 'nav' ? el.panelNav : (key === 'motion' ? el.panelMotion : null);
     if (nextEl && typeof nextEl.showModal === 'function') {
       nextEl.removeAttribute('hidden');
@@ -3367,6 +3374,7 @@
      التفاعلي يحمّل الصفحة وينتهي إلى INTERACTIVE_IDLE بلا autoplay. */
   function goTo(n, fromHistory) {
     if (n < 1 || n > state.pages.length) { return; }
+    cancelAdvance();
     if (!fromHistory) { setFragment(n, false); }
     if (state.phase === 'FULL') {
       state.current = n;
@@ -3596,9 +3604,9 @@
     updateButtons();
     setStatus(statusLine(t('shownFull')));
     /* الفعل وقع (الوضع الكامل وسطر الحالة) ثم تُطوى اللوحة، فلا تبقى نافذة
-       تغطي الصفحة التي طُلب عرضها كاملة. ولا انتقال تلقائي مؤجَّل يُستهلك
-       عند الطيّ: التخطي يعني البقاء على هذه الصفحة. */
-    state.pendingAdvance = false;
+       تغطي الصفحة التي طُلب عرضها كاملة. والتخطي يلغي أي انتقال منتظر:
+       البقاء على هذه الصفحة هو معنى التخطي. */
+    cancelAdvance();
     setOpenPanel(null);
     /* الشريط لا يعرض موضعًا لا يملكه الصوت: يُصفَّر ثم تُقرأ مدة المقطع. */
     if (NARRATION_MODE && hasNarration(state.current, narration.lang)) {
