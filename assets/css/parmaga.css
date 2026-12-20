@@ -2057,3 +2057,8 @@ summary:focus-visible {
 /* الترتيب البصري كما هو: شريط التقدّم فوق الشريط، لكن زر التشغيل أول ما يصل إليه Tab */
 .page-lesson .lesson-viewer-controls { display: flex !important; flex-direction: column; gap: 0 !important; row-gap: 0 !important; }
 .page-lesson .viewer-progress { order: -1; inline-size: 100%; }
+
+/* الهاتف هو المرجع: فاصل 12px بين شريط التقدّم والشريط (الفارق 8px من الحاوية) */
+@media (max-width: 430px) {
+  .page-lesson .lesson-viewer-controls { row-gap: 8px !important; }
+}
