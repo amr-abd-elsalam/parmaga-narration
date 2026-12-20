@@ -2182,17 +2182,17 @@
       if (Date.now() - audioIntent.at < 400) { updateButtons(); return; }
       state.paused = true;
       updateButtons();
-      setStatus(statusLine('موقوف مؤقتًا'));
+      setStatus(statusLine(t('paused')));
     });
     a.addEventListener('waiting', function () {
       if (narration.gen !== state.generation) { return; }
-      setStatus(statusLine('جارٍ تحميل الصوت…'));
+      setStatus(statusLine(t('loadingAudio')));
     });
     a.addEventListener('playing', function () {
       if (narration.gen !== state.generation) { return; }
       state.audioStarting = false;
       audioNote('');
-      setStatus(statusLine('جارٍ العرض'));
+      setStatus(statusLine(t('playing')));
       updateButtons();
     });
     document.body.appendChild(a);
@@ -2254,7 +2254,7 @@
     if (state.running && !state.paused) {
       state.paused = true;
       updateButtons();
-      setStatus(statusLine('موقوف مؤقتًا'));
+      setStatus(statusLine(t('paused')));
     }
     reportSoft(err);
   }
@@ -2304,8 +2304,11 @@
   function audioNote(msg) {
     var n = document.querySelector('[data-viewer-audio-note]');
     if (!n) { return; }
-    if (msg) { n.textContent = msg; n.hidden = false; }
-    else if (!n.hidden) { n.textContent = ''; n.hidden = true; }
+    if (msg) {
+      n.dataset.error = (msg === true) ? '1' : '';
+      n.textContent = (msg === true) ? t('noteError') : msg;
+      n.hidden = false;
+    } else if (!n.hidden) { n.dataset.error = ''; n.textContent = ''; n.hidden = true; }
   }
 
   /* نهاية المقطع: تصفير الموضع وإبقاء الزر صالحًا، ثم الانتقال بعد وقفة قصيرة. */
@@ -2317,7 +2320,7 @@
     audioIntent.play = false;
     state.running = false; state.paused = false; state.resume = null; state.inProg = null;
     setPhase('INTERACTIVE_IDLE');
-    setStatus(statusLine('اكتمل العرض'));
+    setStatus(statusLine(t('completed')));
     paintProgress(); updateButtons();
     if (wasRunning) { return; }        /* القلم ما زال يكتب: finish() يتولى الانتقال */
     scheduleAdvance();
@@ -2328,8 +2331,8 @@
     state.audioStarting = false;
     audioIntent.play = false;
     state.running = false; state.paused = false;
-    audioNote('تعذّر تحميل صوت هذه الصفحة');
-    setStatus(statusLine('تعذّر تحميل الصوت'));
+    audioNote(true);
+    setStatus(statusLine(t('audioError')));
     updateButtons(); paintProgress();
   }
 
@@ -2513,6 +2516,8 @@
     narration.lang = lang;
     saveLang(lang);
     applyLang();
+    applyAriaLang();
+    setStatus(statusLine(''));
     loadTimeline(lang);
     if (!NARRATION_MODE || !page) { return; }
     /* نفس الصفحة ومن البداية: تعمل الآن إن كان العرض يعمل، وإلا تُحمَّل فقط. */
@@ -2711,7 +2716,7 @@
     state.running = false; state.paused = false; state.resume = null; state.inProg = null;
     penTo(PEN.FINISHED);
     setPhase('INTERACTIVE_IDLE');
-    setStatus(statusLine('اكتمل العرض')); paintProgress(); updateButtons();
+    setStatus(statusLine(t('completed'))); paintProgress(); updateButtons();
     if (state.suppressAdvance) { state.suppressAdvance = false; return; }
     scheduleAdvance();
   }
@@ -3033,10 +3038,67 @@
     try { el.stage.scrollIntoView(); } catch (err) { reportSoft(err); }
   }
 
+  /* كل نص مسموع يتبع لغة الشرح المختارة: عربي في العربي وإنجليزي في الإنجليزي. */
+  var STRINGS = {
+    play: { ar: 'تشغيل العرض', en: 'Play' },
+    pause: { ar: 'إيقاف مؤقت', en: 'Pause' },
+    resume: { ar: 'متابعة العرض', en: 'Resume' },
+    loadingPage: { ar: 'جارٍ تحميل الصفحة', en: 'Loading page' },
+    next: { ar: 'الصفحة التالية', en: 'Next page' },
+    prev: { ar: 'الصفحة السابقة', en: 'Previous page' },
+    pick: { ar: 'اختيار الصفحة', en: 'Choose page' },
+    more: { ar: 'المزيد', en: 'More' },
+    langAr: { ar: 'العربية', en: 'Arabic' },
+    langEn: { ar: 'الإنجليزية', en: 'English' },
+    slider: { ar: 'موضع التشغيل في المقطع', en: 'Playback position in the clip' },
+    noteError: { ar: 'تعذّر تحميل صوت هذه الصفحة', en: 'The audio for this page could not be loaded' },
+    paused: { ar: 'موقوف مؤقتًا', en: 'Paused' },
+    loadingAudio: { ar: 'جارٍ تحميل الصوت…', en: 'Loading audio…' },
+    playing: { ar: 'جارٍ العرض', en: 'Playing' },
+    completed: { ar: 'اكتمل العرض', en: 'Finished' },
+    audioError: { ar: 'تعذّر تحميل الصوت', en: 'The audio could not be loaded' },
+    loading: { ar: 'جارٍ التحميل', en: 'Loading' },
+    staticView: { ar: 'عرض ثابت', en: 'Static view' },
+    ready: { ar: 'جاهزة — اضغط تشغيل العرض', en: 'Ready — press play' },
+    shownFull: { ar: 'عُرضت الصفحة كاملة', en: 'Page shown in full' },
+    staticContent: { ar: 'المحتوى الساكن معروض كاملًا', en: 'Static content shown in full' },
+    pageOf: { ar: 'الصفحة %n من %m', en: 'Page %n of %m' },
+    reduced: { ar: 'وضع تقليل الحركة: الحركة متاحة بالطلب', en: 'Reduced motion: animation available on request' },
+    fullLesson: { ar: 'الدرس الكامل', en: 'Full lesson' }
+  };
+
+  function t(key, n, m) {
+    var e = STRINGS[key];
+    if (!e) { return key; }
+    var out = (narration.lang === 'en') ? e.en : e.ar;
+    if (n !== undefined && n !== null) { out = out.replace('%n', String(n)); }
+    if (m !== undefined && m !== null) { out = out.replace('%m', String(m)); }
+    return out;
+  }
+
+  /* أسماء الأزرار المسموعة تتبع اللغة، والنص المرئي لا يتغير. */
+  function applyAriaLang() {
+    var set = function (sel, txt) {
+      var n = document.querySelector(sel);
+      if (n) { n.setAttribute('aria-label', txt); }
+    };
+    set('[data-viewer-next]', t('next'));
+    set('[data-viewer-prev]', t('prev'));
+    set('[data-viewer-disclosure="nav"]', t('pick'));
+    set('[data-viewer-disclosure="motion"]', t('more'));
+    set('[data-viewer-lang="ar"]', t('langAr'));
+    set('[data-viewer-lang="en"]', t('langEn'));
+    set('[data-viewer-range]', t('slider'));
+    var note = document.querySelector('[data-viewer-audio-note]');
+    if (note && note.dataset.error === '1') { note.textContent = t('noteError'); }
+    updateButtons();
+    paintProgress(true);
+  }
+
   function statusLine(extra) {
-    var base = 'الصفحة ' + state.current + ' من ' + state.pages.length;
-    if (state.reduced) { base += ' — وضع تقليل الحركة: الحركة متاحة بالطلب'; }
-    if (state.mode === 'static') { base += ' — الدرس الكامل'; }
+    var base = t('pageOf', state.current, state.pages.length);
+    if (state.reduced) { base += ' — ' + t('reduced'); }
+    if (state.mode === 'static') { base += ' — ' + t('fullLesson'); }
     return extra ? base + ' — ' + extra : base;
   }
 
@@ -3063,11 +3125,11 @@
       /* اسم الفعل التالي لا وصف الحالة الحالية، والأيقونة تتبعه. وأثناء
          تحميل صفحة جديدة يبقى الزر على حالته السابقة: لا يقفز إلى «متوقف». */
       if (loading) {
-        el.play.setAttribute('aria-label', 'جارٍ تحميل الصفحة');
-        el.play.setAttribute('title', 'جارٍ تحميل الصفحة');
+        el.play.setAttribute('aria-label', t('loadingPage'));
+        el.play.setAttribute('title', t('loadingPage'));
         el.play.disabled = true;
       } else {
-        var act = state.paused ? 'متابعة العرض' : (state.running ? 'إيقاف مؤقت' : 'تشغيل العرض');
+        var act = state.paused ? t('resume') : (state.running ? t('pause') : t('play'));
         var icon = state.paused || !state.running ? '▶' : '⏸';
         el.play.setAttribute('aria-label', act);
         el.play.setAttribute('title', act);
@@ -3138,7 +3200,7 @@
     applyViewMode();
     updateButtons();
     if (el.notice) { el.notice.hidden = true; }
-    setStatus(statusLine('جارٍ التحميل'));
+    setStatus(statusLine(t('loading')));
 
     state.controller = ('AbortController' in window) ? new window.AbortController() : null;
     var signal = state.controller ? state.controller.signal : undefined;
@@ -3168,7 +3230,7 @@
         plan = buildPlan(root);
       } catch (err) {
         reportSoft(err);
-        setStatus(statusLine('عرض ثابت'));
+        setStatus(statusLine(t('staticView')));
         updateButtons();
         return;
       }
@@ -3186,7 +3248,7 @@
           try { el.play.focus(); } catch (err2) { reportSoft(err2); }
         }
       } else {
-        setStatus(statusLine('جاهزة — اضغط تشغيل العرض'));
+        setStatus(statusLine(t('ready')));
         /* المدة تظهر قبل التشغيل: تحميل بيانات المقطع فقط، بلا تشغيل. */
         if (NARRATION_MODE && hasNarration(state.current, narration.lang)) {
           loadNarration(state.generation, state.current, narration.lang, false);
@@ -3272,7 +3334,7 @@
     setPhase('INTERACTIVE_PAUSED');
     paintProgress();
     updateButtons();
-    setStatus(statusLine('موقوف مؤقتًا'));
+    setStatus(statusLine(t('paused')));
   }
 
   function resumeAnimation() {
@@ -3289,12 +3351,12 @@
       state.penBefore = null;
       schedule(r.gen, r.fn, 0);
       setPhase('INTERACTIVE_RUNNING');
-      setStatus(statusLine('جارٍ العرض'));
+      setStatus(statusLine(t('playing')));
     } else {
       state.running = false;
       state.resume = null;
       setPhase('INTERACTIVE_IDLE');
-      setStatus(statusLine('اكتمل العرض'));
+      setStatus(statusLine(t('completed')));
     }
     updateButtons();
   }
@@ -3331,7 +3393,7 @@
     }
     state.running = true;
     setPhase('INTERACTIVE_RUNNING');
-    setStatus(statusLine('جارٍ العرض'));
+    setStatus(statusLine(t('playing')));
     updateButtons();
     if (fromIdx > 0) {
       /* إعادة جملة: ما قبل المقطع يُعرض مكتملًا، والقلم يبدأ من أول عنصر فيه. */
@@ -3357,7 +3419,7 @@
     runPlan(gen, activeRoot, activePlan, null, function () {
       if (isStale(gen)) { return; }
       setPhase('INTERACTIVE_IDLE');
-      setStatus(statusLine('اكتمل العرض'));
+      setStatus(statusLine(t('completed')));
       updateButtons();
     });
   }
@@ -3423,7 +3485,7 @@
     }
     applyViewMode();
     updateButtons();
-    setStatus(statusLine(message ? 'المحتوى الساكن معروض كاملًا' : ''));
+    setStatus(statusLine(message ? t('staticContent') : ''));
   }
 
   function onToggleMode() {
@@ -3454,7 +3516,7 @@
     state.generation = gen;
     setPhase('INTERACTIVE_IDLE');
     updateButtons();
-    setStatus(statusLine('عُرضت الصفحة كاملة'));
+    setStatus(statusLine(t('shownFull')));
     /* الشريط لا يعرض موضعًا لا يملكه الصوت: يُصفَّر ثم تُقرأ مدة المقطع. */
     if (NARRATION_MODE && hasNarration(state.current, narration.lang)) {
       loadNarration(state.generation, state.current, narration.lang, false);
@@ -3598,12 +3660,18 @@
       el.range.setAttribute('aria-valuemin', '0');
       el.range.setAttribute('aria-valuemax', '100');
       el.range.setAttribute('aria-valuenow', String(Math.round(frac * 100)));
+      var pct = Math.round(frac * 100);
+      var speak = function (d) {
+        return (narration.lang === 'en')
+          ? pct + '% of the page, ' + fmtTime(at) + ' of ' + fmtTime(d)
+          : pct + ' بالمئة من الصفحة، ' + fmtTime(at) + ' من ' + fmtTime(d);
+      };
       if (dur > 0) {
         state.lastDur = dur;
-        el.range.setAttribute('aria-valuetext', Math.round(frac * 100) + ' بالمئة من الصفحة، ' + fmtTime(at) + ' من ' + fmtTime(dur));
+        el.range.setAttribute('aria-valuetext', speak(dur));
       } else if (state.lastDur > 0) {
         /* بيانات الصفحة الجديدة لم تصل بعد: لا ندّعي مدة 0:00. */
-        el.range.setAttribute('aria-valuetext', Math.round(frac * 100) + ' بالمئة من الصفحة، ' + fmtTime(at) + ' من ' + fmtTime(state.lastDur));
+        el.range.setAttribute('aria-valuetext', speak(state.lastDur));
       }
     }
   }
@@ -3869,6 +3937,7 @@
 
       narration.lang = readLang();
       applyLang();
+      applyAriaLang();
       loadNarrationIndex();
 
       state.ready = true;
