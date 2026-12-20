@@ -2928,6 +2928,9 @@
   /* ADR-0012 §8: مؤقت خمول واحد في كل الصفحة. مرجع وحيد على مستوى الوحدة،
      خارج state.timers كي لا تمسّه مؤقتات الحركة ولا يمسّها. */
   var panelTimer = null;
+  /* آخر حركة مؤشر داخل لوحة مفتوحة. النشاط الحديث لا يمنع الطيّ أبدًا،
+     بل يؤجّله دورة كاملة: القارئ الذي يحرّك مؤشره داخل اللوحة لا تُغلق تحته. */
+  var panelActivityAt = 0;
 
   function clearPanelTimer() {
     if (panelTimer !== null) {
@@ -2949,6 +2952,12 @@
       panelTimer = null;
       if (!state.openPanel) { return; }
       if (state.phase === 'INTERACTIVE_RUNNING') { return; }
+      /* نشاط خلال الثانيتين الأخيرتين يعني قراءة أو ضبطًا، فيُعاد العدّ
+         من جديد بدل الطيّ. */
+      if (Date.now() - panelActivityAt < 2000) {
+        armPanelTimer();
+        return;
+      }
       /* الطيّ وحده: لا يوقف محاكاة، ولا يغيّر صفحة، ولا يغيّر وضعًا، ولا
          يمسّ السرعة ولا شكل القلم. */
       setOpenPanel(null);
@@ -3961,6 +3970,7 @@
       el.replayLine = controls.querySelector('[data-viewer-replay-line]');
       el.board = controls.querySelector('[data-viewer-board]');
       el.closers = controls.querySelectorAll('[data-viewer-close]');
+      el.sheets = controls.querySelectorAll('[data-viewer-panel]');
       el.langBtns = controls.querySelectorAll('[data-viewer-lang]');
       el.panelNav = controls.querySelector('[data-viewer-panel="nav"]');
       el.panelMotion = controls.querySelector('[data-viewer-panel="motion"]');
@@ -4029,6 +4039,12 @@
       if (el.board) { el.board.addEventListener('click', onBoardToggle); }
       for (var cb = 0; cb < el.closers.length; cb += 1) {
         el.closers[cb].addEventListener('click', function () { setOpenPanel(null); });
+      }
+      /* حركة المؤشر داخل اللوحة نشاط يُسجَّل وقته فقط. */
+      for (var sm = 0; sm < el.sheets.length; sm += 1) {
+        el.sheets[sm].addEventListener('pointermove', function () {
+          panelActivityAt = Date.now();
+        });
       }
       el.penToggle.addEventListener('click', onPenToggle);
       for (var lb = 0; lb < el.langBtns.length; lb += 1) {
