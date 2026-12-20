@@ -2212,6 +2212,9 @@ summary:focus-visible {
   padding: 6px 4px;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
+  /* «0.75×» لا «×0.75»: العزل الاتجاهي يمنع RTL من قلب الرقم وعلامة الضرب. */
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 /* Tool tiles: icon over label, one grid, one rhythm. */
@@ -2223,11 +2226,13 @@ summary:focus-visible {
   justify-content: center;
   gap: 8px;
   inline-size: 100%;
+  block-size: 78px;
   min-block-size: 78px;
   margin: 0;
   padding: 12px 8px;
   font: 700 13.5px/1.35 var(--pg-font, Arial, Tahoma, sans-serif);
   text-align: center;
+  align-self: stretch;
 }
 .page-lesson .viewer-btn.viewer-tile::before{
   content: "";
@@ -2237,12 +2242,10 @@ summary:focus-visible {
   -webkit-mask: var(--tile-icon) center / 24px 24px no-repeat;
   mask: var(--tile-icon) center / 24px 24px no-repeat;
 }
+/* Tile واحد في صف كامل: نفس مكوّن الأيقونة فوق النص، بعرض الصف وارتفاع 78. */
 .page-lesson .viewer-btn.viewer-tile.viewer-tile-wide{
   grid-column: 1 / -1;
-  flex-direction: row;
-  gap: 10px;
-  min-block-size: 56px;
-  font-size: 14px;
+  block-size: 78px;
 }
 .page-lesson .viewer-btn.viewer-tile[aria-pressed="true"]:not(:disabled){
   background: rgba(27, 76, 126, .1) !important;
