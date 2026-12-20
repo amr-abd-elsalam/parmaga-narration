@@ -2036,3 +2036,20 @@ summary:focus-visible {
   /* الصفحة أضيق: زر التشغيل 48px يبقي المجموعتين متساويتين حوله. */
   .page-lesson .viewer-primary { inline-size: 48px; block-size: 48px; min-inline-size: 48px; min-block-size: 48px; font-size: 18px; }
 }
+
+/* ملاحظة صوتية ظاهرة: تعذّر تحميل مقطع الصفحة */
+.page-lesson .viewer-audio-note {
+  margin: 0 0 4px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #fff4e5;
+  border: 1px solid #b25b00;
+  color: #7a3d00;
+  font: 700 13px/1.4 var(--pg-font, Arial, Tahoma, sans-serif);
+  text-align: center;
+}
+.page-lesson .viewer-bar-btn:disabled,
+.page-lesson .viewer-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

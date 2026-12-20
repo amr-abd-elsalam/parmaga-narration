@@ -2167,10 +2167,32 @@
     try { a.preservesPitch = true; } catch (err) { /* تجاهل */ }
     try { a.webkitPreservesPitch = true; a.mozPreservesPitch = true; } catch (err) { /* تجاهل */ }
     /* ملف تالف أو مفقود: صمت بلا استثناء وبلا rejection. */
-    a.addEventListener('error', function () { narration.gen = -1; });
-    a.addEventListener('ended', function () {
-      if (narration.gen !== state.generation) { return; }   /* جيل بائت: لا أثر */
-      narration.gen = -1;
+    a.addEventListener('error', onAudioError);
+    a.addEventListener('ended', onAudioEnded);
+    a.addEventListener('loadedmetadata', function () { audioNote(''); paintProgress(); });
+    a.addEventListener('durationchange', function () { paintProgress(); });
+    /* الواجهة تتبع العنصر لا نيّةً داخلية: تشغيل/إيقاف/انتظار/جاهز */
+    a.addEventListener('play', function () {
+      if (narration.gen !== state.generation) { return; }
+      state.running = true; state.paused = false;
+      updateButtons();
+    });
+    a.addEventListener('pause', function () {
+      if (narration.gen !== state.generation) { return; }
+      if (Date.now() - audioIntent.at < 400) { updateButtons(); return; }
+      state.paused = true;
+      updateButtons();
+      setStatus(statusLine('موقوف مؤقتًا'));
+    });
+    a.addEventListener('waiting', function () {
+      if (narration.gen !== state.generation) { return; }
+      setStatus(statusLine('جارٍ تحميل الصوت…'));
+    });
+    a.addEventListener('playing', function () {
+      if (narration.gen !== state.generation) { return; }
+      audioNote('');
+      setStatus(statusLine('جارٍ العرض'));
+      updateButtons();
     });
     document.body.appendChild(a);
     narration.el = a;
@@ -2181,6 +2203,7 @@
   function stopNarration() {
     narration.gen = -1;
     narration.page = 0;
+    audioIntent.at = Date.now();
     audioIntent.play = false;
     audioIntent.gen = -1;
     stopSync();
@@ -2262,7 +2285,71 @@
     audioIntent.play = true;
     audioIntent.gen = gen;
     audioIntent.retried = false;
+    audioIntent.at = Date.now();
     audioApply();
+  }
+
+  /* ملاحظة صوتية ظاهرة للمستخدم بدل واجهة صامتة. */
+  function audioNote(msg) {
+    var n = document.querySelector('[data-viewer-audio-note]');
+    if (!n) { return; }
+    if (msg) { n.textContent = msg; n.hidden = false; }
+    else if (!n.hidden) { n.textContent = ''; n.hidden = true; }
+  }
+
+  /* نهاية المقطع: تصفير الموضع وإبقاء الزر صالحًا، ثم الانتقال بعد وقفة قصيرة. */
+  function onAudioEnded() {
+    if (narration.gen !== state.generation) { return; }
+    var wasRunning = state.running;
+    narration.gen = -1;
+    audioIntent.play = false;
+    state.running = false; state.paused = false; state.resume = null; state.inProg = null;
+    setPhase('INTERACTIVE_IDLE');
+    setStatus(statusLine('اكتمل العرض'));
+    paintProgress(); updateButtons();
+    if (wasRunning) { return; }        /* القلم ما زال يكتب: finish() يتولى الانتقال */
+    scheduleAdvance();
+  }
+
+  function onAudioError() {
+    narration.gen = -1;
+    audioIntent.play = false;
+    state.running = false; state.paused = false;
+    audioNote('تعذّر تحميل صوت هذه الصفحة');
+    setStatus(statusLine('تعذّر تحميل الصوت'));
+    updateButtons(); paintProgress();
+  }
+
+  /* انتقال واحد فقط: لا يتضاعف من نهاية الصوت ومن نهاية القلم معًا. */
+  var advanceScheduled = false;
+  function scheduleAdvance() {
+    if (advanceScheduled) { return; }
+    if (!autoAdvance || state.current >= state.pages.length) { return; }
+    if (!hasNarration(state.current + 1, narration.lang)) { return; }
+    advanceScheduled = true;
+    window.setTimeout(function () {
+      advanceScheduled = false;
+      advancePage();
+    }, 500);
+  }
+
+  /* تحميل بيانات المقطع للصفحة المعروضة بلا تشغيل، فيظهر الزمن الكلي قبل الضغط. */
+  function primeNarration(n, tries) {
+    tries = tries || 0;
+    if (!NARRATION_MODE) { return; }
+    if (!hasNarration(n, narration.lang)) {
+      /* فهرس المقاطع يُجلب لا حقًا: نعيد المحاولة بدل الاستسلام. */
+      if (tries < 10) { window.setTimeout(function () { primeNarration(n, tries + 1); }, 400); }
+      return;
+    }
+    if (state.running && !state.paused) { return; }
+    var a = narration.el;
+    if (a && narration.page === n && a.src && isFinite(a.duration) && a.duration > 0) { paintProgress(); return; }
+    loadNarration(state.generation, n, narration.lang, false);
+    if (narration.el) {
+      try { narration.el.preload = 'metadata'; } catch (err) { reportSoft(err); }
+    }
+    paintProgress();
   }
 
   /* play=false: تحميل بلا تشغيل، وهو ما يحتاجه تبديل اللغة أثناء الإيقاف. */
@@ -2382,6 +2469,7 @@
 
   function pauseNarration() {
     audioIntent.play = false;
+    audioIntent.at = Date.now();
     var a = narration.el;
     if (!a) { return; }
     if (!a.paused) { try { a.pause(); } catch (err) { /* تجاهل */ } }
@@ -2607,7 +2695,8 @@
     penTo(PEN.FINISHED);
     setPhase('INTERACTIVE_IDLE');
     setStatus(statusLine('اكتمل العرض')); paintProgress(); updateButtons();
-    if (autoAdvance) { advancePage(); }
+    if (state.suppressAdvance) { state.suppressAdvance = false; return; }
+    scheduleAdvance();
   }
 
   /* التشغيل المتصل: الصفحة التالية التي لها مقطع تبدأ وحدها، وتقف عند آخر
@@ -3061,6 +3150,7 @@
       }
 
       activePlan = plan;
+      if (!wantStart) { primeNarration(n); }
       /* ADR-0013 §4: نجاح التحميل مع طلب صالح يُكمل الإيماءة نفسها في دورة
          واحدة: تُفتح لوحة «كتابة» بمسار اللوحة الواحد، ثم تبدأ الحركة على
          النسخة inline المركّبة، ثم ينتقل التركيز إلى زر «إيقاف مؤقت» — واسمه
@@ -3118,6 +3208,7 @@
       state.current = n;
       markActive();
       updateButtons();
+      primeNarration(n);
       setStatus(statusLine(''));
       var page = pageByIndex(n);
       if (page && page.li) {
@@ -3374,6 +3465,26 @@
     updateButtons();
   }
 
+  /* مفاتيح الشريط: في RTL اليسار يتقدّم واليمين يرجع، وفوق/تحت كذلك. */
+  function onRangeKey(evt) {
+    var k = evt.key;
+    var big = evt.shiftKey ? 10 : 2;
+    var step;
+    if (k === 'ArrowLeft') { step = big; }
+    else if (k === 'ArrowRight') { step = -big; }
+    else if (k === 'ArrowUp') { step = big; }
+    else if (k === 'ArrowDown') { step = -big; }
+    else if (k === 'PageUp') { step = 10; }
+    else if (k === 'PageDown') { step = -10; }
+    else if (k === 'Home' || k === 'End') { step = null; }
+    else { return; }
+    evt.preventDefault();
+    var cur = parseFloat(el.range.value) || 0;
+    var nextV = step === null ? (k === 'Home' ? 0 : 100) : clampNum(cur + step, 0, 100);
+    el.range.value = String(nextV);
+    onRangeInput({ type: 'change', target: el.range });
+  }
+
   /* شريط التقدّم: سحب أو نقر أو أسهم/Home/End — والقلم يلحق بساعة الصوت. */
   function onRangeInput(evt) {
     var v = parseFloat(evt.target.value);
@@ -3384,7 +3495,7 @@
     if (evt.type === 'change') {
       rangeBusy = false;
       /* عند الإفلات تُطابق الصفحة الموضع: يُعاد بناؤها من النقطة المطلوبة. */
-      if (resyncToTime(t, state.paused)) { paintProgress(true); return; }
+      if (resyncToTime(t, state.paused, f >= 0.995)) { paintProgress(true); return; }
       seekToFraction(f);
       paintProgress(true);
       return;
@@ -3488,11 +3599,13 @@
 
   /* سحب الشريط: يُعاد بناء الصفحة عند الزمن المطلوب — المكتوب قبل النقطة
      يظهر كاملًا، وما بعدها يعود فارغًا ثم يُكتب من جديد. */
-  function resyncToTime(t, keepPaused) {
+  function resyncToTime(t, keepPaused, noAdvance) {
     if (state.mode !== 'interactive' || !state.mounted || !activeRoot || !activePlan) { return false; }
     var a = narration.el;
     if (!a || !isFinite(a.duration) || a.duration <= 0) { return false; }
     var idx = queueIndexAt(t);
+    if (t >= a.duration - 0.05) { idx = state.queue.length; }
+    state.suppressAdvance = !!noAdvance;
     state.startAt = idx;
     state.startTime = clampNum(t, 0, a.duration);
     startAnimation();
@@ -3651,6 +3764,7 @@
         el.rates[rb].addEventListener('click', onRateClick);
       }
       if (el.range) {
+        el.range.addEventListener('keydown', onRangeKey);
         el.range.addEventListener('pointerdown', function () { rangeBusy = true; });
         el.range.addEventListener('pointerup', function () { rangeBusy = false; });
         el.range.addEventListener('pointercancel', function () { rangeBusy = false; });
@@ -3717,6 +3831,8 @@
       applyViewMode();
       updateButtons();
       markActive();
+      /* بيانات مقطع الصفحة الحالية تُحمَّل الآن، فيظهر الزمن الكلي قبل التشغيل. */
+      window.setTimeout(function () { primeNarration(state.current); }, 0);
       setStatus(statusLine(''));
     } catch (err) {
       reportSoft(err);
