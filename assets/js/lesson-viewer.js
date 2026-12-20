@@ -3129,7 +3129,10 @@
     if (!b || !b.height) { return; }
     var barH = el.controls ? el.controls.getBoundingClientRect().height : 0;
     var limit = window.innerHeight - barH - 24;
-    var over = b.bottom - limit;
+    /* الهدف أعلى من الحد: خط القلم يبقى في الثلث الأوسط من المساحة المرئية،
+       فيتّسع هامش بين نبضتين ولا يسبق القلم التمرير في الصفحات المزدحمة. */
+    var target = Math.round(limit * 0.62);
+    var over = b.bottom - target;
     if (over > 8) {
       try { window.scrollBy(0, over); } catch (err) { reportSoft(err); }
     }
