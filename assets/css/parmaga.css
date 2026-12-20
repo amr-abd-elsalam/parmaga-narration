@@ -1260,7 +1260,7 @@ summary:focus-visible {
 }
 .page-lesson .lesson-zoom-hint {
   position: absolute;
-  inset-block-end: 12px;
+  inset-block-start: 12px;
   inset-inline: 0;
   margin: 0 auto;
   inline-size: max-content;
