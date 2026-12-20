@@ -3209,10 +3209,14 @@
     if (el.play) {
       /* اسم الفعل التالي لا وصف الحالة الحالية، والأيقونة تتبعه. وأثناء
          تحميل صفحة جديدة يبقى الزر على حالته السابقة: لا يقفز إلى «متوقف». */
+      /* الزر لا يُعطَّل بـdisabled: التعطيل يطرد التركيز إلى body ويمحو سبب
+         الانتظار عن العين والأذن. aria-disabled يمنع الفعل ويُبقي التركيز،
+         وaria-busy يُعلن الانتظار ويُظهره في الأيقونة نفسها. */
       if (loading) {
         el.play.setAttribute('aria-label', t('loadingPage'));
         el.play.setAttribute('title', t('loadingPage'));
-        el.play.disabled = true;
+        el.play.setAttribute('aria-busy', 'true');
+        el.play.setAttribute('aria-disabled', 'true');
       } else {
         var act = state.paused ? t('resume') : (state.running ? t('pause') : t('play'));
         var icon = state.paused || !state.running ? '▶' : '⏸';
@@ -3220,7 +3224,8 @@
         el.play.setAttribute('title', act);
         var ic = el.play.querySelector('.viewer-icon');
         if (ic) { ic.textContent = icon; } else { el.play.textContent = icon; }
-        el.play.disabled = !canAnimate && state.mode === 'interactive';
+        el.play.removeAttribute('aria-busy');
+        el.play.setAttribute('aria-disabled', (!canAnimate && state.mode === 'interactive') ? 'true' : 'false');
       }
     }
     if (el.replay) { el.replay.disabled = !canAnimate; }
@@ -3329,7 +3334,7 @@
          ولا طلب ولا فشل ولا جيل بائت يبدأ حركة، فيبقى العرض الثابت وحده. */
       if (wantStart) {
         startAnimation();
-        if (el.play && !el.play.disabled) {
+        if (el.play && el.play.getAttribute('aria-disabled') !== 'true') {
           try { el.play.focus(); } catch (err2) { reportSoft(err2); }
         }
       } else {
@@ -3511,6 +3516,9 @@
   }
 
   function onPlayPause() {
+    /* النقر المتكرر أثناء التحميل أو في حالة لا تسمح بالحركة لا يفعل شيئًا:
+       الزر لم يعد disabled، فالمنع هنا. */
+    if (el.play && el.play.getAttribute('aria-disabled') === 'true') { return; }
     if (!NARRATION_MODE) { try { Sound.unlock(); } catch (err) { reportSoft(err); } }
     if (state.mode !== 'interactive') { enterInteractive(); return; }
     if (state.paused) { resumeAnimation(); return; }

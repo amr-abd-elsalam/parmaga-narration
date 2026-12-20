@@ -2054,6 +2054,31 @@ summary:focus-visible {
   cursor: not-allowed;
 }
 
+/* التشغيل أثناء تحميل المقطع: الزر يبقى في مكانه وتركيزه، والأيقونة حلقة تدور.
+   الزر لا يُعطَّل بـdisabled، فيأخذ حالته من aria-disabled وaria-busy. */
+.page-lesson .viewer-primary[aria-busy="true"] { cursor: progress; }
+.page-lesson .viewer-primary[aria-busy="true"] .viewer-icon {
+  display: inline-block;
+  font-size: 0;
+  inline-size: 18px;
+  block-size: 18px;
+  border: 2.5px solid rgba(255, 255, 255, .35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: viewer-spin .9s linear infinite;
+}
+.page-lesson .viewer-primary[aria-disabled="true"]:not([aria-busy="true"]) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+@keyframes viewer-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-lesson .viewer-primary[aria-busy="true"] .viewer-icon { animation: none; }
+}
+
 /* الترتيب البصري كما هو: شريط التقدّم فوق الشريط، لكن زر التشغيل أول ما يصل إليه Tab */
 .page-lesson .lesson-viewer-controls { display: flex !important; flex-direction: column; gap: 0 !important; row-gap: 0 !important; }
 .page-lesson .viewer-progress { order: -1; inline-size: 100%; }
