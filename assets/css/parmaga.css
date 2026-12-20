@@ -2145,6 +2145,23 @@ summary:focus-visible {
 }
 .page-lesson .viewer-bar-btn{ padding: 8px 12px; }
 .page-lesson .viewer-bar-btn.viewer-count{ padding-inline: 6px; }
+
+/* 320px: الشريط كله يدخل الشاشة بلا تمرير أفقي، وكل زر يبقى 44x44 على الأقل. */
+@media (max-width: 379px) {
+  /* سبعة أزرار × 44 = 308، فالمساحة كلها للأزرار: لا فراغ بينها ولا حشو
+     حولها، وكل هدف يبقى 44x44 على الشاشة. */
+  .page-lesson .lesson-viewer-controls { padding-inline: 0 !important; }
+  .page-lesson .viewer-bar { gap: 0; padding-inline: 0; inline-size: 100%; justify-content: space-evenly; }
+  .page-lesson .viewer-bar > span { gap: 0; }
+  .page-lesson .viewer-group.viewer-nav-end { gap: 0; }
+  .page-lesson .viewer-lang { gap: 0; }
+  .page-lesson .viewer-bar-btn { padding: 6px 5px; font-size: 13px; }
+  .page-lesson .viewer-bar-btn.viewer-count { padding-inline: 4px; }
+  .page-lesson .viewer-primary {
+    inline-size: 44px; block-size: 44px;
+    min-inline-size: 44px; min-block-size: 44px;
+  }
+}
 .page-lesson .viewer-sheet-close{ padding: 0; inline-size: 44px; block-size: 44px; }
 
 /* Primary action keeps the project's solid-navy treatment. */
