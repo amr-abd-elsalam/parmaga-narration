@@ -2065,3 +2065,6 @@ summary:focus-visible {
 
 /* الشريط يتعبّأ من اليسار إلى اليمين في العربية والإنجليزية */
 .page-lesson .viewer-range { direction: ltr; }
+
+/* الزمنان يتبعان الشريط: الحالي على اليسار عند بداية المؤشر، والكلي على اليمين */
+.page-lesson .viewer-progress { direction: ltr; }
