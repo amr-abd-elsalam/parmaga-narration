@@ -3019,9 +3019,60 @@
      والنقر داخل الأدوات يُهمَل هنا فلا يزاحم مبدّلات disclosure ولا يلغي
      أثرها. وإن كان التركيز داخل اللوحة المنطوية أعاده setOpenPanel إلى
      زرها فلا يضيع إلى body. */
+  /* اللوحة modal، فنقر الخلفية يصل إلى document وهدفه عنصر <dialog> نفسه —
+     وهو نفس هدف النقر على الحشو الفارغ داخل اللوحة. الفصل بالهندسة: النقطة
+     خارج مستطيل اللوحة خلفية، وداخله ليست خلفية. والضغطة التي تبدأ داخل
+     اللوحة وتنتهي خارجها سحب لا نقر خارجي، فتُتجاهل. */
+  var pressInsideSheet = false;
+
+  function openSheetEl() {
+    if (state.openPanel === 'nav') { return el.panelNav; }
+    if (state.openPanel === 'motion') { return el.panelMotion; }
+    return null;
+  }
+
+  function otherSheetEl() {
+    if (state.openPanel === 'nav') { return el.panelMotion; }
+    if (state.openPanel === 'motion') { return el.panelNav; }
+    return null;
+  }
+
+  function pointInSheet(node, x, y) {
+    if (!node || !node.open) { return false; }
+    var r = node.getBoundingClientRect();
+    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  }
+
+  function onDocumentPointerDown(evt) {
+    if (!state.openPanel) { pressInsideSheet = false; return; }
+    pressInsideSheet = pointInSheet(openSheetEl(), evt.clientX, evt.clientY) ||
+      pointInSheet(otherSheetEl(), evt.clientX, evt.clientY);
+  }
+
   function onDocumentClick(evt) {
     if (!state.openPanel) { return; }
-    if (el.controls && el.controls.contains(evt.target)) { return; }
+    var open = openSheetEl();
+    var other = otherSheetEl();
+    var startedInside = pressInsideSheet;
+    pressInsideSheet = false;
+    if (!open) { return; }
+    var target = evt.target;
+    /* عنصر داخل اللوحة نفسها: زر أو شريط تمرير أو قائمة اختيار منسدلة. */
+    if (target && target !== open && open.contains(target)) { return; }
+    /* أي حوار آخر مفتوح (منتقي الصفحات، بورد الدرس): لا يطوي هذه اللوحة،
+       ولا يطويها النقر على خلفية ذلك الحوار. */
+    var otherDlg = (target && target.closest) ? target.closest('dialog[open]') : null;
+    if (otherDlg && otherDlg !== open) { return; }
+    /* الشريط: النقر الذي فتح اللوحة يواصل مساره إلى document بعد showModal،
+       فلا يجوز أن يطويها في اللحظة نفسها. */
+    if (target && target !== open && el.controls && el.controls.contains(target)) { return; }
+    var hasPoint = (typeof evt.clientX === 'number' && typeof evt.clientY === 'number' &&
+      (evt.clientX !== 0 || evt.clientY !== 0));
+    /* ضغطة بدأت داخل اللوحة: سحب، لا نقر خارجي. */
+    if (startedInside) { return; }
+    /* النقطة داخل مساحة اللوحة: مساحة فارغة داخلية، لا خلفية. */
+    if (hasPoint && (pointInSheet(open, evt.clientX, evt.clientY) ||
+        pointInSheet(other, evt.clientX, evt.clientY))) { return; }
     setOpenPanel(null);
   }
 
@@ -3544,6 +3595,11 @@
     setPhase('INTERACTIVE_IDLE');
     updateButtons();
     setStatus(statusLine(t('shownFull')));
+    /* الفعل وقع (الوضع الكامل وسطر الحالة) ثم تُطوى اللوحة، فلا تبقى نافذة
+       تغطي الصفحة التي طُلب عرضها كاملة. ولا انتقال تلقائي مؤجَّل يُستهلك
+       عند الطيّ: التخطي يعني البقاء على هذه الصفحة. */
+    state.pendingAdvance = false;
+    setOpenPanel(null);
     /* الشريط لا يعرض موضعًا لا يملكه الصوت: يُصفَّر ثم تُقرأ مدة المقطع. */
     if (NARRATION_MODE && hasNarration(state.current, narration.lang)) {
       loadNarration(state.generation, state.current, narration.lang, false);
@@ -3939,6 +3995,9 @@
       controls.addEventListener('change', armPanelTimer);
       controls.addEventListener('focusin', armPanelTimer);
       document.addEventListener('click', onDocumentClick);
+      /* بداية الضغطة تُقرأ في مرحلة الالتقاط قبل أي معالجة أخرى، فالطيّ لا
+         يخلط سحبًا بنقر خارجي. */
+      document.addEventListener('pointerdown', onDocumentPointerDown, true);
       window.addEventListener('popstate', onHistoryNav);
       window.addEventListener('hashchange', onHistoryNav);
 
