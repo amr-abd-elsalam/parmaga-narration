@@ -2284,6 +2284,14 @@
   function playNarration(gen) {
     var a = narration.el;
     if (!a || narration.gen !== gen) { return; }
+    /* سحب/مفاتيح أثناء الإيقاف: نُعيد بناء الصفحة عند الموضع بلا صوت. */
+    if (state.suppressPlay) {
+      audioIntent.play = false;
+      audioIntent.at = Date.now();
+      if (a && !a.paused) { try { a.pause(); } catch (err) { reportSoft(err); } }
+      paintProgress();
+      return;
+    }
     state.audioStarting = true;
     audioIntent.play = true;
     audioIntent.gen = gen;
@@ -3622,8 +3630,15 @@
     state.suppressAdvance = !!noAdvance;
     state.startAt = idx;
     state.startTime = clampNum(t, 0, a.duration);
+    /* لا نبدأ تشغيلًا لم يبدأه زر التشغيل أو الانتقال التلقائي. */
+    var wasPlaying = (state.running && !state.paused);
+    state.suppressPlay = !wasPlaying;
     startAnimation();
-    if (keepPaused && state.running && !state.paused) { pauseAnimation(); }
+    state.suppressPlay = false;
+    if (!wasPlaying && state.running && !state.paused) {
+      pauseAnimation();
+      autoAdvance = true;      /* الإيقاف برمجي لا من المستخدم */
+    }
     return true;
   }
 
