@@ -1259,8 +1259,9 @@ summary:focus-visible {
   margin-inline: 0;
 }
 .page-lesson .lesson-zoom-hint {
-  position: absolute;
-  inset-block-start: 12px;
+  /* ثابت فوق الشريط: يظل مرئيًا أيًّا كان موضع التمرير أو التكبير. */
+  position: fixed;
+  inset-block-end: 120px;
   inset-inline: 0;
   margin: 0 auto;
   inline-size: max-content;
