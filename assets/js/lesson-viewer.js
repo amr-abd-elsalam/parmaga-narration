@@ -73,7 +73,7 @@
 
   /* ADR-0013 §6: مهلة الخمول الوحيدة. تطوي اللوحة المفتوحة وحدها، ويُعلّق
      عدّها أثناء INTERACTIVE_RUNNING فلا يُحتسب زمن مشاهدة الحركة منها. */
-  var PANEL_IDLE_MS = 15000;
+  var PANEL_IDLE_MS = 5000;
 
   /* ADR-0013 §2 (يستبدل ADR-0012 §11): قلم واحد واقعي بدل ثلاثة أشكال رمزية.
      الهندسة محلية بالكامل — أضلاع ومستطيلات مكتوبة هنا، لا dependency ولا
@@ -4147,9 +4147,16 @@
         el.zoomWrap.addEventListener('pointerup', onStageTap);
       }
       /* حركة المؤشر داخل اللوحة نشاط يُسجَّل وقته فقط. */
+      var lastArmAt = 0;
       for (var sm = 0; sm < el.sheets.length; sm += 1) {
         el.sheets[sm].addEventListener('pointermove', function () {
           panelActivityAt = Date.now();
+          /* النشاط يعيد عدّ الخمس ثوانٍ من جديد، فلا تُغلق اللوحة تحت يد
+             تقرأ أو تضبط. والتقييد بنصف ثانية يمنع إعادة جدولة عند كل بكسل. */
+          if (state.openPanel && Date.now() - lastArmAt > 500) {
+            lastArmAt = Date.now();
+            armPanelTimer();
+          }
         });
       }
       el.penToggle.addEventListener('click', onPenToggle);
