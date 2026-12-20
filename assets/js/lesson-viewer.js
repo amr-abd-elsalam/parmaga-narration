@@ -2174,12 +2174,15 @@
     });
     document.body.appendChild(a);
     narration.el = a;
+    if (!audioWatch.timer) { audioWatch.timer = window.setInterval(audioWatchdog, 500); }
     return a;
   }
 
   function stopNarration() {
     narration.gen = -1;
     narration.page = 0;
+    audioIntent.play = false;
+    audioIntent.gen = -1;
     stopSync();
     var a = narration.el;
     if (!a) { return; }
@@ -2188,19 +2191,78 @@
     paintProgress();
   }
 
+  /* مسار واحد للصوت: نيّة واحدة (تشغيل/إيقاف) تُطبَّق في مكان واحد، فلا
+     يتشابك أمران سريعان ويتركان العنصر في حالة لا تعرفها الواجهة. */
+  var audioIntent = { play: false, gen: -1, retried: false };
+  var audioWatch = { at: 0, t: 0, timer: 0 };
+
+  function audioApply() {
+    var a = narration.el;
+    if (!a) { return; }
+    var want = audioIntent.play && audioIntent.gen === narration.gen && narration.gen === state.generation;
+    if (!want) {
+      if (!a.paused) { try { a.pause(); } catch (err) { reportSoft(err); } }
+      return;
+    }
+    if (!a.paused) { return; }
+    var gen = narration.gen;
+    var p = null;
+    try { p = a.play(); } catch (err) { audioRejected(gen, err); return; }
+    if (p && typeof p.then === 'function') {
+      p.then(function () { audioIntent.retried = false; }).catch(function (err) { audioRejected(gen, err); });
+    }
+  }
+
+  /* كل play() مردود: محاولة ثانية واحدة، ثم إعلان الإيقاف بصدق بدل واجهة تكذب. */
+  function audioRejected(gen, err) {
+    if (gen !== narration.gen || gen !== state.generation) { return; }   /* جيل بائت */
+    if (!audioIntent.play) { return; }
+    if (!audioIntent.retried) {
+      audioIntent.retried = true;
+      window.setTimeout(function () {
+        if (audioIntent.play && gen === narration.gen && gen === state.generation) { audioApply(); }
+      }, 120);
+      return;
+    }
+    narration.gen = -1;
+    audioIntent.play = false;
+    if (state.running && !state.paused) {
+      state.paused = true;
+      updateButtons();
+      setStatus(statusLine('موقوف مؤقتًا'));
+    }
+    reportSoft(err);
+  }
+
+  /* حارس: الواجهة تقول «يعمل» والصوت ساكن أو الزمن متجمد ← نُصلح ولا ننتظر. */
+  function audioWatchdog() {
+    var a = narration.el;
+    if (!a) { return; }
+    if (!state.running || state.paused || !audioIntent.play || audioIntent.gen !== narration.gen) {
+      audioWatch.at = 0; audioWatch.t = 0; return;
+    }
+    var now = Date.now();
+    var frozen = (a.readyState >= 3) && Math.abs(a.currentTime - audioWatch.t) < 0.01;
+    if (a.paused || frozen) {
+      if (!audioWatch.at) { audioWatch.at = now; audioWatch.t = a.currentTime; return; }
+      if (now - audioWatch.at >= 1000) {
+        audioWatch.at = 0; audioWatch.t = 0; audioIntent.retried = false;
+        reportSoft(new Error('audio watchdog: ' + (a.paused ? 'paused' : 'frozen') + ' while UI plays'));
+        if (!a.paused) { try { a.currentTime = a.currentTime + 0.01; } catch (err) { reportSoft(err); } }
+        audioApply();
+      }
+      return;
+    }
+    audioWatch.at = 0; audioWatch.t = a.currentTime;
+  }
+
   function playNarration(gen) {
     var a = narration.el;
     if (!a || narration.gen !== gen) { return; }
-    var p = null;
-    try { p = a.play(); } catch (err) { narration.gen = -1; return; }
-    if (p && typeof p.catch === 'function') {
-      p.catch(function () {
-        if (isStale(gen)) { return; }        /* بعد cancel: لا أثر */
-        narration.gen = -1;                  /* سياسة التشغيل أو ملف تالف: صمت */
-        /* الصوت لم يبدأ: الحالة تُعلن ذلك بدل أن يكذب زر التشغيل. */
-        if (state.running) { state.paused = true; updateButtons(); }
-      });
-    }
+    audioIntent.play = true;
+    audioIntent.gen = gen;
+    audioIntent.retried = false;
+    audioApply();
   }
 
   /* play=false: تحميل بلا تشغيل، وهو ما يحتاجه تبديل اللغة أثناء الإيقاف. */
@@ -2319,9 +2381,10 @@
   }
 
   function pauseNarration() {
+    audioIntent.play = false;
     var a = narration.el;
-    if (!a || narration.gen < 0) { return; }
-    try { a.pause(); } catch (err) { /* تجاهل */ }
+    if (!a) { return; }
+    if (!a.paused) { try { a.pause(); } catch (err) { /* تجاهل */ } }
   }
 
   function resumeNarration() {
