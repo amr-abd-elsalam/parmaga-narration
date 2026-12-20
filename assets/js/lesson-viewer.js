@@ -3064,7 +3064,13 @@
     staticContent: { ar: 'المحتوى الساكن معروض كاملًا', en: 'Static content shown in full' },
     pageOf: { ar: 'الصفحة %n من %m', en: 'Page %n of %m' },
     reduced: { ar: 'وضع تقليل الحركة: الحركة متاحة بالطلب', en: 'Reduced motion: animation available on request' },
-    fullLesson: { ar: 'الدرس الكامل', en: 'Full lesson' }
+    fullLesson: { ar: 'الدرس الكامل', en: 'Full lesson' },
+    toolbar: { ar: 'أدوات عرض الدرس', en: 'Lesson player controls' },
+    groupLangNav: { ar: 'لغة الشرح والتنقل', en: 'Narration language and page navigation' },
+    groupLangAudio: { ar: 'لغة الشرح الصوتي', en: 'Narration audio language' },
+    groupNav: { ar: 'التنقل بين الصفحات', en: 'Page navigation' },
+    dialogNav: { ar: 'اختيار الصفحة', en: 'Choose page' },
+    close: { ar: 'إغلاق', en: 'Close' }
   };
 
   function t(key, n, m) {
@@ -3089,6 +3095,8 @@
     set('[data-viewer-lang="ar"]', t('langAr'));
     set('[data-viewer-lang="en"]', t('langEn'));
     set('[data-viewer-range]', t('slider'));
+    var marks = ['toolbar', 'groupLangNav', 'groupLangAudio', 'groupNav', 'dialogNav', 'close'];
+    for (var i = 0; i < marks.length; i += 1) { set('[data-a11y="' + marks[i] + '"]', t(marks[i])); }
     var note = document.querySelector('[data-viewer-audio-note]');
     if (note && note.dataset.error === '1') { note.textContent = t('noteError'); }
     updateButtons();

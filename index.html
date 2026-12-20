@@ -32,19 +32,19 @@
 <p class="viewer-status viewer-sr" data-viewer-status role="status" aria-live="polite">جارٍ التحضير…</p>
 <p class="viewer-audio-note" data-viewer-audio-note hidden role="status"></p>
 
-<div class="viewer-bar" role="toolbar" aria-label="أدوات عرض الدرس" aria-orientation="horizontal">
+<div class="viewer-bar" role="toolbar" data-a11y="toolbar" aria-label="أدوات عرض الدرس" aria-orientation="horizontal">
 <span class="viewer-centre">
 <button type="button" class="viewer-primary" data-viewer-play aria-label="تشغيل العرض"><span class="viewer-icon" aria-hidden="true">▶</span></button>
 </span>
-<span class="viewer-group viewer-nav-start" role="group" aria-label="لغة الشرح والتنقل">
-<span class="viewer-lang" role="group" aria-label="لغة الشرح الصوتي">
+<span class="viewer-group viewer-nav-start" role="group" data-a11y="groupLangNav" aria-label="لغة الشرح والتنقل">
+<span class="viewer-lang" role="group" data-a11y="groupLangAudio" aria-label="لغة الشرح الصوتي">
 <button type="button" class="viewer-bar-btn viewer-lang-btn" data-viewer-lang="ar" aria-pressed="true" aria-label="العربية">ع</button>
 <button type="button" class="viewer-bar-btn viewer-lang-btn" data-viewer-lang="en" aria-pressed="false" aria-label="الإنجليزية">EN</button>
 </span>
 <span class="viewer-divider" aria-hidden="true"></span>
 <button type="button" class="viewer-bar-btn" data-viewer-next aria-label="الصفحة التالية"><span aria-hidden="true">›</span></button>
 </span>
-<span class="viewer-group viewer-nav-end" role="group" aria-label="التنقل بين الصفحات">
+<span class="viewer-group viewer-nav-end" role="group" data-a11y="groupNav" aria-label="التنقل بين الصفحات">
 <button type="button" class="viewer-bar-btn" data-viewer-prev aria-label="الصفحة السابقة"><span aria-hidden="true">‹</span></button>
 <button type="button" class="viewer-bar-btn viewer-count" data-viewer-disclosure="nav" aria-expanded="false" aria-controls="viewer-panel-nav" aria-haspopup="dialog" aria-label="اختيار الصفحة"><span data-viewer-count>١ / ٤٩</span> <span aria-hidden="true">▾</span></button>
 <button type="button" class="viewer-bar-btn" data-viewer-disclosure="motion" aria-expanded="false" aria-controls="viewer-panel-motion" aria-haspopup="dialog" aria-label="المزيد">⋯</button>
@@ -55,8 +55,8 @@
 <input class="viewer-range" data-viewer-range type="range" min="0" max="100" step="0.1" value="0" aria-label="موضع التشغيل في المقطع">
 <span class="viewer-time" data-viewer-total>0:00</span>
 </div>
-<dialog class="viewer-sheet" id="viewer-panel-nav" data-viewer-panel="nav" aria-label="اختيار الصفحة">
-<div class="viewer-sheet-head"><h2 class="viewer-sheet-title">الصفحات</h2><button type="button" class="viewer-sheet-close" data-viewer-close aria-label="إغلاق">✕</button></div>
+<dialog class="viewer-sheet" id="viewer-panel-nav" data-viewer-panel="nav" data-a11y="dialogNav" aria-label="اختيار الصفحة">
+<div class="viewer-sheet-head"><h2 class="viewer-sheet-title">الصفحات</h2><button type="button" class="viewer-sheet-close" data-viewer-close data-a11y="close" aria-label="إغلاق">✕</button></div>
 <label class="viewer-jump-label" for="viewer-page-select">الصفحة</label>
 <select id="viewer-page-select" class="viewer-select" data-viewer-jump></select>
 <button type="button" class="viewer-btn" data-viewer-mode>العرض التفاعلي لهذه الصفحة</button>
