@@ -2362,7 +2362,10 @@
     if (narration.el) {
       try { narration.el.preload = 'metadata'; } catch (err) { reportSoft(err); }
     }
-    paintProgress();
+    /* صفحة جديدة تبدأ من الصفر: لا نرث نسبة الصفحة السابقة. */
+    sync.done = 0;
+    sync.total = 0;
+    paintProgress(true);
   }
 
   /* play=false: تحميل بلا تشغيل، وهو ما يحتاجه تبديل اللغة أثناء الإيقاف. */
@@ -3583,6 +3586,7 @@
     var dur = (a && isFinite(a.duration)) ? a.duration : 0;
     var at = (a && isFinite(a.currentTime)) ? a.currentTime : 0;
     var frac = progressFraction();
+    if (!isFinite(frac)) { frac = 0; }
     /* أثناء التحميل لا نمسح الزمن الكلي المعروف: 0:00 ليس خبرًا صادقًا. */
     if (el.total && dur > 0) { el.total.textContent = fmtTime(dur); }
     if (el.cur && dur > 0) { el.cur.textContent = fmtTime(at); }
@@ -3639,6 +3643,14 @@
       pauseAnimation();
       autoAdvance = true;      /* الإيقاف برمجي لا من المستخدم */
     }
+    /* مصدر واحد للحقيقة بعد أي قفزة: الشريط والنسبة والزمن كلهم من الموضع. */
+    if (sync.total > 0 && isFinite(a.duration) && a.duration > 0) {
+      sync.done = clampNum(t / a.duration, 0, 1) * sync.total;
+    } else {
+      sync.done = 0;
+      sync.total = 0;
+    }
+    paintProgress(true);
     return true;
   }
 
