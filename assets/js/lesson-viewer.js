@@ -3043,14 +3043,21 @@
       el.count.textContent = String(state.current);
     }
     if (el.play) {
-      /* اسم الفعل التالي لا وصف الحالة الحالية، والأيقونة تتبعه. */
-      var act = state.paused ? 'متابعة العرض' : (state.running ? 'إيقاف مؤقت' : 'تشغيل العرض');
-      var icon = state.paused || !state.running ? '▶' : '⏸';
-      el.play.setAttribute('aria-label', act);
-      el.play.setAttribute('title', act);
-      var ic = el.play.querySelector('.viewer-icon');
-      if (ic) { ic.textContent = icon; } else { el.play.textContent = icon; }
-      el.play.disabled = !canAnimate && state.mode === 'interactive';
+      /* اسم الفعل التالي لا وصف الحالة الحالية، والأيقونة تتبعه. وأثناء
+         تحميل صفحة جديدة يبقى الزر على حالته السابقة: لا يقفز إلى «متوقف». */
+      if (loading) {
+        el.play.setAttribute('aria-label', 'جارٍ تحميل الصفحة');
+        el.play.setAttribute('title', 'جارٍ تحميل الصفحة');
+        el.play.disabled = true;
+      } else {
+        var act = state.paused ? 'متابعة العرض' : (state.running ? 'إيقاف مؤقت' : 'تشغيل العرض');
+        var icon = state.paused || !state.running ? '▶' : '⏸';
+        el.play.setAttribute('aria-label', act);
+        el.play.setAttribute('title', act);
+        var ic = el.play.querySelector('.viewer-icon');
+        if (ic) { ic.textContent = icon; } else { el.play.textContent = icon; }
+        el.play.disabled = !canAnimate && state.mode === 'interactive';
+      }
     }
     if (el.replay) { el.replay.disabled = !canAnimate; }
     if (el.skip) { el.skip.disabled = !canAnimate; }
@@ -3562,8 +3569,9 @@
     var dur = (a && isFinite(a.duration)) ? a.duration : 0;
     var at = (a && isFinite(a.currentTime)) ? a.currentTime : 0;
     var frac = progressFraction();
-    if (el.total) { el.total.textContent = fmtTime(dur); }
-    if (el.cur) { el.cur.textContent = fmtTime(at); }
+    /* أثناء التحميل لا نمسح الزمن الكلي المعروف: 0:00 ليس خبرًا صادقًا. */
+    if (el.total && dur > 0) { el.total.textContent = fmtTime(dur); }
+    if (el.cur && dur > 0) { el.cur.textContent = fmtTime(at); }
     if (el.range) {
       el.range.max = '100';
       if (force || !rangeBusy) { el.range.value = String((frac * 100).toFixed(1)); }

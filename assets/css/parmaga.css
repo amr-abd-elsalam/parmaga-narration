@@ -2053,3 +2053,7 @@ summary:focus-visible {
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+/* الترتيب البصري كما هو: شريط التقدّم فوق الشريط، لكن زر التشغيل أول ما يصل إليه Tab */
+.page-lesson .lesson-viewer-controls { display: flex !important; flex-direction: column; }
+.page-lesson .viewer-progress { order: -1; inline-size: 100%; }
