@@ -2883,6 +2883,7 @@
       else { el.list.removeAttribute('data-viewer-active'); }
     }
     if (el.stage) { el.stage.hidden = !interactive; }
+    if (el.zoomWrap) { el.zoomWrap.hidden = !interactive; }
     /* سمة واحدة على body تحكم كروم وضع العرض: الترويسة تُخفى، والمالك الوحيد
        لموضع التمرير يعرف أن الأعلى صار للصفحة نفسها. */
     if (document.body) {
@@ -3100,7 +3101,10 @@
   /* §9: Escape يغلق اللوحة المفتوحة ويعيد التركيز إلى زرها. */
   function onControlsKeydown(evt) {
     if (evt.key !== 'Escape' && evt.key !== 'Esc') { return; }
-    if (!state.openPanel) { return; }
+    if (!state.openPanel) {
+      if (isZoomed()) { setZoom(false); }
+      return;
+    }
     var key = state.openPanel;
     setOpenPanel(null);
     var btn = buttonFor(key);
@@ -3117,6 +3121,89 @@
     if (!el.stage || el.stage.hidden) { return null; }
     var r = el.stage.getBoundingClientRect();
     return Math.max(0, Math.round(r.top + (window.pageYOffset || 0)));
+  }
+
+  /* ---------- تكبير الصفحة: نقرة مزدوجة على الصفحة نفسها ----------
+     التكبير يوسّع الصفحة داخل غلافها (لا transform)، فمحاور SVG وقلمها
+     تتغيّر معها معًا وتبقى إحداثيات القلم صحيحة بلا أي حساب إضافي. */
+  var ZOOM_KEY = 'pg-viewer-zoom-hint';
+  var zoomHintDismissed = false;
+  var lastTapAt = 0;
+  var lastTapX = 0;
+  var lastTapY = 0;
+
+  function isZoomed() {
+    return !!(el.zoomWrap && el.zoomWrap.getAttribute('data-zoomed') === 'true');
+  }
+
+  function setZoom(on, originX) {
+    if (!el.zoomWrap || !el.stage) { return; }
+    var was = isZoomed();
+    if (on === was) { return; }
+    var wrapRect = el.zoomWrap.getBoundingClientRect();
+    var point = (typeof originX === 'number') ? originX - wrapRect.left : null;
+    if (on) { el.zoomWrap.setAttribute('data-zoomed', 'true'); }
+    else { el.zoomWrap.removeAttribute('data-zoomed'); }
+    /* النقطة التي نُقر عليها تبقى تحت الإصبع: ما كان على بُعد d صار على 2d. */
+    if (on && point !== null) {
+      try { el.zoomWrap.scrollLeft = Math.max(0, point); } catch (err) { reportSoft(err); }
+    } else if (!on) {
+      try { el.zoomWrap.scrollLeft = 0; } catch (err) { reportSoft(err); }
+    }
+    hideZoomHint(true);
+  }
+
+  function toggleZoom(originX) {
+    setZoom(!isZoomed(), originX);
+  }
+
+  var tapStart = null;
+
+  function onStageTapDown(evt) {
+    tapStart = { x: evt.clientX, y: evt.clientY };
+  }
+
+  function onStageTap(evt) {
+    var now = Date.now();
+    var x = evt.clientX;
+    var y = evt.clientY;
+    /* سحب للتمرير الأفقي ليس نقرة. */
+    if (tapStart && (Math.abs(x - tapStart.x) > 10 || Math.abs(y - tapStart.y) > 10)) {
+      lastTapAt = 0;
+      tapStart = null;
+      return;
+    }
+    tapStart = null;
+    hideZoomHint(false);
+    var near = Math.abs(x - lastTapX) < 32 && Math.abs(y - lastTapY) < 32;
+    if (now - lastTapAt < 320 && near) {
+      lastTapAt = 0;
+      toggleZoom(x);
+      return;
+    }
+    lastTapAt = now; lastTapX = x; lastTapY = y;
+  }
+
+  /* تلميح مرة واحدة على شاشة لمس: فوق الصفحة لا داخل اللوحة، وخارج ترتيب
+     Tab لأنه نص ساكن بلا تركيز. */
+  function zoomHintUsed() {
+    try { return window.localStorage && window.localStorage.getItem(ZOOM_KEY) === '1'; }
+    catch (err) { return true; }
+  }
+
+  function hideZoomHint(remember) {
+    zoomHintDismissed = true;
+    if (!el.zoomHint) { return; }
+    el.zoomHint.hidden = true;
+    if (remember) {
+      try { window.localStorage.setItem(ZOOM_KEY, '1'); } catch (err) { reportSoft(err); }
+    }
+  }
+
+  function showZoomHint() {
+    if (!el.zoomHint || zoomHintDismissed || zoomHintUsed() || isZoomed()) { return; }
+    if (window.matchMedia && !window.matchMedia('(hover: none) and (pointer: coarse)').matches) { return; }
+    el.zoomHint.hidden = false;
   }
 
   function landOnSheet() {
@@ -3359,6 +3446,7 @@
       applyViewMode();
       paintProgress();
       landOnSheet();
+      showZoomHint();
 
       var plan;
       try {
@@ -3988,14 +4076,28 @@
       var stage = document.createElement('div');
       stage.className = 'lesson-stage';
       stage.hidden = true;
-      controls.parentNode.insertBefore(stage, controls.nextSibling);
+      /* غلاف تمرير أفقي للصفحة: التكبير يوسّع الصفحة داخله، فلا يخرج تمرير
+         أفقي إلى المستند. */
+      var zoomWrap = document.createElement('div');
+      zoomWrap.className = 'lesson-stage-zoom';
+      zoomWrap.hidden = true;
+      controls.parentNode.insertBefore(zoomWrap, controls.nextSibling);
+      zoomWrap.appendChild(stage);
+      el.zoomWrap = zoomWrap;
       el.stage = stage;
+
+      var zoomHint = document.createElement('p');
+      zoomHint.className = 'lesson-zoom-hint';
+      zoomHint.hidden = true;
+      zoomHint.textContent = 'اضغط مرتين للتكبير';
+      zoomWrap.appendChild(zoomHint);
+      el.zoomHint = zoomHint;
 
       var notice = document.createElement('p');
       notice.className = 'lesson-notice';
       notice.hidden = true;
       notice.tabIndex = -1;
-      controls.parentNode.insertBefore(notice, stage);
+      controls.parentNode.insertBefore(notice, zoomWrap);
       el.notice = notice;
 
       var mq = null;
@@ -4040,6 +4142,10 @@
       for (var cb = 0; cb < el.closers.length; cb += 1) {
         el.closers[cb].addEventListener('click', function () { setOpenPanel(null); });
       }
+      if (el.zoomWrap) {
+        el.zoomWrap.addEventListener('pointerdown', onStageTapDown);
+        el.zoomWrap.addEventListener('pointerup', onStageTap);
+      }
       /* حركة المؤشر داخل اللوحة نشاط يُسجَّل وقته فقط. */
       for (var sm = 0; sm < el.sheets.length; sm += 1) {
         el.sheets[sm].addEventListener('pointermove', function () {
@@ -4063,6 +4169,13 @@
       controls.addEventListener('change', armPanelTimer);
       controls.addEventListener('focusin', armPanelTimer);
       document.addEventListener('click', onDocumentClick);
+      /* Escape يعيد الصفحة إلى 1x ولو كان التركيز خارج الشريط (بعد نقرة على
+         الصفحة). اللوحة المفتوحة تبقى لمعالج الشريط وحده. */
+      document.addEventListener('keydown', function (evt) {
+        if (evt.key !== 'Escape' && evt.key !== 'Esc') { return; }
+        if (state.openPanel || !isZoomed()) { return; }
+        setZoom(false);
+      });
       /* بداية الضغطة تُقرأ في مرحلة الالتقاط قبل أي معالجة أخرى، فالطيّ لا
          يخلط سحبًا بنقر خارجي. */
       document.addEventListener('pointerdown', onDocumentPointerDown, true);

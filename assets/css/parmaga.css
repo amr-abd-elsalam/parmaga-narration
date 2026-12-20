@@ -1240,6 +1240,38 @@ summary:focus-visible {
 /* وضع العرض: لا ترويسة درس فوق الصفحة، فالصفحة نفسها تبدأ من أول إطارها.
    السمة يضعها العارض وحده عند تركيب المسرح، ورفعها يعيد الترويسة كما كانت. */
 .page-lesson[data-viewer-stage="on"] .lesson-head { display: none; }
+
+/* غلاف الصفحة: تمرير أفقي داخله وحده، والتكبير يوسّع الصفحة بداخله.
+   touch-action: manipulation يمنع تكبير المتصفح بالنقرة المزدوجة، فيبقى
+   الإيماءة للتكبير الذي نتحكم فيه. */
+.page-lesson .lesson-stage-zoom {
+  position: relative;
+  direction: ltr;
+  overflow-x: auto;
+  overflow-y: hidden;
+  touch-action: manipulation;
+  -webkit-overflow-scrolling: touch;
+}
+.page-lesson .lesson-stage-zoom > .lesson-stage { margin-inline: auto; }
+.page-lesson .lesson-stage-zoom[data-zoomed="true"] > .lesson-stage {
+  inline-size: 200%;
+  max-inline-size: none;
+  margin-inline: 0;
+}
+.page-lesson .lesson-zoom-hint {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline: 0;
+  margin: 0 auto;
+  inline-size: max-content;
+  max-inline-size: calc(100% - 24px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(27, 42, 74, .88);
+  color: #fff;
+  font: 700 13px/1.4 var(--pg-font, Arial, Tahoma, sans-serif);
+  pointer-events: none;
+}
 /* مساحة تمرير أسفل الصفحة في وضع العرض، فتستطيع آخر أسطر الصفحة أن تصعد
    فوق الشريط بدل أن يقف التمرير عند آخر المستند. */
 .page-lesson[data-viewer-stage="on"] .lesson-stage { margin-block-end: 55vh; }
