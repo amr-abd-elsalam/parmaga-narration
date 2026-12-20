@@ -2062,3 +2062,6 @@ summary:focus-visible {
 @media (max-width: 430px) {
   .page-lesson .lesson-viewer-controls { row-gap: 8px !important; }
 }
+
+/* الشريط يتعبّأ من اليسار إلى اليمين في العربية والإنجليزية */
+.page-lesson .viewer-range { direction: ltr; }

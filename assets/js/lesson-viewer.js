@@ -3491,13 +3491,13 @@
     updateButtons();
   }
 
-  /* مفاتيح الشريط: في RTL اليسار يتقدّم واليمين يرجع، وفوق/تحت كذلك. */
+  /* مفاتيح الشريط تتبع الاتجاه المرئي: يمين/فوق يتقدّم، يسار/تحت يرجع. */
   function onRangeKey(evt) {
     var k = evt.key;
     var big = evt.shiftKey ? 10 : 2;
     var step;
-    if (k === 'ArrowLeft') { step = big; }
-    else if (k === 'ArrowRight') { step = -big; }
+    if (k === 'ArrowRight') { step = big; }
+    else if (k === 'ArrowLeft') { step = -big; }
     else if (k === 'ArrowUp') { step = big; }
     else if (k === 'ArrowDown') { step = -big; }
     else if (k === 'PageUp') { step = 10; }
