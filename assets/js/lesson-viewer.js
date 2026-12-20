@@ -3099,6 +3099,19 @@
     for (var i = 0; i < marks.length; i += 1) { set('[data-a11y="' + marks[i] + '"]', t(marks[i])); }
     var note = document.querySelector('[data-viewer-audio-note]');
     if (note && note.dataset.error === '1') { note.textContent = t('noteError'); }
+    /* لغة الواجهة المُعلنة: الصفحة نفسها عربية (documentElement.lang لا يتغير)،
+       بينما واجهة المشغّل والنصوص المسموعة تعلن اللغة المختارة. محتوى الألواح
+       المنبثقة نص عربي مرئي، فيعلن ar دائمًا كي لا يُقرأ بصوت إنجليزي. */
+    var uiLang = (narration.lang === 'en') ? 'en' : 'ar';
+    var declare = function (sel, value) {
+      var n = document.querySelector(sel);
+      if (n) { n.setAttribute('lang', value); }
+    };
+    declare('[data-viewer-controls]', uiLang);
+    declare('[data-viewer-status]', uiLang);
+    declare('[data-viewer-audio-note]', uiLang);
+    var panels = document.querySelectorAll('[data-viewer-panel]');
+    for (var j = 0; j < panels.length; j += 1) { panels[j].setAttribute('lang', 'ar'); }
     updateButtons();
     paintProgress(true);
   }
