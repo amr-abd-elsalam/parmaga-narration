@@ -2190,6 +2190,7 @@
     });
     a.addEventListener('playing', function () {
       if (narration.gen !== state.generation) { return; }
+      state.audioStarting = false;
       audioNote('');
       setStatus(statusLine('جارٍ العرض'));
       updateButtons();
@@ -2201,6 +2202,7 @@
   }
 
   function stopNarration() {
+    state.audioStarting = false;
     narration.gen = -1;
     narration.page = 0;
     audioIntent.at = Date.now();
@@ -2282,6 +2284,7 @@
   function playNarration(gen) {
     var a = narration.el;
     if (!a || narration.gen !== gen) { return; }
+    state.audioStarting = true;
     audioIntent.play = true;
     audioIntent.gen = gen;
     audioIntent.retried = false;
@@ -2300,6 +2303,7 @@
   /* نهاية المقطع: تصفير الموضع وإبقاء الزر صالحًا، ثم الانتقال بعد وقفة قصيرة. */
   function onAudioEnded() {
     if (narration.gen !== state.generation) { return; }
+    state.audioStarting = false;
     var wasRunning = state.running;
     narration.gen = -1;
     audioIntent.play = false;
@@ -2313,6 +2317,7 @@
 
   function onAudioError() {
     narration.gen = -1;
+    state.audioStarting = false;
     audioIntent.play = false;
     state.running = false; state.paused = false;
     audioNote('تعذّر تحميل صوت هذه الصفحة');
@@ -2468,6 +2473,7 @@
   }
 
   function pauseNarration() {
+    state.audioStarting = false;
     audioIntent.play = false;
     audioIntent.at = Date.now();
     var a = narration.el;
@@ -3025,7 +3031,7 @@
 
   function updateButtons() {
     var interactive = (state.mode === 'interactive');
-    var loading = (state.phase === 'INTERACTIVE_LOADING');
+    var loading = (state.phase === 'INTERACTIVE_LOADING') || !!state.audioStarting;
     if (el.prev) { el.prev.disabled = state.current <= 1; }
     if (el.next) { el.next.disabled = state.current >= state.pages.length; }
     if (el.jump) { el.jump.value = String(state.current); }

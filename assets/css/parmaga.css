@@ -2055,5 +2055,5 @@ summary:focus-visible {
 }
 
 /* الترتيب البصري كما هو: شريط التقدّم فوق الشريط، لكن زر التشغيل أول ما يصل إليه Tab */
-.page-lesson .lesson-viewer-controls { display: flex !important; flex-direction: column; }
+.page-lesson .lesson-viewer-controls { display: flex !important; flex-direction: column; gap: 0 !important; row-gap: 0 !important; }
 .page-lesson .viewer-progress { order: -1; inline-size: 100%; }
