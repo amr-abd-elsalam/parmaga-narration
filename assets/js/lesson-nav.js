@@ -100,7 +100,7 @@
       } else if (saved) {
         slot.textContent = 'آخر صفحة وصلت لها: ' + saved + of;
       } else {
-        slot.textContent = 'لسه ما بدأته';
+        slot.textContent = 'لم تبدأه بعد';
       }
     }
   }
