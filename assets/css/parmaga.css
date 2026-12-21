@@ -793,6 +793,9 @@ summary:focus-visible {
 .lesson-eyebrow {
   margin: var(--pg-space-0) var(--pg-space-0) var(--pg-space-2);
   color: var(--pg-slate-600);
+  /* «الدرس الأول» أطول من «الدرس 1-1»، فالسطر يلتفّ على ٣٩٠؛ التوزيع المتوازن
+     يمنع كلمة «2» وحدها في سطر ثانٍ. */
+  text-wrap: balance;
 }
 
 .page-lesson main h1 {

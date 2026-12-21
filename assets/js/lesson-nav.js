@@ -15,6 +15,35 @@
     return String(text || '').replace(/[٠-٩]/g, function (d) { return map[d] || d; });
   }
 
+  /* أرقام الدروس في الواجهة كلمات لا أرقام: «الدرس الثاني» بدل «1-2»، فالرمز
+     يُقرأ كسرًا أو تاريخًا ويلخبط الطالب. الأرقام نفسها تبقى في data-lesson-id
+     وdata-lesson-code وفي الروابط ومفاتيح الحفظ، فهي للربط لا للقارئ. */
+  var ORD_ONE = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع'];
+  var ORD_LINK = ['الحادي', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع'];
+  var ORD_TEN = { 20: 'العشرون', 30: 'الثلاثون', 40: 'الأربعون', 50: 'الخمسون', 60: 'الستون', 70: 'السبعون', 80: 'الثمانون', 90: 'التسعون' };
+
+  /* 1 ← الأول، 10 ← العاشر، 11 ← الحادي عشر، 12 ← الثاني عشر، 21 ← الحادي
+     والعشرون، وهكذا إلى 99. لا رقم مجرّد في أي حال. */
+  function arabicOrdinal(n) {
+    n = parseInt(n, 10);
+    if (!n || n < 1) { return ''; }
+    if (n <= 9) { return ORD_ONE[n - 1]; }
+    if (n === 10) { return 'العاشر'; }
+    if (n < 20) { return ORD_LINK[n - 11] + ' عشر'; }
+    var tens = Math.floor(n / 10) * 10;
+    var unit = n % 10;
+    if (!ORD_TEN[tens]) { return ''; }
+    return unit ? (ORD_LINK[unit - 1] + ' و' + ORD_TEN[tens]) : ORD_TEN[tens];
+  }
+
+  /* «1-2» ← «الدرس الثاني»: الحقل الأول وحدة، والثاني رقم الدرس داخلها. */
+  function lessonOrdinal(code) {
+    var m = /(\d+)\D+(\d+)/.exec(digits(code));
+    if (!m) { return ''; }
+    var word = arabicOrdinal(parseInt(m[2], 10));
+    return word ? ('الدرس ' + word) : '';
+  }
+
   function readSaved(id) {
     try {
       var raw = window.localStorage.getItem(STORE_PREFIX + id + ':page');
@@ -108,14 +137,14 @@
        من الرمز 1-1، فالرمز للرابط لا للقارئ. */
     if (code) {
       code.textContent = current
-        ? (current.label || ('الدرس ' + current.code))
+        ? (current.label || lessonOrdinal(current.code) || 'الدروس')
         : 'الدروس';
     }
     /* ما بين السهمين يفتح قائمة الدروس، واسمه للقارئ هو ما يفتحه. */
     var openBtn = document.querySelector('[data-lesson-switch] [data-lesson-picker]');
     if (openBtn) {
       openBtn.setAttribute('aria-label', current
-        ? ('الدروس: ' + (current.label || current.code))
+        ? ('الدروس: ' + (current.label || lessonOrdinal(current.code) || 'الدرس'))
         : 'الدروس');
     }
     var single = (items.length <= 1);
