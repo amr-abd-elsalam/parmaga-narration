@@ -2602,3 +2602,18 @@ button.action-link { font: inherit; cursor: pointer; }
 
 .lesson-picker-empty { color: var(--pg-slate-600); }
 .lesson-picker-empty[hidden] { display: none !important; }
+
+/* كارت نهاية الدرس: فعل رئيسي واحد، ثم فعلان صغيران تحته. */
+.lesson-next-restart,
+.lesson-next-all {
+  display: flex;
+  inline-size: 100%;
+  margin-block-start: var(--pg-space-2);
+  text-align: center;
+}
+
+.lesson-next-link[hidden],
+.lesson-next-restart[hidden],
+.lesson-next-all[hidden] { display: none !important; }
+
+.lesson-nav-home[hidden] { display: none !important; }

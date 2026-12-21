@@ -148,7 +148,7 @@
     var note = document.querySelector('[data-lesson-next-note]');
     if (note) {
       if (next) { note.hidden = true; }
-      else { note.hidden = false; note.textContent = items.length <= 1 ? 'ده آخر درس متاح هنا لسه.' : 'ده آخر درس منشور في الترم دلوقتي.'; }
+      else { note.hidden = false; note.textContent = 'لا توجد دروس أخرى متاحة الآن.'; }
     }
     var label = document.querySelector('[data-lesson-next-label]');
     if (label && next) { label.textContent = 'الدرس التالي: ' + next.code + ' — ' + next.title; }
@@ -215,6 +215,37 @@
     var next = document.querySelector('[data-lesson-next]');
     if (prev) { prev.addEventListener('click', function () { go('[data-lesson-prev]'); }); }
     if (next) { next.addEventListener('click', function () { go('[data-lesson-next]'); }); }
+
+    var restart = document.querySelector('[data-lesson-restart]');
+    if (restart) {
+      restart.addEventListener('click', function () {
+        /* «من الأول» يعني الصفر فعلًا: الموضع المحفوظ يُصفَّر مع الانتقال إلى
+           الصفحة الأولى، فلا تعود العودة التالية إلى آخر صفحة. */
+        try { window.localStorage.setItem(STORE_PREFIX + here + ':page', '1'); }
+        catch (err) { /* بلا تخزين */ }
+        var target = window.location.pathname + window.location.search + '#page-1';
+        if (window.location.hash === '#page-1') {
+          try { window.location.reload(); } catch (err2) { window.location.href = target; }
+        } else {
+          window.location.href = target;
+        }
+      });
+    }
+
+    /* فعل واحد لكل غرض: زر «الدروس» في التذييل مكرّر لكارت النهاية على بعد
+       بكسلات، فيُخفى حين يكون الكارت على الشاشة ويعود حين يغيب. */
+    var card = document.querySelector('[data-lesson-next-card]');
+    var footAll = document.querySelector('.lesson-nav-home');
+    if (card && footAll) {
+      if ('IntersectionObserver' in window) {
+        var io = new window.IntersectionObserver(function (entries) {
+          footAll.hidden = entries[0].isIntersecting;
+        }, { root: null, threshold: 0.01 });
+        io.observe(card);
+      } else {
+        footAll.hidden = true;
+      }
+    }
 
     paintSwitch();
     paintStates();
