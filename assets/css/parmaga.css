@@ -2518,32 +2518,56 @@ button.action-link { font: inherit; cursor: pointer; }
 /* الدرس داخل لوحة «المزيد»: الاسم، ثم مدخلان — الدروس، وخروج من العرض.
    وضع العرض هو المكان الذي يحتاج فيه الطالب أن يعرف أين هو ويخرج منه،
    ولوحة المزيد سطح الوصول الوحيد المتاح في كل الأوضاع. */
-.viewer-lesson-block { display: grid; gap: var(--pg-space-1); }
+.viewer-lesson-block {
+  display: grid;
+  gap: var(--pg-space-1);
+  min-inline-size: 0;
+}
 
 .viewer-lesson-name {
-  display: flex;
-  align-items: baseline;
-  gap: var(--pg-space-1);
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
   margin: var(--pg-space-0);
   color: var(--pg-navy-900);
   font-size: 14px;
 }
 
-.viewer-lesson-code { font-weight: 700; white-space: nowrap; }
+.viewer-lesson-code { flex: 0 0 auto; font-weight: 700; white-space: nowrap; }
 
+/* العنوان كامل على سطرين إن لزم: الطالب يحتاج أن يعرف أي درس يفتح، واللوحة
+   تُمرَّر رأسيًا فالمساحة متاحة. ولا يمدّ اللوحة أفقيًا. */
 .viewer-lesson-title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 .viewer-lesson-actions {
   display: grid;
-  grid-auto-flow: column;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--pg-space-1);
+  min-inline-size: 0;
 }
 
-.viewer-lesson-actions .viewer-btn { margin-block-start: 0; }
+/* بلاطتان في صف واحد على 320 أيضًا: العمودان يتقاسمان العرض، والارتفاع
+   يتمدّد مع التفاف الاسم بدل أن يُقصّ. */
+.viewer-lesson-actions .viewer-btn {
+  min-inline-size: 0;
+  block-size: auto;
+  min-block-size: 78px;
+  margin-block-start: 0;
+}
+
+@media (max-width: 359px) {
+  .viewer-lesson-actions { grid-template-columns: minmax(0, 1fr); }
+
+}
+
+/* لوحة المزيد أطول من شاشة 640px؛ تُمرَّر داخلها بدل أن يُقصّ آخرها. */
+.page-lesson .viewer-sheet {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 
 /* أيقونتان لمدخلي الدرس، بنفس مكوّن الأيقونة في بقية البلاطات. */
 [data-lesson-picker].viewer-tile{
