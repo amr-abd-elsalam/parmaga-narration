@@ -2879,7 +2879,7 @@
     teardownStage();
     state.mounted = false;
     setPhase('FULL');
-    state.openPanel = null;
+    closeAllPanels();
     if (el.stage) { el.stage.hidden = true; }
     if (el.list) { el.list.removeAttribute('data-viewer-active'); }
     if (el.notice && message) {
@@ -3023,6 +3023,21 @@
         el.controls.removeAttribute('data-panel-open');
       }
     }
+  }
+
+  /* إغلاق حقيقي لكل لوحة مفتوحة. سمة hidden وحدها لا تكفي: اللوحة modal،
+     فبقاؤها مفتوحة في الطبقة العليا يُعطّل المستند كله وهي مخفية — صفحة
+     تبدو سليمة وكل ضغطة فيها لا تصل، ولا مخرج إلا إعادة التحميل. */
+  function closeAllPanels() {
+    var keys = ['nav', 'motion'];
+    for (var i = 0; i < keys.length; i += 1) {
+      var panel = panelFor(keys[i]);
+      if (panel && typeof panel.close === 'function' && panel.open) {
+        try { panel.close(); } catch (err) { reportSoft(err); }
+      }
+    }
+    state.openPanel = null;
+    applyDisclosure();
   }
 
   /* المسار الوحيد لفتح لوحة وإغلاقها بنص §7. وإغلاق لوحة يعيد التركيز إلى
@@ -3724,8 +3739,7 @@
     state.mounted = false;                     /* 9  إزالة حالة viewer النشطة */
     setPhase('FULL');
     if (el.list) { el.list.removeAttribute('data-viewer-active'); } /* 10 إظهار الـ22 */
-    state.openPanel = null;                    /* 11 إغلاق اللوحات */
-    applyDisclosure();
+    closeAllPanels();                          /* 11 إغلاق اللوحات إغلاقًا حقيقيًا */
     /* 12 منع callbacks القديمة من أي أثر: عدّاد الأجيال في الخطوة 1 يُبطلها
        صامتًا، فكل callback يتحقق من جيله قبل أي أثر. */
     if (el.notice) {
