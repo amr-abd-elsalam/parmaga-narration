@@ -2359,3 +2359,158 @@ summary:focus-visible {
 /* الحافة العلوية للشريط تأخذ بكسلًا واحدًا من حشو أعلاه، فيبقى صندوق الشريط
    نفسه تمامًا كما قاسه الناقد: 106px ارتفاعًا، وصف التقدّم والشريط في موضعهما. */
 .page-lesson .lesson-viewer-controls{ padding-block-start: 5px !important; }
+
+/* ---------- التنقل بين الدروس ----------
+   شريط واحد أعلى الدرس: الدرس الحالي في وسطه، والسابق والتالي على طرفيه،
+   ويفتح الضغط على الوسط لوحة الدروس. الشريط يخرج من الشاشة مع الترويسة في
+   وضع العرض، فلا يزاحم الصفحة ولا الشريط السفلي. */
+.lesson-switch {
+  display: flex;
+  align-items: stretch;
+  gap: var(--pg-space-1);
+  max-inline-size: 560px;
+  margin-inline: auto;
+  direction: rtl;
+  margin-block: var(--pg-space-2) var(--pg-space-5);
+}
+
+.lesson-switch-step,
+.lesson-switch-open {
+  min-block-size: var(--pg-touch-target);
+  border: var(--pg-border-width-strong, 2px) solid var(--pg-navy-700);
+  border-radius: var(--pg-radius-control);
+  background: var(--pg-paper-2);
+  color: var(--pg-navy-700);
+  font: inherit;
+  cursor: pointer;
+}
+
+.lesson-switch-step {
+  flex: 0 0 auto;
+  min-inline-size: var(--pg-touch-target);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.lesson-switch-open {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--pg-space-1);
+  min-inline-size: 0;
+  padding-inline: var(--pg-space-3);
+  text-align: start;
+}
+
+.lesson-switch-code { font-weight: 700; white-space: nowrap; }
+
+.lesson-switch-meta {
+  overflow: hidden;
+  color: var(--pg-slate-600);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lesson-switch-caret { margin-inline-start: auto; color: var(--pg-slate-600); }
+
+.lesson-switch-step[disabled] { opacity: 0.4; cursor: default; }
+
+.lesson-switch-step:not([disabled]):active,
+.lesson-switch-open:active {
+  background: var(--pg-navy-700);
+  color: var(--pg-paper);
+}
+
+.page-lesson[data-viewer-stage="on"] .lesson-switch { display: none; }
+
+/* لوحة الدروس: قائمة واحدة، الدرس الحالي معلَّم، ولكل درس آخر صفحة وصل
+   إليها صاحب الجهاز. */
+.page-lesson .lesson-picker { inline-size: min(520px, calc(100vw - 24px)); }
+
+.lesson-picker-note {
+  margin: var(--pg-space-0) var(--pg-space-0) var(--pg-space-3);
+  color: var(--pg-slate-600);
+  font-size: 13px;
+}
+
+.lesson-picker-list {
+  display: grid;
+  gap: var(--pg-space-1);
+  max-block-size: 58vh;
+  margin: var(--pg-space-0);
+  padding: var(--pg-space-0);
+  overflow-y: auto;
+  list-style: none;
+}
+
+.lesson-picker-link {
+  display: grid;
+  gap: 2px;
+  min-block-size: var(--pg-touch-target);
+  padding: var(--pg-space-2) var(--pg-space-3);
+  border: var(--pg-border-width-strong, 2px) solid var(--pg-rule);
+  border-radius: var(--pg-radius-control);
+  background: #fff;
+  color: var(--pg-navy-900);
+  text-decoration: none;
+}
+
+.lesson-picker-head { display: flex; align-items: baseline; gap: var(--pg-space-1); }
+
+.lesson-picker-code {
+  color: var(--pg-wood-700);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lesson-picker-title { font-weight: 700; }
+
+.lesson-picker-state { color: var(--pg-slate-600); font-size: 13px; }
+
+.lesson-picker-item[aria-current="page"] .lesson-picker-link {
+  border-color: var(--pg-navy-700);
+  background: var(--pg-paper-2);
+}
+
+.lesson-picker-item[aria-current="page"] .lesson-picker-state {
+  color: var(--pg-navy-700);
+  font-weight: 700;
+}
+
+/* بطاقة ما بعد آخر صفحة: الطريق إلى الدرس التالي بلا رجوع لأول الصفحة. */
+.lesson-next {
+  margin-block: var(--pg-space-8) var(--pg-space-0);
+  padding: var(--pg-space-4);
+  border: var(--pg-border-width-strong, 2px) solid var(--pg-navy-700);
+  border-radius: var(--pg-radius-control);
+  background: var(--pg-paper-2);
+}
+
+.lesson-next-title {
+  margin: var(--pg-space-0) var(--pg-space-0) var(--pg-space-2);
+  font-size: var(--pg-font-size-heading-3);
+}
+
+.lesson-next-note {
+  margin: var(--pg-space-0) var(--pg-space-0) var(--pg-space-2);
+  color: var(--pg-slate-600);
+}
+
+.lesson-next-link,
+.lesson-next-all {
+  display: flex;
+  inline-size: 100%;
+  margin-block-start: var(--pg-space-2);
+  text-align: center;
+}
+
+button.action-link { font: inherit; cursor: pointer; }
+
+/* hidden يجب أن يخفي فعلًا: قاعدة العرض في .action-link و.lesson-next-link
+   تتغلب على display:none الافتراضي للسمة، فيبقى رابط الدرس التالي ظاهرًا
+   بلا درس تالٍ. */
+.lesson-next [hidden],
+.lesson-nav > [hidden],
+.lesson-switch [hidden] { display: none !important; }

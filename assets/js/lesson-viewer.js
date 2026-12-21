@@ -165,6 +165,26 @@
      الإيماءة وحدها، تُستهلك في أول سطر من loadPage فلا تتسرب إلى نداء آخر.
      وpendingStart رقم جيل التحميل الذي طُلب بدؤه، فأي جيل أحدث أو إبطال أو
      فشل أو teardown يجعله غير مطابق فيسقط الطلب صامتًا. */
+  /* هوية الدرس تُقرأ من الصفحة نفسها، ويُبنى عليها موضع القراءة المحفوظ
+     لكل درس: العودة إلى درس تركتَه في صفحة معيّنة تفتحها على تلك الصفحة.
+     الـfragment يبقى الأصل حين يوجد؛ المحفوظ بديل عند غيابه وحده. */
+  var LESSON_ID = (document.body && document.body.getAttribute('data-lesson-id')) || '';
+
+  function readStoredPage() {
+    if (!LESSON_ID) { return 0; }
+    try {
+      var raw = window.localStorage.getItem('parmaga:lesson:' + LESSON_ID + ':page');
+      var n = parseInt(raw, 10);
+      return (!isNaN(n) && n > 0) ? n : 0;
+    } catch (err) { return 0; }
+  }
+
+  function storePage(n) {
+    if (!LESSON_ID || !n) { return; }
+    try { window.localStorage.setItem('parmaga:lesson:' + LESSON_ID + ':page', String(n)); }
+    catch (err) { /* بلا تخزين: العرض يعمل كما هو */ }
+  }
+
   /* التشغيل المتصل: يبدا مع كل تشغيل ويُلغى بالاييقاف او التخطي. */
   var autoAdvance = true;
   var startRequested = false;
@@ -3394,6 +3414,7 @@
       if (p.index === state.current) { p.li.setAttribute('data-current', 'true'); }
       else { p.li.removeAttribute('data-current'); }
     }
+    storePage(state.current);
   }
 
   function pageByIndex(n) {
@@ -4216,6 +4237,9 @@
       if (m) {
         var n = parseInt(m[1], 10);
         if (!isNaN(n) && n >= 1 && n <= pages.length) { start = n; }
+      } else {
+        var kept = readStoredPage();
+        if (kept >= 1 && kept <= pages.length) { start = kept; }
       }
 
       narration.lang = readLang();

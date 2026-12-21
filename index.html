@@ -19,9 +19,36 @@
 <link rel="stylesheet" href="assets/css/parmaga.css">
 <script src="assets/js/lesson-viewer.js" defer></script>
 <script src="assets/js/lesson-board.js" defer></script>
+<script src="assets/js/lesson-nav.js" defer></script>
 </head>
-<body class="page-lesson">
+<body class="page-lesson" data-lesson-id="1-1">
 <main>
+<nav class="lesson-switch" data-lesson-switch aria-label="التنقل بين الدروس">
+<button type="button" class="lesson-switch-step" data-lesson-prev aria-label="الدرس السابق" disabled><span aria-hidden="true">&#8594;</span></button>
+<button type="button" class="lesson-switch-open" data-lesson-picker aria-haspopup="dialog" aria-expanded="false" aria-controls="lesson-picker">
+<span class="lesson-switch-code" data-lesson-here>الدرس 1-1</span>
+<span class="lesson-switch-meta" data-lesson-meta>درس 1 من 1 · 49 صفحة</span>
+<span class="lesson-switch-caret" aria-hidden="true">▾</span>
+</button>
+<button type="button" class="lesson-switch-step" data-lesson-next aria-label="الدرس التالي" disabled><span aria-hidden="true">&#8592;</span></button>
+</nav>
+
+<dialog class="viewer-sheet lesson-picker" id="lesson-picker" data-lesson-picker-dialog aria-label="الدروس">
+<div class="viewer-sheet-head">
+<h2 class="viewer-sheet-title">الدروس</h2>
+<button type="button" class="viewer-sheet-close" data-lesson-picker-close aria-label="إغلاق">✕</button>
+</div>
+<p class="lesson-picker-note">الترم الأول — الوحدة الأولى</p>
+<ol class="lesson-picker-list" data-lesson-list role="list">
+<li class="lesson-picker-item" data-lesson-id="1-1" data-lesson-code="1-1" data-lesson-pagecount="49" data-lesson-title="تطور تكنولوجيا المعلومات والتحول الاجتماعي">
+<a class="lesson-picker-link" href="index.html">
+<span class="lesson-picker-head"><span class="lesson-picker-code">1-1</span> <span class="lesson-picker-title">تطور تكنولوجيا المعلومات والتحول الاجتماعي</span></span>
+<span class="lesson-picker-state" data-lesson-state>أنت هنا</span>
+</a>
+</li>
+</ol>
+</dialog>
+
 <header class="lesson-head">
 <p class="lesson-eyebrow">الدرس 1-1 — البرمجة والذكاء الاصطناعي — البكالوريا 2</p>
 <h1>تطور تكنولوجيا المعلومات والتحول الاجتماعي</h1>
@@ -1103,7 +1130,19 @@
 
 </ol>
 
+<section class="lesson-next" data-lesson-next-card aria-label="بعد آخر صفحة">
+<h2 class="lesson-next-title">خلصت الدرس؟</h2>
+<p class="lesson-next-note" data-lesson-next-note>ده آخر درس متاح هنا لسه.</p>
+<a class="action-link lesson-next-link" data-lesson-next-link hidden href="#"><span data-lesson-next-label>الدرس التالي</span></a>
+<button type="button" class="action-link lesson-next-all" data-lesson-picker>كل الدروس</button>
+</section>
+
 <footer class="lesson-foot">
+<nav class="lesson-nav" aria-label="التنقل بين الدروس">
+<a class="action-link lesson-nav-prev" data-lesson-prev-link rel="prev" hidden href="#"><span><span aria-hidden="true" dir="ltr">&#8594;</span> الدرس السابق</span></a>
+<button type="button" class="action-link lesson-nav-home" data-lesson-picker>كل الدروس</button>
+<a class="action-link lesson-nav-next" data-lesson-next-link rel="next" hidden href="#"><span>الدرس التالي <span aria-hidden="true" dir="ltr">&#8592;</span></span></a>
+</nav>
 </footer>
 </main>
 </body>
