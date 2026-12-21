@@ -90,20 +90,11 @@
     var page = livePage();
     for (var i = 0; i < items.length; i += 1) {
       var it = items[i];
-      var slot = it.node.querySelector('[data-lesson-state]');
       var current = it.id === here;
+      /* الدرس الحالي يُعرَّف بالشكل وحده (حدّ وتظليل الصف) وبـaria-current
+         لقارئ الشاشة. لا سطر حالة مكتوب تحت اسم الدرس. */
       if (current) { it.node.setAttribute('aria-current', 'page'); }
       else { it.node.removeAttribute('aria-current'); }
-      if (!slot) { continue; }
-      var saved = readSaved(it.id);
-      var of = it.pages ? (' من ' + it.pages) : '';
-      if (current && page) {
-        slot.textContent = 'أنت هنا · صفحة ' + page + of;
-      } else if (saved) {
-        slot.textContent = 'آخر صفحة وصلت لها: ' + saved + of;
-      } else {
-        slot.textContent = 'لم تبدأه بعد';
-      }
     }
   }
 
