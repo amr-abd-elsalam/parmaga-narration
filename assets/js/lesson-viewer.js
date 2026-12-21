@@ -2877,7 +2877,10 @@
   /* نمطا العرض. الطيّ البصري للقائمة الساكنة لا يُفعَّل إلا بعد أول تركيب
      تفاعلي ناجح، ويُرفع فورًا عند أي فشل أو عند طلب الدرس الكامل. */
   function applyViewMode() {
-    var interactive = (state.mode === 'interactive') && state.mounted;
+    /* العرض يبقى عرضًا ما دامت الحالة تفاعلية: لو اشترطنا التركيب لعادت
+       قائمة الدرس كاملة للظهور بين صفحتين — وميض يرى فيه القارئ أول الدرس
+       بدل الصفحة التي ينتقل إليها. */
+    var interactive = (state.mode === 'interactive');
     if (el.list) {
       if (interactive) { el.list.setAttribute('data-viewer-active', 'true'); }
       else { el.list.removeAttribute('data-viewer-active'); }
@@ -3413,7 +3416,9 @@
 
     var gen = cancelEverything();
     pendingStart = wanted ? gen : null;
-    teardownStage();
+    /* الهدم يقع عند وصول الصفحة الجديدة لا قبل الطلب: الصفحة السابقة تبقى
+       مركّبة ومرئية حتى تُركَّب التالية، فلا يفرغ موضع الصفحة ولا يعود
+       الدرس إلى أوله في أثناء التحميل. */
 
     state.current = n;
     state.mounted = false;
@@ -3439,6 +3444,7 @@
       root.setAttribute('aria-hidden', 'true');
       root.setAttribute('focusable', 'false');
 
+      teardownStage();
       el.stage.appendChild(root);
       activeRoot = root;
       state.mounted = true;
