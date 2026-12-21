@@ -4,12 +4,16 @@ Every place `amr-abd-elsalam/parmaga-narration` now differs from
 `amr-abd-elsalam/parmaga`, and what the main project needs in order to match it.
 One entry per place, kept current as the work goes.
 
-Produced by diffing narration `bc7628d` against main `8718081`. The main repo was
+Produced by diffing narration `d8503a0` against main `8718081`. The main repo was
 only read while building this list; nothing was written to it.
 
 Each entry gives: the main-repo file the change lands in, whether it is a content
 or config edit or a code edit, and whether a republish from the main project
 would overwrite it.
+
+## Highest impact first
+
+1. **The grade phrase must reach the title and the description in main.** «ثانية بكالوريا» is now printed in the sandbox's page header, but main's `<title>` is only `{{DISPLAY_TITLE_AR}} | Parmaga` and its description sentence says «للبكالوريا» with no grade. Three edits in main: the `<title>` line in `tools/templates/lesson-page.html.tmpl`, the `meta_description` formula in `publish_lesson.py` (`build_html`), and a config field to carry the phrase so it is not hardcoded a second time. Content and config edit; republish overwrites. Nothing else in this list changes what a search result or a shared link says.
 
 ## Three facts that decide the mechanism
 
@@ -30,20 +34,20 @@ would overwrite it.
 
 ## Content and config
 
-1. **Cover caption, lesson 1-1** — `assets/lessons/programming-ai-baccalaureate-2/term-1/chapter-01/lesson-01/page-001.svg`. Content edit: two strings, «الدرس 1-1» → «الدرس الأول» and «Lesson 1-1» → «Lesson 1». A republish does not overwrite the SVG, but the manifest `sha256` goes stale until `inventory` runs. Already in narration as `61b09f8`.
-2. **Cover caption, lesson 1-2** — `assets/lessons/.../chapter-01/lesson-02/page-001.svg`. Content edit: «الدرس 1-2» → «الدرس الثاني» and «Lesson 1-2» → «Lesson 2», same manifest follow-up. Note: main already has its own real 45-page lesson-02 cover; the copy in narration is a byte copy of lesson-01's cover with only the two strings changed, made to test lesson switching, and is not itself a port.
-3. **Page 1's own text** — `tools/publish_configs/.../chapter-01/lesson-01.json`, fields `pages[0].descriptionAr` («الدرس 1-1»), `pages[0].transcript[0].text` (Arabic) and `pages[0].transcript[1].text` (English «Lesson 1-1»). Config edit; a republish rewrites the page from it, so this is the copy that has to change.
-4. **The page header line** — `tools/templates/lesson-page.html.tmpl` line 33 renders `الدرس {{DISPLAY_NUMBER}} — البرمجة والذكاء الاصطناعي — البكالوريا 2`. Two changes belong here.
+2. **Cover caption, lesson 1-1** — `assets/lessons/programming-ai-baccalaureate-2/term-1/chapter-01/lesson-01/page-001.svg`. Content edit: two strings, «الدرس 1-1» → «الدرس الأول» and «Lesson 1-1» → «Lesson 1». A republish does not overwrite the SVG, but the manifest `sha256` goes stale until `inventory` runs.
+3. **Cover caption, lesson 1-2** — `assets/lessons/.../chapter-01/lesson-02/page-001.svg`. Content edit: «الدرس 1-2» → «الدرس الثاني» and «Lesson 1-2» → «Lesson 2», same manifest follow-up. Note: main already has its own real 45-page lesson-02 cover; the copy in narration is a byte copy of lesson-01's cover with only the two strings changed, made to test lesson switching, and is not itself a port.
+4. **Page 1's own text** — `tools/publish_configs/.../chapter-01/lesson-01.json`, fields `pages[0].descriptionAr` («الدرس 1-1»), `pages[0].transcript[0].text` (Arabic) and `pages[0].transcript[1].text` (English «Lesson 1-1»). Config edit; a republish rewrites the page from it, so this is the copy that has to change.
+5. **The page header line** — `tools/templates/lesson-page.html.tmpl` line 33 renders `الدرس {{DISPLAY_NUMBER}} — البرمجة والذكاء الاصطناعي — البكالوريا 2`. Two changes belong here.
    - The ordinal: the same `displayNumber` feeds the meta description (`publish_lesson.py` line 340) and the chapter-listing link text (line 457), and `verify_lesson.py` does not check the field at all. Either set `displayNumber` to «الأول» and every surface follows from one field, or add a `displayOrdinalAr` field and use it in the template. **That decision is still open.**
    - The grade: «البكالوريا 2» becomes «ثانية بكالوريا», which is how the config already names the course in `courseLabelAr` («البرمجة والذكاء الاصطناعي، ثانية بكالوريا»). The template is carrying a second, older copy of that label.
    Config and template edit; republish overwrites.
-5. **The alt text of page 1** — comes from `pages[0].descriptionAr` in the same config, so it follows entry 3.
-6. **The الدروس row's label line** — markup in `tools/templates/lesson-page.html.tmpl` (the sheet does not exist in main's template yet, see entry 12) plus the CSS in entry 7. Code edit; republish overwrites the generated page.
-7. **The header eyebrow's styling** — `assets/css/parmaga.css`, `.lesson-eyebrow`: 13px/700 in wood `#7A4E28`, line-height 18px, 12px under 360px so the line stays whole at 320. Code edit; never overwritten. The eyebrow's *text* is entry 4.
+6. **The alt text of page 1** — comes from `pages[0].descriptionAr` in the same config, so it follows entry 4.
+7. **The الدروس row's label line** — markup in `tools/templates/lesson-page.html.tmpl` (the sheet does not exist in main's template yet, see entry 12) plus the CSS in entry 8. Code edit; republish overwrites the generated page.
+8. **The header eyebrow's styling** — `assets/css/parmaga.css`, `.lesson-eyebrow`: 13px/700 in wood `#7A4E28`, line-height 18px, 12px under 360px so the line stays whole at 320. Code edit; never overwritten. The eyebrow's *text* is entry 5.
 
 ## Code (static assets: port directly)
 
-8. **`assets/css/parmaga.css`** — 1784 lines in main, 2907 in narration. Code edit; never overwritten. Six edits to shared rules (the eyebrow; the `viewer-status` rules under `[data-panel-open]`; body padding now that the end card and footer row are gone; show mode with no lesson header above the page; the board toolbar kept inside the screen under 430px; the strip and top band hidden in print), then one appended block from line 1884 to the end covering:
+9. **`assets/css/parmaga.css`** — 1784 lines in main, 2892 in narration. Code edit; never overwritten. Six edits to shared rules (the eyebrow; the `viewer-status` rules under `[data-panel-open]`; body padding now that the end card and footer row are gone; show mode with no lesson header above the page; the board toolbar kept inside the screen under 430px; the strip and top band hidden in print), then one appended block from line 1884 to the end covering:
    - audio narration language buttons
    - one persistent player bar at the bottom, glass controls, 44px targets down to 320
    - the المزيد sheet as a designed grid of tool tiles
@@ -51,34 +55,42 @@ would overwrite it.
    - the lesson strip: unit and lesson in the middle, one arrow each side, sticky while reading, with the scroll margin the pages need under it
    - the الدروس sheet: one list, current lesson marked with navy border and cream tint, reading position per lesson, label line above the name
    - the end-of-lesson card (styles only, the card is no longer in the page, plus the `hidden` fix for its next-lesson link)
-9. **`assets/js/lesson-viewer.js`** — 2992 lines in main, 4538 in narration. Code edit; never overwritten. Adds `NARRATION_MODE` and a ~550-line recorded-narration module, `closeAllPanels()` (real close for the modal sheets, including the geometric outside-tap test), a single owner of scroll position (`landOnSheet` + `keepPenInView`, replacing `alignFirstMount`), lesson identity read from the page with the reading position stored and restored, the page grid built from the static list with no idle collapse while it is open, the jump pill, real speed rates, the zoom scroll wrapper, and `t()` status strings.
-10. **`assets/js/lesson-nav.js`** — new file in main (same path). Code edit; never overwritten. Lesson switching from `[data-lesson-list]` order, `arabicOrdinal`/`lessonOrdinal` (1 to 99), the الدروس sheet, per-lesson reading position in `localStorage`.
-11. **`assets/js/top-band.js`** — new file in main. Code edit; never overwritten. The glass band at the top of the reading page hides on scroll down and returns on scroll up.
-12. **`assets/js/scroll-top.js`** — new file in main. Code edit; never overwritten. The scroll-to-top button and its ring.
-13. **`tools/templates/lesson-page.html.tmpl`** — code edit; republish overwrites the generated page, so this is where the markup must live: the strip and its dialog trigger, the الصفحات sheet with the pill and grid, the الدروس sheet, the player bar's arrow order (← ▶ →), the lede with a live page count, no end-of-lesson card and no footer row, the top band, the audio element and language buttons, and the script tags for the three new files. Main's generated page also loads `pwa-install.js`, which narration does not.
+10. **`assets/js/lesson-viewer.js`** — 2992 lines in main, 4504 in narration. Code edit; never overwritten. Adds `NARRATION_MODE` and a ~550-line recorded-narration module, `closeAllPanels()` (real close for the modal sheets, including the geometric outside-tap test), a single owner of scroll position (`landOnSheet` + `keepPenInView`, replacing `alignFirstMount`), lesson identity read from the page with the reading position stored and restored, the page grid built from the static list with no idle collapse while it is open, the jump pill, real speed rates, the zoom scroll wrapper, and `t()` status strings. Narration also no longer has the double-tap hint that used to appear above the bar: element, functions, localStorage key and CSS rule are all gone, so there is nothing to carry over.
+11. **`assets/js/lesson-nav.js`** — new file in main (same path). Code edit; never overwritten. Lesson switching from `[data-lesson-list]` order, `arabicOrdinal`/`lessonOrdinal` (1 to 99), the الدروس sheet, per-lesson reading position in `localStorage`.
+12. **`assets/js/top-band.js`** — new file in main. Code edit; never overwritten. The glass band at the top of the reading page hides on scroll down and returns on scroll up.
+13. **`assets/js/scroll-top.js`** — new file in main. Code edit; never overwritten. The scroll-to-top button and its ring.
+14. **`tools/templates/lesson-page.html.tmpl`** — code edit; republish overwrites the generated page, so this is where the markup must live: the strip and its dialog trigger, the الصفحات sheet with the pill and grid, the الدروس sheet, the player bar's arrow order (← ▶ →), the lede with a live page count, no end-of-lesson card and no footer row, the top band, the audio element and language buttons, and the script tags for the three new files.
+
+## Do not carry over
+
+15. **Canonical and og:url are wrong in the sandbox.** Both pages hardcode `https://parmaga.com/courses/programming-ai-baccalaureate-2/term-1/chapter-01/lesson-01/`, so lesson 1-2 claims to be lesson 1-1. Main generates both from the config's four path fields and is correct. Nothing to port; the thing to avoid is copying a sandbox page head into main.
+16. **The sandbox head lost four things main has.** Compared with main's generated page, narration has no `<link rel="manifest">`, no `apple-touch-icon`, none of the four PNG icon links (`fav32`, `fav32D`, `fav16`, `fav16D`), and no `pwa-install.js`. All four belong to main and must not be dropped when anything else is ported.
+17. **The sandbox prefetches the first page's audio on load.** Before anyone presses play, a page load fetches `audio/manifest.json` (486 bytes), `audio/timeline-ar.json` (5,311 bytes) and the whole of `audio/page-001-ar.mp3` (100,545 bytes), because `audioEl()` sets `preload = 'auto'` and the first page is primed on mount. This is a behaviour difference, not a file difference, and it must not follow the work into main: main has no audio at all and must not start downloading 100 KB on every lesson view.
+18. **Relative asset paths** — narration is served from `/parmaga-narration/`, so its HTML says `assets/...` where main says `/assets/...`. Do not port.
+19. **`lesson-1-2.html`** — a working copy of a second lesson page so lesson switching could be tested before main had a second lesson. Main has real per-lesson pages instead.
+20. **`README.md`** — the sandbox readme; main keeps its own.
+
+## Things to add in main (not differences to port)
+
+21. **HTTPS is not enforced on the custom domain.** `http://parmaga.com` answers `200` directly, with no redirect to https, and the https response carries no `Strict-Transport-Security` header. Both are host-level changes (Cloudflare or GitHub Pages settings), not repo files.
+22. **The robots file has no `Sitemap:` line.** `https://parmaga.com/robots.txt` answers `200` and is Cloudflare's content-signals policy, 130 lines, with no `Sitemap:` directive. Nothing in either repo produces it, so adding the line is a host-level or generated-file decision, not a port.
+23. **No structured data anywhere.** Neither repo has a JSON-LD block: zero matches for `application/ld+json` in main's generated page or in the sandbox. Adding `LearningResource` or `Article` markup is new work in the template, not a difference to port.
 
 ## SEO surfaces
 
 What the comparison will lean on, checked in both repos. Everything the main project prints for a lesson page is generated by `publish_lesson.py render` from `tools/templates/lesson-page.html.tmpl` plus the lesson config, so all of it is overwritten by a republish and has to be changed at the source.
 
-- **Title** — `{{DISPLAY_TITLE_AR}} | Parmaga`, from the config.
-- **Description and og:description** — one sentence built in `build_html` from `displayNumber`, `displayTitleAr` and `declaredPageCount`: «الدرس %s من مادة البرمجة والذكاء الاصطناعي للبكالوريا: %s، في %d صفحة مع النص الكامل بالعربية والإنجليزية.» So the grade phrase inside the description is a fixed part of the sentence, separate from the eyebrow, and it says «للبكالوريا» without a number.
+- **Title** — `{{DISPLAY_TITLE_AR}} | Parmaga`, from the config. No grade phrase today (entry 1).
+- **Description and og:description** — one sentence built in `build_html` from `displayNumber`, `displayTitleAr` and `declaredPageCount`: «الدرس %s من مادة البرمجة والذكاء الاصطناعي للبكالوريا: %s، في %d صفحة مع النص الكامل بالعربية والإنجليزية.» The grade inside it is a fixed part of the sentence and says «للبكالوريا» with no number.
 - **Canonical and og:url** — `https://parmaga.com/courses/<course>/<term>/<chapter>/<lesson>/`, built from the config's four path fields.
 - **og:type, og:title, og:image** — `article`, the display title, and one shared cover `assets/images/og-cover.png` at 1200x630 by absolute URL.
-- **Structured data** — none. There is no JSON-LD block on the page (zero matches for `application/ld+json`).
-- **robots** — no `<meta name="robots">` on the page, and no `robots.txt` anywhere in the repo.
-- **sitemap** — root `sitemap.xml`, one `<loc>` per lesson, appended by `publish_lesson.py patch`, which also patches the root `index.html` lesson link. So a new lesson enters the sitemap only through `patch`.
-- **Alt text** — each page's `alt` is the config's `pages[i].descriptionAr`, so the cover's alt follows the same string as entry 3.
-- **Manifest and PWA** — `/manifest.webmanifest` plus the icon set and `pwa-install.js`.
+- **Structured data** — none (entry 23).
+- **robots** — no `<meta name="robots">` on the page, and no `robots.txt` in the repo; the live one is the host's (entry 22).
+- **sitemap** — root `sitemap.xml`, one `<loc>` per lesson, appended by `publish_lesson.py patch`, which also patches the root `index.html` lesson link. A new lesson reaches the sitemap only through `patch`.
+- **Alt text** — each page's `alt` is the config's `pages[i].descriptionAr`, so the cover's alt follows the same string as entry 4.
+- **Manifest and PWA** — `/manifest.webmanifest` plus the icon set and `pwa-install.js`, all in main only (entry 16).
 
-The narration build has the same title, the same description sentence (with the ordinal in place of «1-1»), and the same canonical, og:url and og:image, still pointing at `parmaga.com`. It has no `sitemap.xml`, no `robots.txt`, no manifest link, no PWA and no JSON-LD. Those are missing because the sandbox never built them, not because anything was decided against them.
-
-## Narration only, not a port unless he wants it
-
-14. **`audio/`** (98 mp3 files plus `manifest.json`) and **`tools/audio-index.mjs`** — main has no audio at all (its generated lesson page contains no audio markup), so `NARRATION_MODE` in `lesson-viewer.js` is a mode, not a default.
-15. **`lesson-1-2.html`** — a working copy of a second lesson page so lesson switching could be tested before main had a second lesson. Main has real per-lesson pages instead.
-16. **Relative asset paths** — narration is served from `/parmaga-narration/`, so its HTML says `assets/...` where main says `/assets/...`. Do not port.
-17. **`README.md`** — the sandbox readme; main keeps its own.
+The narration build has the same title, the same description sentence (with the ordinal in place of «1-1»), and the same og:image, but its canonical and og:url both point at lesson 1-1 on every page. It has no `sitemap.xml`, no `robots.txt`, no manifest link, no PWA and no JSON-LD. Those are missing because the sandbox never built them, not because anything was decided against them.
 
 ## Not started
 
