@@ -792,10 +792,20 @@ summary:focus-visible {
 
 .lesson-eyebrow {
   margin: var(--pg-space-0) var(--pg-space-0) var(--pg-space-2);
-  color: var(--pg-slate-600);
-  /* «الدرس الأول» أطول من «الدرس 1-1»، فالسطر يلتفّ على ٣٩٠؛ التوزيع المتوازن
-     يمنع كلمة «2» وحدها في سطر ثانٍ. */
+  color: var(--pg-wood-700);
+  /* سطر بيانات فوق العنوان لا فقرة: كان ١٦/٤٠٠ بلون واحد مع الفقرة التي تحته،
+     فلم يُقرأ عنوانًا؛ وصار ١٣/٧٠٠ بالذهبي كسطر رقم الدرس في اللوحة. */
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
   text-wrap: balance;
+}
+
+/* السطر كاملًا ٣٠٩٫٧px على ٣٩٠؛ وعلى ٣٢٠ المتاح ٣٠٤ فقط، فينكسر
+   «الذكاء الاصطناعي» بين سطرين. خطوة ١٢px كما يفعل شريط الدرس تحت ٣٦٠
+   تُبقيه سطرًا واحدًا (٢٨٥٫٩px). */
+@media screen and (max-width: 359px) {
+  .lesson-eyebrow { font-size: 12px; }
 }
 
 .page-lesson main h1 {
@@ -2610,11 +2620,17 @@ summary:focus-visible {
   text-decoration: none;
 }
 
-.lesson-picker-head { display: flex; align-items: baseline; gap: var(--pg-space-1); }
+/* رقم الدرس واسمه شيئان لا جملة واحدة: الرقم سطر مستقل ١٣/٧٠٠ بالذهبي فوق
+   الاسم، وهو تدرّج الشريط نفسه، والاسم سطر كامل الوزن تحته. كانا على سطر واحد
+   بالحجم والوزن نفسه، فقُرئا «الدرس الأول تطور تكنولوجيا المعلومات...» كأنه
+   اسم واحد؛ والاسم كان يبدأ تحت الرقم فيصير الرقم رأس جملة بلا فرق حجم. */
+.lesson-picker-head { display: grid; gap: 2px; }
 
 .lesson-picker-code {
   color: var(--pg-wood-700);
+  font-size: 13px;
   font-weight: 700;
+  line-height: 18px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
