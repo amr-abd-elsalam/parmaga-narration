@@ -2599,6 +2599,15 @@ button.action-link { font: inherit; cursor: pointer; }
    chevron في الوسط، يظهر بعد 400px بنفس الحركة، ونقرته تعود إلى الأعلى
    بسلاسة. الفرق الوحيد عن الأصل: visibility مع الشفافية، فلا يبقى زر غير
    مرئي في ترتيب التركيز. ويختفي في وضع العرض والطباعة، حيث لا تمرير. */
+/* لون الزر: درجة أفتح من خشب الموقع (#7A4E28) لأن الزر يطفو فوق ورقة
+   فاتحة، فالحلقة والسهم الداكنان يبدوان ثقيلين. الحلقة #A97A50 والسهم
+   #8F6238 — تباين 3.8:1 و5.3:1 على الورقة البيضاء، فوق حدّ 3:1 المطلوب
+   للرسم، وتبقى خشبية لا رمادية. */
+.page-lesson {
+  --pg-top-accent: #a97a50;
+  --pg-top-icon: #8f6238;
+}
+
 .page-lesson .pg-top {
   position: fixed;
   inset-block-end: calc(var(--viewer-bar-h, 132px) + 6px + env(safe-area-inset-bottom, 0px));
@@ -2607,11 +2616,15 @@ button.action-link { font: inherit; cursor: pointer; }
   inline-size: 52px;
   block-size: 52px;
   padding: 0;
-  border: none;
+  /* قرص ورقي زجاجي مثل المنطقة العلوية وشريط التشغيل: الزر يطفو فوق الورقة
+     البيضاء وفوق الإطار البني الغامق معًا، فبلا سطح فاتح تحت السهم يصبح
+     تباينه فوق البني 1.4:1. بالسطح الفاتح يبقى السهم مقروءًا في الحالتين. */
+  border: 1px solid rgb(122 78 40 / 22%);
   border-radius: 50%;
-  background: rgb(255 255 255 / 12%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgb(253 251 242 / 82%);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 4px 14px rgb(122 78 40 / 16%);
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -2656,13 +2669,13 @@ button.action-link { font: inherit; cursor: pointer; }
   align-items: center;
   justify-content: center;
   color: var(--pg-top-icon, #4b5563);
-  text-shadow: 0 0 8px rgb(122 78 40 / 35%);
+  text-shadow: 0 1px 2px rgb(255 255 255 / 55%);
   transition: text-shadow 0.3s, color 0.3s;
 }
 
 .page-lesson .pg-top:hover .pg-top__icon {
-  color: var(--pg-top-accent, var(--pg-wood-700));
-  text-shadow: 0 0 14px rgb(122 78 40 / 55%);
+  color: var(--pg-wood-700);
+  text-shadow: 0 0 14px rgb(169 122 80 / 45%);
 }
 
 .page-lesson .pg-top:focus-visible {
@@ -2677,6 +2690,10 @@ button.action-link { font: inherit; cursor: pointer; }
   .page-lesson .pg-top__progress,
   .page-lesson .pg-top__icon { transition: none; }
   .page-lesson .pg-top__icon { text-shadow: none; }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+  .page-lesson .pg-top { background: rgb(253 251 242 / 94%); }
 }
 
 /* ============================================================
