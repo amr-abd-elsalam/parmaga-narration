@@ -3432,6 +3432,54 @@
     storePage(state.current);
   }
 
+  /* الصفحة التي يقرأها الطالب الآن تُشتق من الشاشة لا من آخر زر ضُغط: مراقب
+     على كتل الصفحات في شريط منتصف الشاشة، ثم حساب الصفحة التي يقع مركز
+     الشاشة داخلها. فتتبعها كلها: العدّاد والحالة المعلنة والـfragment
+     والموضع المحفوظ واختيار الصفحة في اللوحة. */
+  var readingObserver = null;
+  var primeTimer = null;
+
+  function pageAtCentre() {
+    var mid = window.innerHeight / 2;
+    for (var i = 0; i < state.pages.length; i += 1) {
+      var r = state.pages[i].li.getBoundingClientRect();
+      if (r.top <= mid && r.bottom > mid) { return state.pages[i].index; }
+    }
+    return 0;
+  }
+
+  function primeSoon(n) {
+    if (primeTimer !== null) { window.clearTimeout(primeTimer); }
+    primeTimer = window.setTimeout(function () { primeTimer = null; primeNarration(n); }, 320);
+  }
+
+  function followReading() {
+    if (state.mode !== 'static' || !state.ready) { return; }
+    var n = pageAtCentre();
+    if (!n || n === state.current) { return; }
+    state.current = n;
+    markActive();
+    updateButtons();
+    setFragment(n, true);
+    setStatus(statusLine(''));
+    primeSoon(n);
+  }
+
+  function restoreTo(n) {
+    setFragment(n, true);
+    var page = pageByIndex(n);
+    if (page && page.li) {
+      try { page.li.scrollIntoView({ block: 'start' }); } catch (err) { reportSoft(err); }
+    }
+  }
+
+  function watchReading() {
+    if (!('IntersectionObserver' in window) || readingObserver) { return; }
+    readingObserver = new window.IntersectionObserver(function () { followReading(); },
+      { root: null, rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    for (var i = 0; i < state.pages.length; i += 1) { readingObserver.observe(state.pages[i].li); }
+  }
+
   function pageByIndex(n) {
     for (var i = 0; i < state.pages.length; i += 1) {
       if (state.pages[i].index === n) { return state.pages[i]; }
@@ -4247,13 +4295,14 @@
          الوضع التفاعلي ولا يسبب أي جلب. و§14: fragment غير صالح يُهمَل
          ويبقى العرض الكامل سليمًا. */
       var start = 1;
+      var restored = false;
       var m = /^#page-(\d+)$/.exec(window.location.hash || '');
       if (m) {
         var n = parseInt(m[1], 10);
         if (!isNaN(n) && n >= 1 && n <= pages.length) { start = n; }
       } else {
         var kept = readStoredPage();
-        if (kept >= 1 && kept <= pages.length) { start = kept; }
+        if (kept >= 1 && kept <= pages.length) { start = kept; restored = true; }
       }
 
       narration.lang = readLang();
@@ -4269,6 +4318,11 @@
       applyViewMode();
       updateButtons();
       markActive();
+      /* العودة إلى موضع محفوظ تعني أن الصفحة المحفوظة هي المعروضة فعلًا: الرقم
+         في الشريط لا يوصف به شيء لم يُرَ. الـfragment يُكتب بـreplaceState فلا
+         سطر تاريخ جديد، والصفحة تُمرَّر إلى الأعلى كما يفعل goTo. */
+      if (restored) { restoreTo(start); }
+      watchReading();
       /* بيانات مقطع الصفحة الحالية تُحمَّل الآن، فيظهر الزمن الكلي قبل التشغيل. */
       window.setTimeout(function () { primeNarration(state.current); }, 0);
       setStatus(statusLine(''));
