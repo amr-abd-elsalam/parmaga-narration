@@ -20,6 +20,7 @@
 <script src="assets/js/lesson-viewer.js" defer></script>
 <script src="assets/js/lesson-board.js" defer></script>
 <script src="assets/js/lesson-nav.js" defer></script>
+<script src="assets/js/scroll-top.js" defer></script>
 </head>
 <body class="page-lesson" data-lesson-id="1-1">
 <main>
@@ -1147,6 +1148,13 @@
 </nav>
 </footer>
 
+<button type="button" class="pg-top" data-scroll-top aria-label="الصعود إلى أعلى الصفحة">
+<svg class="pg-top__ring" viewBox="0 0 52 52" width="52" height="52" aria-hidden="true" focusable="false">
+<circle class="pg-top__track" cx="26" cy="26" r="23"></circle>
+<circle class="pg-top__progress" cx="26" cy="26" r="23" stroke-dasharray="144.513" stroke-dashoffset="144.513"></circle>
+</svg>
+<span class="pg-top__icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" focusable="false"><path fill-rule="evenodd" d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708l6-6z"></path></svg></span>
+</button>
 </main>
 </body>
 </html>

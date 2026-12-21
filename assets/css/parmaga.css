@@ -1815,6 +1815,7 @@ summary:focus-visible {
   .page-lesson .lesson-head,
   .page-lesson .lesson-foot,
   .page-lesson .lesson-switch,
+  .page-lesson .pg-top,
   .page-lesson .lesson-next,
   .page-lesson .lesson-transcript {
     display: none;
@@ -2590,3 +2591,88 @@ button.action-link { font: inherit; cursor: pointer; }
 .lesson-next-all[hidden] { display: none !important; }
 
 .lesson-nav-home[hidden] { display: none !important; }
+
+/* زر الصعود إلى أعلى الصفحة: منقول من زر موقع firdaws نفسه — قرص 52px،
+   حلقة تقدّم تُقاس بموضع التمرير (نصف قطر 23 وسماكة 3 كما في الأصل)، سهم
+   chevron في الوسط، يظهر بعد 400px بنفس الحركة، ونقرته تعود إلى الأعلى
+   بسلاسة. الفرق الوحيد عن الأصل: visibility مع الشفافية، فلا يبقى زر غير
+   مرئي في ترتيب التركيز. ويختفي في وضع العرض والطباعة، حيث لا تمرير. */
+.page-lesson .pg-top {
+  position: fixed;
+  inset-block-end: calc(var(--viewer-bar-h, 132px) + 12px + env(safe-area-inset-bottom, 0px));
+  inset-inline-start: 16px;
+  z-index: 25;
+  inline-size: 52px;
+  block-size: 52px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 12%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+}
+
+.page-lesson .pg-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.page-lesson .pg-top__ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.page-lesson .pg-top__track {
+  fill: none;
+  stroke: var(--pg-top-track, #d1d5db);
+  opacity: 0.3;
+  stroke-width: 3;
+}
+
+.page-lesson .pg-top__progress {
+  fill: none;
+  stroke: var(--pg-top-accent, #16a34a);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.15s ease-out;
+}
+
+.page-lesson .pg-top__icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pg-top-icon, #4b5563);
+  text-shadow: 0 0 8px rgb(22 163 74 / 35%);
+  transition: text-shadow 0.3s, color 0.3s;
+}
+
+.page-lesson .pg-top:hover .pg-top__icon {
+  color: var(--pg-top-accent, #16a34a);
+  text-shadow: 0 0 14px rgb(22 163 74 / 55%);
+}
+
+.page-lesson .pg-top:focus-visible {
+  outline: var(--pg-border-width-strong, 2px) solid var(--pg-navy-700);
+  outline-offset: 2px;
+}
+
+.page-lesson[data-viewer-stage="on"] .pg-top { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-lesson .pg-top,
+  .page-lesson .pg-top__progress,
+  .page-lesson .pg-top__icon { transition: none; }
+  .page-lesson .pg-top__icon { text-shadow: none; }
+}
