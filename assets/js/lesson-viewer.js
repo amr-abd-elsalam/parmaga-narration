@@ -2971,6 +2971,9 @@
   function armPanelTimer() {
     clearPanelTimer();
     if (!state.openPanel) { return; }
+    /* شبكة الصفحات مفتوحة: لا خمول يطوي اللوحة. الطيّ بالنقر خارجها أو
+       Escape أو X أو اختيار صفحة، لا بالوقت. */
+    if (jumpOpen()) { return; }
     if (state.phase === 'INTERACTIVE_RUNNING') { return; }
     panelTimer = window.setTimeout(function () {
       panelTimer = null;
@@ -3867,22 +3870,30 @@
 
   function openJump() {
     if (!el.jumpList || jumpOpen()) { return; }
+    /* الشبكة مفتوحة: لا مؤقّت خمول يطوي اللوحة تحت يد القارئ. */
+    clearPanelTimer();
     markJumpCurrent();
     el.jumpList.hidden = false;
     el.jumpList.removeAttribute('data-kbd');
     if (el.jump) { el.jump.setAttribute('aria-expanded', 'true'); }
+    /* الشبكة طبقة فوق اللوحة تفتح إلى أعلى، فسقفها هو المساحة المتاحة فوق
+       الحبّة حتى لا تخرج من الشاشة ولا تدفع شيئًا. */
+    var pill = el.jump ? el.jump.getBoundingClientRect() : null;
+    if (pill) {
+      var avail = Math.max(160, Math.min(pill.top - 12, window.innerHeight * 0.7));
+      el.jumpList.style.maxBlockSize = Math.min(avail, el.jumpList.scrollHeight + 4) + 'px';
+    }
     var opts = jumpOptions();
     var at = 0;
     for (var i = 0; i < opts.length; i += 1) {
       if (parseInt(opts[i].getAttribute('data-page'), 10) === state.current) { at = i; }
     }
     setJumpIndex(at, false);
-    /* الصفحة الحالية في وسط القائمة عند الفتح، فلا يبدأ الطالب من الأعلى. */
+    /* الصفحة الحالية في وسط الشبكة عند الفتح، فلا يبدأ الطالب من أولها. */
     var cur = opts[at];
     if (cur) {
       el.jumpList.scrollTop = Math.max(0, cur.offsetTop - (el.jumpList.clientHeight - cur.offsetHeight) / 2);
     }
-    armPanelTimer();
   }
 
   /* الإغلاق لا ينقل التركيز: التركيز لم يغادر الزر أصلًا. */
@@ -4303,8 +4314,8 @@
         row.setAttribute('role', 'option');
         row.setAttribute('data-page', String(pages[oi].index));
         row.setAttribute('aria-selected', 'false');
-        /* «5 من 49» بدل «5 / 49»: الشرطة المائلة تُقلب في RTL فتُقرأ «49 / 5». */
-        row.textContent = pages[oi].index + ' من ' + pages.length;
+        /* الشبكة تعرض الرقم وحده، والعدد الكلي مكتوب مرة واحدة في الزر. */
+        row.textContent = String(pages[oi].index);
         frag.appendChild(row);
       }
       el.jumpList.appendChild(frag);
@@ -4312,7 +4323,9 @@
       el.prev.addEventListener('click', function () { goTo(state.current - 1, false); });
       el.next.addEventListener('click', function () { goTo(state.current + 1, false); });
       el.jump.addEventListener('click', function () {
-        if (jumpOpen()) { closeJump(); } else { openJump(); }
+        /* نقرة ثانية على الزر والشبكة مفتوحة لا تفعل شيئًا: لا طيّ ولا قفز. */
+        if (jumpOpen()) { return; }
+        openJump();
       });
       el.jump.addEventListener('keydown', function (ev) {
         var k = ev.key;
