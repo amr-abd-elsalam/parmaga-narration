@@ -2760,3 +2760,26 @@ button.action-link { font: inherit; cursor: pointer; }
   .page-lesson:not([data-viewer-stage="on"]) .lesson-switch,
   .page-lesson:not([data-viewer-stage="on"]) .lesson-head { background: rgba(253, 251, 242, .95); }
 }
+
+/* ============================================================
+   المنطقة العلوية تنسحب عند النزول وتعود عند الصعود
+   الحركة بالإزاحة وحدها (transform) لا بالارتفاع، فلا يتحرك شيء في تخطيط
+   الصفحة ولا يقفز الموضع: الشريط لاصق ويغطي المحتوى، وإزاحته إلى أعلى
+   تُخرجه من الشاشة تمامًا بلا فجوة. لا يعمل إلا في وضع القراءة، وبعد أن
+   تكون الترويسة قد خرجت من الشاشة، فلا يبقى نصف منطقة.
+   ============================================================ */
+@media screen {
+  .page-lesson:not([data-viewer-stage="on"]) .lesson-switch {
+    transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.3, 1), opacity 0.18s ease-out;
+  }
+
+  .page-lesson[data-top-band="away"]:not([data-viewer-stage="on"]) .lesson-switch {
+    transform: translateY(calc(-100% - 2px));
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-lesson:not([data-viewer-stage="on"]) .lesson-switch { transition: none; }
+}
