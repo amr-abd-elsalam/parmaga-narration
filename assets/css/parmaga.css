@@ -2514,3 +2514,42 @@ button.action-link { font: inherit; cursor: pointer; }
 .lesson-next [hidden],
 .lesson-nav > [hidden],
 .lesson-switch [hidden] { display: none !important; }
+
+/* الدرس داخل لوحة «المزيد»: الاسم، ثم مدخلان — الدروس، وخروج من العرض.
+   وضع العرض هو المكان الذي يحتاج فيه الطالب أن يعرف أين هو ويخرج منه،
+   ولوحة المزيد سطح الوصول الوحيد المتاح في كل الأوضاع. */
+.viewer-lesson-block { display: grid; gap: var(--pg-space-1); }
+
+.viewer-lesson-name {
+  display: flex;
+  align-items: baseline;
+  gap: var(--pg-space-1);
+  margin: var(--pg-space-0);
+  color: var(--pg-navy-900);
+  font-size: 14px;
+}
+
+.viewer-lesson-code { font-weight: 700; white-space: nowrap; }
+
+.viewer-lesson-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viewer-lesson-actions {
+  display: grid;
+  grid-auto-flow: column;
+  gap: var(--pg-space-1);
+}
+
+.viewer-lesson-actions .viewer-btn { margin-block-start: 0; }
+
+/* أيقونتان لمدخلي الدرس، بنفس مكوّن الأيقونة في بقية البلاطات. */
+[data-lesson-picker].viewer-tile{
+  --tile-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3C/svg%3E");
+}
+
+[data-viewer-exit].viewer-tile{
+  --tile-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h5v16h-5'/%3E%3Cpath d='M11 8l-4 4 4 4'/%3E%3Cpath d='M7 12h9'/%3E%3C/svg%3E");
+}

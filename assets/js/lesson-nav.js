@@ -54,6 +54,13 @@
   function openPicker(trigger) {
     var dialog = document.querySelector('[data-lesson-picker-dialog]');
     if (!dialog) { return; }
+    /* لو فُتحت الدروس من داخل «المزيد» تُطوى أولًا بمسار العارض نفسه، فلا
+       تبقى لوحتان مفتوحتان فوق بعضهما ولا حالة لوحة منفصلة عن الواقع. */
+    var motion = document.querySelector('#viewer-panel-motion');
+    if (motion && motion.open) {
+      var closer = motion.querySelector('[data-viewer-close]');
+      if (closer) { closer.click(); }
+    }
     paintStates();
     if (typeof dialog.showModal === 'function') { dialog.showModal(); }
     else { dialog.setAttribute('open', 'open'); }

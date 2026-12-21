@@ -3360,6 +3360,8 @@
   function updateButtons() {
     var interactive = (state.mode === 'interactive');
     var loading = (state.phase === 'INTERACTIVE_LOADING') || !!state.audioStarting;
+    /* «خروج من العرض» يظهر في وضع العرض وحده: خارجه لا معنى له. */
+    if (el.exit) { el.exit.hidden = (state.mode === 'static'); }
     if (el.prev) { el.prev.disabled = state.current <= 1; }
     if (el.next) { el.next.disabled = state.current >= state.pages.length; }
     if (el.jump) { el.jump.value = String(state.current); }
@@ -3438,6 +3440,7 @@
      والموضع المحفوظ واختيار الصفحة في اللوحة. */
   var readingObserver = null;
   var primeTimer = null;
+  var followLock = false;
 
   function pageAtCentre() {
     var mid = window.innerHeight / 2;
@@ -3454,7 +3457,7 @@
   }
 
   function followReading() {
-    if (state.mode !== 'static' || !state.ready) { return; }
+    if (state.mode !== 'static' || !state.ready || followLock) { return; }
     var n = pageAtCentre();
     if (!n || n === state.current) { return; }
     state.current = n;
@@ -3801,6 +3804,12 @@
     applyViewMode();
     updateButtons();
     setStatus(statusLine(message ? t('staticContent') : ''));
+    /* هدم المسرح يُسقط ارتفاع المستند فيقفز التمرير إلى الأعلى؛ تُعاد الصفحة
+       الحالية إلى موضعها، ويُقفل تتبّع القراءة لحظة الانتقال حتى لا يُسجَّل
+       القفز صفحةً قرأها الطالب. */
+    followLock = true;
+    restoreTo(state.current);
+    window.setTimeout(function () { followLock = false; }, 250);
   }
 
   function onToggleMode() {
@@ -4148,6 +4157,7 @@
       el.rates = controls.querySelectorAll('[data-viewer-rate]');
       el.replayLine = controls.querySelector('[data-viewer-replay-line]');
       el.board = controls.querySelector('[data-viewer-board]');
+      el.exit = controls.querySelector('[data-viewer-exit]');
       el.closers = controls.querySelectorAll('[data-viewer-close]');
       el.sheets = controls.querySelectorAll('[data-viewer-panel]');
       el.langBtns = controls.querySelectorAll('[data-viewer-lang]');
@@ -4214,6 +4224,13 @@
       el.jump.addEventListener('change', onJump);
       el.play.addEventListener('click', onPlayPause);
       el.mode.addEventListener('click', onToggleMode);
+      /* خروج صريح من العرض: الفعل موجود أصلًا في onToggleMode، وهذا مدخل
+         مسمّى له داخل وضع العرض بدل زر «عرض الدرس كاملًا» المدفون. */
+      if (el.exit) {
+        el.exit.addEventListener('click', function () {
+          if (state.phase !== 'FULL') { returnToFull(null); }
+        });
+      }
       el.replay.addEventListener('click', onReplay);
       el.skip.addEventListener('click', onSkip);
       for (var rb = 0; rb < el.rates.length; rb += 1) {
