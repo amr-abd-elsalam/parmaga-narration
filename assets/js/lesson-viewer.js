@@ -3047,6 +3047,7 @@
     /* §12: FULL يسمح بحالة لوحة NONE أو PAGES فقط. */
     if (state.openPanel === key) { armPanelTimer(); return; }
     var leaving = state.openPanel;
+    if (leaving === 'nav') { closeJump(); }
     var rescue = (leaving && focusedKey() === leaving) ? buttonFor(leaving) : null;
     var prevEl = leaving === 'nav' ? el.panelNav : (leaving === 'motion' ? el.panelMotion : null);
     if (prevEl && typeof prevEl.close === 'function' && prevEl.open) {
@@ -3362,7 +3363,7 @@
     var loading = (state.phase === 'INTERACTIVE_LOADING') || !!state.audioStarting;
     if (el.prev) { el.prev.disabled = state.current <= 1; }
     if (el.next) { el.next.disabled = state.current >= state.pages.length; }
-    if (el.jump) { el.jump.value = String(state.current); }
+    markJumpCurrent();
     var canAnimate = interactive && state.mounted && !!activePlan && !loading;
     /* ADR-0012 §10: التعطيل عند طرفي القائمة المغلقة بحالة معلنة. */
     if (el.rates && el.rates.length) {
@@ -3819,15 +3820,99 @@
     returnToFull(null);
   }
 
-  function onJump() {
-    if (!el.jump) { return; }
-    var n = parseInt(el.jump.value, 10);
-    if (isNaN(n) || n === state.current) { return; }
+  /* قائمة الصفحات داخل لوحة «الصفحات»: زرّ واحد يعرض الموضع الحالي مثل شريط
+     التشغيل، ويفتح قائمة قابلة للتمرير بدل <select> الأصلي الذي يرسم سهمه
+     بعيدًا عن الرقم. التركيز يبقى على الزر (نمط combobox)، والصفحة المتحركة
+     تُعلن لقارئ الشاشة عبر aria-activedescendant على الزر نفسه. */
+  var jumpIndex = 0;
+
+  function jumpOptions() {
+    return el.jumpList ? el.jumpList.querySelectorAll('.viewer-picker__option') : [];
+  }
+
+  function jumpOpen() {
+    return !!(el.jumpList && !el.jumpList.hidden);
+  }
+
+  function markJumpCurrent() {
+    var total = (state.pages && state.pages.length) ? state.pages.length : 0;
+    if (el.jumpValue) {
+      el.jumpValue.textContent = state.current + ' من ' + total;
+    }
+    var opts = jumpOptions();
+    for (var i = 0; i < opts.length; i += 1) {
+      opts[i].setAttribute('aria-selected',
+        parseInt(opts[i].getAttribute('data-page'), 10) === state.current ? 'true' : 'false');
+    }
+  }
+
+  function setJumpIndex(i, reveal) {
+    var opts = jumpOptions();
+    if (!opts.length) { return; }
+    if (i < 0) { i = 0; }
+    if (i > opts.length - 1) { i = opts.length - 1; }
+    for (var k = 0; k < opts.length; k += 1) {
+      if (k === i) { opts[k].setAttribute('data-active', 'true'); }
+      else { opts[k].removeAttribute('data-active'); }
+    }
+    jumpIndex = i;
+    if (el.jump) { el.jump.setAttribute('aria-activedescendant', opts[i].id); }
+    if (reveal) {
+      var box = el.jumpList.getBoundingClientRect();
+      var row = opts[i].getBoundingClientRect();
+      if (row.top < box.top) { el.jumpList.scrollTop -= (box.top - row.top) + 4; }
+      else if (row.bottom > box.bottom) { el.jumpList.scrollTop += (row.bottom - box.bottom) + 4; }
+    }
+  }
+
+  function openJump() {
+    if (!el.jumpList || jumpOpen()) { return; }
+    markJumpCurrent();
+    el.jumpList.hidden = false;
+    el.jumpList.removeAttribute('data-kbd');
+    if (el.jump) { el.jump.setAttribute('aria-expanded', 'true'); }
+    var opts = jumpOptions();
+    var at = 0;
+    for (var i = 0; i < opts.length; i += 1) {
+      if (parseInt(opts[i].getAttribute('data-page'), 10) === state.current) { at = i; }
+    }
+    setJumpIndex(at, false);
+    /* الصفحة الحالية في وسط القائمة عند الفتح، فلا يبدأ الطالب من الأعلى. */
+    var cur = opts[at];
+    if (cur) {
+      el.jumpList.scrollTop = Math.max(0, cur.offsetTop - (el.jumpList.clientHeight - cur.offsetHeight) / 2);
+    }
+    armPanelTimer();
+  }
+
+  /* الإغلاق لا ينقل التركيز: التركيز لم يغادر الزر أصلًا. */
+  function closeJump() {
+    if (!el.jumpList || !jumpOpen()) { return; }
+    el.jumpList.hidden = true;
+    var opts = jumpOptions();
+    for (var i = 0; i < opts.length; i += 1) { opts[i].removeAttribute('data-active'); }
+    if (el.jump) {
+      el.jump.setAttribute('aria-expanded', 'false');
+      el.jump.removeAttribute('aria-activedescendant');
+    }
+    armPanelTimer();
+  }
+
+  function pickJump(n) {
+    closeJump();
+    onJump(n);
+  }
+
+  function onJump(n) {
+    var num = (typeof n === 'number') ? n : parseInt(n, 10);
+    if (isNaN(num)) { return; }
     if (state.openPanel === 'nav') { setOpenPanel(null); }
-    /* اختيار صفحة يعني تشغيلها: طلب بدء يُستهلك في تحميلها نفسه. */
-    startRequested = true;
-    if (state.phase === 'FULL') { enterInteractive(); return; }
-    goTo(n, false);
+    if (num === state.current) { return; }
+    /* اختيار صفحة يعني تشغيلها: يُنقل الموضع إلى الصفحة المختارة أولًا، ثم
+       يبدأ العرض منها. قبل ذلك كان enterInteractive يحمّل state.current
+       فيُهمَل الرقم المختار في وضع القراءة. */
+    if (state.phase === 'FULL') { goTo(num, false); enterInteractive(); return; }
+    goTo(num, false);
   }
 
   function onSkip() {
@@ -4145,6 +4230,8 @@
       el.prev = controls.querySelector('[data-viewer-prev]');
       el.next = controls.querySelector('[data-viewer-next]');
       el.jump = controls.querySelector('[data-viewer-jump]');
+      el.jumpValue = controls.querySelector('[data-viewer-jump-value]');
+      el.jumpList = controls.querySelector('[data-viewer-jump-list]');
       el.play = controls.querySelector('[data-viewer-play]');
       el.mode = controls.querySelector('[data-viewer-mode]');
       el.replay = controls.querySelector('[data-viewer-replay]');
@@ -4206,21 +4293,67 @@
         state.reduced = !!mq.matches;
       }
 
-      /* خيارات القفز تُبنى من القائمة الساكنة نفسها، فمصدر الحقيقة واحد،
-         ولا يُقرأ manifest وقت التشغيل، ولا يُنشأ 22 زرًا مرئيًا. */
+      /* صفوف القائمة تُبنى من القائمة الساكنة نفسها، فمصدر الحقيقة واحد،
+         ولا يُقرأ manifest وقت التشغيل. */
       var frag = document.createDocumentFragment();
       for (var oi = 0; oi < pages.length; oi += 1) {
-        var opt = document.createElement('option');
-        opt.value = String(pages[oi].index);
+        var row = document.createElement('li');
+        row.className = 'viewer-picker__option';
+        row.id = 'viewer-page-option-' + pages[oi].index;
+        row.setAttribute('role', 'option');
+        row.setAttribute('data-page', String(pages[oi].index));
+        row.setAttribute('aria-selected', 'false');
         /* «5 من 49» بدل «5 / 49»: الشرطة المائلة تُقلب في RTL فتُقرأ «49 / 5». */
-        opt.textContent = pages[oi].index + ' من ' + pages.length;
-        frag.appendChild(opt);
+        row.textContent = pages[oi].index + ' من ' + pages.length;
+        frag.appendChild(row);
       }
-      el.jump.appendChild(frag);
+      el.jumpList.appendChild(frag);
 
       el.prev.addEventListener('click', function () { goTo(state.current - 1, false); });
       el.next.addEventListener('click', function () { goTo(state.current + 1, false); });
-      el.jump.addEventListener('change', onJump);
+      el.jump.addEventListener('click', function () {
+        if (jumpOpen()) { closeJump(); } else { openJump(); }
+      });
+      el.jump.addEventListener('keydown', function (ev) {
+        var k = ev.key;
+        if (!jumpOpen()) {
+          if (k === 'ArrowDown' || k === 'ArrowUp') { ev.preventDefault(); openJump(); }
+          return;
+        }
+        if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'Home' || k === 'End' || k === 'PageDown' || k === 'PageUp') {
+          el.jumpList.setAttribute('data-kbd', 'true');
+        }
+        if (k === 'ArrowDown') { ev.preventDefault(); setJumpIndex(jumpIndex + 1, true); }
+        else if (k === 'ArrowUp') { ev.preventDefault(); setJumpIndex(jumpIndex - 1, true); }
+        else if (k === 'Home') { ev.preventDefault(); setJumpIndex(0, true); }
+        else if (k === 'End') { ev.preventDefault(); setJumpIndex(jumpOptions().length - 1, true); }
+        else if (k === 'PageDown') { ev.preventDefault(); setJumpIndex(jumpIndex + 5, true); }
+        else if (k === 'PageUp') { ev.preventDefault(); setJumpIndex(jumpIndex - 5, true); }
+        else if (k === 'Enter' || k === ' ' || k === 'Spacebar') {
+          ev.preventDefault();
+          var pick = jumpOptions()[jumpIndex];
+          if (pick) { pickJump(parseInt(pick.getAttribute('data-page'), 10)); }
+        } else if (k === 'Escape') {
+          /* Escape يطوي القائمة وحدها، ولا يطوي اللوحة معها. */
+          ev.preventDefault();
+          ev.stopPropagation();
+          closeJump();
+        } else if (k === 'Tab') {
+          closeJump();
+        }
+        armPanelTimer();
+      });
+      el.jumpList.addEventListener('click', function (ev) {
+        var row = (ev.target && ev.target.closest) ? ev.target.closest('.viewer-picker__option') : null;
+        if (!row) { return; }
+        pickJump(parseInt(row.getAttribute('data-page'), 10));
+      });
+      /* نقرة داخل اللوحة وخارج القائمة تطوي القائمة وحدها. */
+      el.panelNav.addEventListener('click', function (ev) {
+        if (!jumpOpen()) { return; }
+        if (ev.target && ev.target.closest && ev.target.closest('.viewer-picker')) { return; }
+        closeJump();
+      });
       el.play.addEventListener('click', onPlayPause);
       el.mode.addEventListener('click', onToggleMode);
       el.replay.addEventListener('click', onReplay);

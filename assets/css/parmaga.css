@@ -2372,6 +2372,74 @@ summary:focus-visible {
 .page-lesson #viewer-panel-nav .viewer-select{ min-block-size: 44px; padding: 8px 10px; font-size: 15px; }
 .page-lesson #viewer-panel-nav .viewer-btn{ inline-size: 100%; min-block-size: 48px; margin-block-start: 12px; text-align: center; }
 
+/* ---------- اختيار الصفحة داخل لوحة «الصفحات» ----------
+   <select> الأصلي يرسم سهمه على أقصى اليسار بعيدًا عن الرقم، ولا يشبه شريط
+   التشغيل. هنا زرّ واحد يعرض «N من 49» بسهم خشبي على يمين الرقم تمامًا كما
+   في شريط التشغيل (نفس 13px/700 ونفس #1B4C7E)، ويفتح قائمة الصفحات داخل
+   اللوحة: صفّ لكل صفحة بارتفاع 44px، والقائمة وحدها هي التي تُمرَّر
+   (overscroll-behavior: contain) فلا شريط تمرير ثانٍ يزاحم اللوحة. */
+.page-lesson #viewer-panel-nav .viewer-picker { position: relative; }
+
+.page-lesson #viewer-panel-nav .viewer-picker__button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 8px 10px;
+  border: 2px solid var(--pg-navy-700, #1b2a4a);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--pg-navy-700, #1b2a4a);
+  font: 600 15px var(--pg-font, Arial, Tahoma, sans-serif);
+  direction: ltr;
+  cursor: pointer;
+}
+.page-lesson #viewer-panel-nav .viewer-picker__button:hover { background: #fffdf6; }
+.page-lesson #viewer-panel-nav .viewer-picker__button:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+.page-lesson #viewer-panel-nav .viewer-picker__value { direction: rtl; unicode-bidi: isolate; }
+.page-lesson #viewer-panel-nav .viewer-picker__chev {
+  flex: none;
+  font: 700 13px/1 var(--pg-font, Arial, Tahoma, sans-serif);
+  color: #1b4c7e;
+}
+
+.page-lesson #viewer-panel-nav .viewer-picker__list {
+  position: relative;
+  margin: 8px 0 0;
+  padding: 4px;
+  list-style: none;
+  max-block-size: min(40vh, 300px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  border: 2px solid var(--pg-wood-700, #7a4e28);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgb(122 78 40 / 16%);
+}
+.page-lesson #viewer-panel-nav .viewer-picker__option {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font: 600 15px var(--pg-font, Arial, Tahoma, sans-serif);
+  color: var(--pg-navy-700, #1b2a4a);
+  cursor: pointer;
+}
+.page-lesson #viewer-panel-nav .viewer-picker__option + .viewer-picker__option { border-block-start: 1px solid rgb(122 78 40 / 14%); }
+.page-lesson #viewer-panel-nav .viewer-picker__option[aria-selected="true"] {
+  background: rgb(122 78 40 / 12%);
+  box-shadow: inset -3px 0 0 var(--pg-wood-700, #7a4e28);
+  font-weight: 700;
+}
+.page-lesson #viewer-panel-nav .viewer-picker__option:hover { background: rgb(27 42 74 / 5%); }
+/* مؤشّر لوحة المفاتيح يظهر عند التنقل بالأسهم فقط، فلا يبدو الصف المحدَّد
+   حلقة تركيز عند الفتح باللمس، ويبقى ظاهرًا لمن يتنقل بلوحة المفاتيح. */
+.page-lesson #viewer-panel-nav .viewer-picker__list[data-kbd="true"] .viewer-picker__option[data-active="true"] { outline: 3px solid #0b57d0; outline-offset: -3px; }
+
 /* الحافة العلوية للشريط تأخذ بكسلًا واحدًا من حشو أعلاه، فيبقى صندوق الشريط
    نفسه تمامًا كما قاسه الناقد: 106px ارتفاعًا، وصف التقدّم والشريط في موضعهما. */
 .page-lesson .lesson-viewer-controls{ padding-block-start: 5px !important; }
