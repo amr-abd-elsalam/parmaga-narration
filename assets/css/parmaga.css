@@ -2377,7 +2377,7 @@ summary:focus-visible {
    الصفحات كطبقة معلّقة فوقها فلا يتحرّك الزر ولا يتغيّر ارتفاع اللوحة.
    الصفحة الحالية مربّع ممتلئ بنفس لون الزر النشط في الشريط، وموضع لوحة
    المفاتيح إطار رقيق حول المربّع لا يُقرأ كتعبئة فلا يظهر «حاليّان» معًا. */
-.page-lesson #viewer-panel-nav .viewer-picker { position: relative; margin-block: 16px 8px; text-align: center; }
+.page-lesson #viewer-panel-nav .viewer-picker { position: static; margin-block: 16px 8px; text-align: center; }
 /* الشبكة طبقة معلّقة فوق اللوحة، فلا تُقصّ عند حدّها. محتوى اللوحة نفسه
    لا يفيض، فإظهار الفائض لا يضيف شريط تمرير ولا يغيّر ارتفاعها. */
 .page-lesson #viewer-panel-nav { padding-block-end: 16px; overflow: visible; }
@@ -2403,17 +2403,17 @@ summary:focus-visible {
 
 .page-lesson #viewer-panel-nav .viewer-picker__list {
   position: absolute;
-  inset-inline: 0;
-  inset-block-end: calc(100% + 8px);
+  inset-inline: 16px;
+  inset-block-start: 0;
+  inset-block-end: 16px;
   z-index: 3;
   display: grid;
   grid-template-columns: repeat(6, 44px);
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
   margin: 0;
-  padding: 10px;
+  padding: 6px;
   list-style: none;
-  max-block-size: 60vh;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
@@ -2424,7 +2424,7 @@ summary:focus-visible {
 }
 .page-lesson #viewer-panel-nav .viewer-picker__list[hidden] { display: none; }
 @media (max-width: 363px) {
-  .page-lesson #viewer-panel-nav .viewer-picker__list { grid-template-columns: repeat(5, 44px); gap: 5px; padding: 8px; }
+  .page-lesson #viewer-panel-nav .viewer-picker__list { grid-template-columns: repeat(5, 44px); gap: 4px; padding: 6px; }
 }
 .page-lesson #viewer-panel-nav .viewer-picker__option {
   display: flex;

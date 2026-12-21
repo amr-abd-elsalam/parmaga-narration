@@ -3868,6 +3868,26 @@
     }
   }
 
+  /* الشبكة طبقة معلّقة داخل اللوحة: تبدأ أسفل صفّ العنوان وتمتد إلى حشو
+     اللوحة السفلي، فتبقى «الصفحات» وزر الإغلاق ظاهرين فوقها دائمًا، ويُمرَّر
+     ما لا يتّسع داخلها. لا تدفع شيئًا ولا تغيّر ارتفاع اللوحة. */
+  function placeJumpList() {
+    if (!el.jumpList) { return; }
+    var sheet = el.jumpList.closest('.viewer-sheet');
+    if (!sheet) { return; }
+    var box = sheet.getBoundingClientRect();
+    var cs = window.getComputedStyle(sheet);
+    var px = function (name) { return parseFloat(cs[name]) || 0; };
+    var top = box.top + px('borderTopWidth') + px('paddingTop');
+    var head = sheet.querySelector('.viewer-sheet-head');
+    if (head) { top = head.getBoundingClientRect().bottom + 6; }
+    el.jumpList.style.insetBlockStart = Math.round(top - box.top) + 'px';
+    el.jumpList.style.insetBlockEnd = Math.round(px('paddingBottom')) + 'px';
+    el.jumpList.style.insetInlineStart = Math.round(px('paddingInlineStart')) + 'px';
+    el.jumpList.style.insetInlineEnd = Math.round(px('paddingInlineEnd')) + 'px';
+    el.jumpList.style.maxBlockSize = 'none';
+  }
+
   function openJump() {
     if (!el.jumpList || jumpOpen()) { return; }
     /* الشبكة مفتوحة: لا مؤقّت خمول يطوي اللوحة تحت يد القارئ. */
@@ -3876,13 +3896,7 @@
     el.jumpList.hidden = false;
     el.jumpList.removeAttribute('data-kbd');
     if (el.jump) { el.jump.setAttribute('aria-expanded', 'true'); }
-    /* الشبكة طبقة فوق اللوحة تفتح إلى أعلى، فسقفها هو المساحة المتاحة فوق
-       الحبّة حتى لا تخرج من الشاشة ولا تدفع شيئًا. */
-    var pill = el.jump ? el.jump.getBoundingClientRect() : null;
-    if (pill) {
-      var avail = Math.max(160, Math.min(pill.top - 12, window.innerHeight * 0.7));
-      el.jumpList.style.maxBlockSize = Math.min(avail, el.jumpList.scrollHeight + 4) + 'px';
-    }
+    placeJumpList();
     var opts = jumpOptions();
     var at = 0;
     for (var i = 0; i < opts.length; i += 1) {
@@ -3908,6 +3922,9 @@
     }
     armPanelTimer();
   }
+
+  /* تغيير المقاس والشبكة مفتوحة: يُعاد حساب الحدّ حتى لا تعود فوق العنوان. */
+  window.addEventListener('resize', function () { if (jumpOpen()) { placeJumpList(); } });
 
   function pickJump(n) {
     closeJump();
@@ -4355,6 +4372,16 @@
           closeJump();
         }
         armPanelTimer();
+      });
+      /* الشبكة طبقة فوق الحبّة، فنقرة داخلها لا تسحب التركيز من الزر: يبقى
+         التركيز وaria-activedescendant على الزر، ويعمل Escape كما هو. */
+      el.jumpList.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+      el.jumpList.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'Escape' || !jumpOpen()) { return; }
+        ev.preventDefault();
+        ev.stopPropagation();
+        closeJump();
+        if (el.jump) { el.jump.focus(); }
       });
       el.jumpList.addEventListener('click', function (ev) {
         var row = (ev.target && ev.target.closest) ? ev.target.closest('.viewer-picker__option') : null;
