@@ -2420,28 +2420,32 @@ summary:focus-visible {
   }
 }
 
-.lesson-switch-step {
-  flex: 0 0 auto;
+.lesson-switch-step,
+.lesson-switch-open {
   min-block-size: var(--pg-touch-target);
-  min-inline-size: var(--pg-touch-target);
   border: var(--pg-border-width-strong, 2px) solid var(--pg-navy-700);
   border-radius: var(--pg-radius-control);
   background: var(--pg-paper-2);
   color: var(--pg-navy-700);
   font: inherit;
-  font-size: 20px;
-  line-height: 1;
   cursor: pointer;
 }
 
-/* ما بين السهمين: اسم الوحدة والدرس، لا زر. لا شيء يفتح من هنا، فالسهمان
-   وحدهما يفعلان، ولوحة الدروس تُفتح من آخر الدرس حيث تُقرأ. */
-.lesson-switch-here {
+.lesson-switch-step {
+  flex: 0 0 auto;
+  min-inline-size: var(--pg-touch-target);
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* ما بين السهمين: اسم الوحدة والدرس، ويُلمس لفتح قائمة الدروس. لا سطر ثانيًا
+   تحته: الاسم نفسه يقول أي درس، والسهمان يقولان ما قبله وما بعده. */
+.lesson-switch-open {
   flex: 1 1 auto;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pg-space-1);
   min-inline-size: 0;
   padding-inline: var(--pg-space-2);
   text-align: center;
@@ -2449,26 +2453,22 @@ summary:focus-visible {
 
 .lesson-switch-code { font-weight: 700; white-space: nowrap; }
 
+.lesson-switch-caret { color: var(--pg-slate-600); font-size: 12px; line-height: 1; }
+
 @media screen and (max-width: 359px) {
   .lesson-switch-code { font-size: 13px; }
 }
 
-.lesson-switch-meta {
-  overflow: hidden;
-  color: var(--pg-slate-600);
-  font-size: 13px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.lesson-switch-caret { margin-inline-start: auto; color: var(--pg-slate-600); }
 
 .lesson-switch-step[disabled] { opacity: 0.4; cursor: default; }
 
-.lesson-switch-step:not([disabled]):active {
+.lesson-switch-step:not([disabled]):active,
+.lesson-switch-open:active {
   background: var(--pg-navy-700);
   color: var(--pg-paper);
 }
+
+.lesson-switch-open:active .lesson-switch-caret { color: var(--pg-paper); }
 
 .page-lesson[data-viewer-stage="on"] .lesson-switch { display: none; }
 
@@ -2567,11 +2567,6 @@ button.action-link { font: inherit; cursor: pointer; }
 .page-lesson .viewer-sheet {
   overflow-y: auto;
   overscroll-behavior: contain;
-}
-
-.lesson-switch-meta {
-  font-size: 11px;
-  line-height: 1.2;
 }
 
 .lesson-picker-empty { color: var(--pg-slate-600); }

@@ -112,7 +112,6 @@
     var index = -1;
     for (var i = 0; i < items.length; i += 1) { if (items[i].id === here) { index = i; } }
     var code = document.querySelector('[data-lesson-here]');
-    var meta = document.querySelector('[data-lesson-meta]');
     var current = index >= 0 ? items[index] : null;
     /* الاسم كما هو مكتوب في القائمة: «الوحدة الأولى ـ الدرس الأول». لا يُركَّب
        من الرمز 1-1، فالرمز للرابط لا للقارئ. */
@@ -121,21 +120,13 @@
         ? (current.label || ('الدرس ' + current.code))
         : 'الدروس';
     }
-    /* الاسم يقول أي درس، فالسطر الثاني لا يعيده: عدد الصفحات وحده، ومع أكثر
-       من درس يبقى «درس N من M» لأنه معلومة لا توجد في الاسم. ومع درس واحد
-       يقول السطر ذلك صراحةً، وهو سبب تعطيل السهمين. */
-    if (meta) {
-      if (!current) { meta.textContent = items.length + ' دروس'; }
-      else {
-        var parts = [];
-        if (items.length > 1) { parts.push('درس ' + (index + 1) + ' من ' + items.length); }
-        if (current.pages) { parts.push(current.pages + ' صفحة'); }
-        if (items.length <= 1) { parts.push('درس واحد متاح'); }
-        meta.textContent = parts.join(' · ');
-      }
+    /* ما بين السهمين يفتح قائمة الدروس، واسمه للقارئ هو ما يفتحه. */
+    var openBtn = document.querySelector('[data-lesson-switch] [data-lesson-picker]');
+    if (openBtn) {
+      openBtn.setAttribute('aria-label', current
+        ? ('الدروس: ' + (current.label || current.code))
+        : 'الدروس');
     }
-    /* السهمان يبقيان في الشريط دائمًا؛ المعطّل منهما يقول إنه لا درس في ذلك
-       الاتجاه، وسطر الحال تحت الاسم يقول السبب. */
     var single = (items.length <= 1);
     var sheetNote = document.querySelector('[data-lesson-single-sheet]');
     if (sheetNote) { sheetNote.hidden = !single; }
