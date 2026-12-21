@@ -1277,6 +1277,11 @@ summary:focus-visible {
 .page-lesson[data-viewer-stage="on"] .lesson-transcript,
 .page-lesson[data-viewer-stage="on"] .lesson-transcripts-row { display: none; }
 
+/* وليس تحته كارت نهاية الدرس ولا تذييل التنقل: في وضع العرض تُعرض الصفحة الحالية
+   وحدها، فما يأتي بعدها في القائمة كان يظهر تحت الصفحة 1 كأن الدرس انتهى. */
+.page-lesson[data-viewer-stage="on"] .lesson-next,
+.page-lesson[data-viewer-stage="on"] .lesson-foot { display: none; }
+
 /* غلاف الصفحة: تمرير أفقي داخله وحده، والتكبير يوسّع الصفحة بداخله.
    touch-action: manipulation يمنع تكبير المتصفح بالنقرة المزدوجة، فيبقى
    الإيماءة للتكبير الذي نتحكم فيه. */
