@@ -1163,8 +1163,8 @@ summary:focus-visible {
   cursor: pointer;
 }
 
-/* مفتاح واحد للدرس كله: صفّ لكل صفحة كان 49 صفًا، والطالب الذي لا يريد النص
-   لا يراه أبدًا. الافتراضي مطفي، والسمة على body هي المصدر الوحيد للحالة. */
+/* مفتاح واحد للدرس كله: صفّ لكل صفحة كان 49 صفًا، والمفتاح يُظهر النصوص كلها
+   أو يطويها كلها ويحفظ الاختيار. */
 .lesson-transcripts-row {
   margin: var(--pg-space-0) var(--pg-space-0) var(--pg-space-6);
 }
@@ -1185,7 +1185,9 @@ summary:focus-visible {
   color: var(--pg-paper);
 }
 
-.page-lesson:not([data-transcripts="on"]) .lesson-transcript {
+/* النص ظاهر افتراضيًا: الصفحة تعرض نصها تحت صورتها بلا ضغط، والمفتاح يطفئه
+   لكل الدرس ولمن لا يريده. السمة تحمل الاختيار صراحة، فحالة «مطفي» وحدها تُخفي. */
+.page-lesson[data-transcripts="off"] .lesson-transcript {
   display: none;
 }
 

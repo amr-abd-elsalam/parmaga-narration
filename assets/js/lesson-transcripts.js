@@ -11,7 +11,10 @@
   if (!toggle || !body) { return; }
 
   function stored() {
-    try { return window.localStorage.getItem(KEY) === '1'; } catch (err) { return false; }
+    try {
+      var v = window.localStorage.getItem(KEY);
+      return v === null ? true : v === '1';
+    } catch (err) { return true; }
   }
 
   function store(on) {
@@ -19,10 +22,10 @@
   }
 
   /* الاسم ثابت والحالة في aria-pressed: زر تبديل يُعلن حالته مرة واحدة،
-     والقاعدة نفسها تتبعه في CSS فتُرسم الحالة المطفأة والمشغولة. */
+     والقاعدة نفسها تتبعه في CSS فتُرسم الحالة المطفأة والمشغولة.
+     النص ظاهر افتراضيًا: السمة تحمل الاختيار صراحة، فيُقرأ الطالب النص بلا ضغط. */
   function paint(on) {
-    if (on) { body.setAttribute('data-transcripts', 'on'); }
-    else { body.removeAttribute('data-transcripts'); }
+    body.setAttribute('data-transcripts', on ? 'on' : 'off');
     toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
 
