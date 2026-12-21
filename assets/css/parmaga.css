@@ -2425,6 +2425,13 @@ summary:focus-visible {
   .page-lesson:not([data-viewer-stage="on"]) .lesson-page {
     scroll-margin-block-start: calc(var(--pg-strip-h) + 4px);
   }
+
+  /* حين يكون الشريط منسحبًا خارج الشاشة، الهامش الذي يتركه لاصقًا يصير فجوة
+     فارغة فوق الصفحة عند الانتقال إليها (زر الصفحة التالية مثلًا): يُقلَّص
+     إلى 12px فتهبط الصفحة قرب الحدّ العلوي بلا فراغ. */
+  .page-lesson[data-top-band="away"]:not([data-viewer-stage="on"]) .lesson-page {
+    scroll-margin-block-start: 12px;
+  }
 }
 
 .lesson-switch-step,
