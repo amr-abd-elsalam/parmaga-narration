@@ -1,0 +1,428 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1080"
+     height="1350"
+     viewBox="0 0 1080 1350"
+     preserveAspectRatio="xMidYMid meet"
+     style="width:100%;height:auto;max-width:1080px;display:block;margin:0 auto;">
+<defs>
+  <linearGradient id="pmDesk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#b07a45"/>
+    <stop offset="1" stop-color="#7d4f28"/>
+  </linearGradient>
+  <pattern id="pmRules" x="0" y="120" width="1080" height="40" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="39.5" x2="1080" y2="39.5" stroke="#cfe0f0" stroke-width="1.4"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="1080" height="1350" fill="url(#pmDesk)"/>
+<path d="M0 420 C 300 380, 700 470, 1080 410" fill="none" stroke="#3a2411" stroke-width="3" opacity=".12"/>
+<path d="M0 980 C 350 940, 720 1030, 1080 960" fill="none" stroke="#3a2411" stroke-width="3" opacity=".12"/>
+<rect x="40" y="38" width="1012" height="1290" fill="#3a2411" opacity=".18"/>
+<rect x="34" y="30" width="1012" height="1290" fill="#fffdf7"/>
+<rect x="67" y="120" width="946" height="1152" fill="url(#pmRules)"/>
+<rect x="67" y="64" width="946" height="1222" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+
+<defs>
+  <linearGradient id="ilSky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#8fc9f2"/>
+    <stop offset="1" stop-color="#dff1f7"/>
+  </linearGradient>
+</defs>
+
+<!-- Illustration zone: sky -->
+<path d="M129 110 H951 Q975 110 975 134 V760 H105 V134 Q105 110 129 110 Z" fill="url(#ilSky)" stroke="#22303f" stroke-width="2.5"/>
+
+<!-- Sun -->
+<g transform="translate(170 172)">
+  <line x1="0" y1="-36" x2="0" y2="-46" stroke="#ffd24a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="0" y1="36" x2="0" y2="46" stroke="#ffd24a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="-36" y1="0" x2="-46" y2="0" stroke="#ffd24a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="36" y1="0" x2="46" y2="0" stroke="#ffd24a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="25" y1="-25" x2="32" y2="-32" stroke="#ffd24a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="-25" y1="-25" x2="-32" y2="-32" stroke="#ffd24a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="25" y1="25" x2="32" y2="32" stroke="#ffd24a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="-25" y1="25" x2="-32" y2="32" stroke="#ffd24a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="0" cy="0" r="26" fill="#ffd24a" stroke="#22303f" stroke-width="2.5"/>
+</g>
+
+<!-- Decorative sky cloud -->
+<path d="M392 182 Q 380 182 382 170 Q 384 158 398 160 Q 404 146 420 150 Q 436 146 440 162 Q 452 164 450 174 Q 448 182 438 182 Z" fill="#ffffff" opacity=".85"/>
+
+<!-- Hill and street -->
+<path d="M105 480 C 330 470, 560 440, 700 400 C 800 370, 900 330, 975 318 V760 H105 Z" fill="#a9dcbe" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="106" y="640" width="868" height="120" fill="#e8dfd1"/>
+<line x1="106" y1="640" x2="974" y2="640" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+
+<!-- Rising development path -->
+<path d="M125 412 C 330 404, 520 336, 640 286 C 760 236, 860 190, 955 170 L 955 192 C 860 212, 760 258, 640 308 C 520 358, 330 426, 125 434 Z" fill="#f0c48c" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M125 423 C 330 415, 520 347, 640 297 C 760 247, 860 201, 955 181" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="14 12" stroke-linecap="round"/>
+
+<!-- Road for self-driving car -->
+<path d="M720 420 C 800 395, 890 365, 975 352 L 975 384 C 890 396, 800 425, 728 450 Z" fill="#7f95ab" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M724 435 C 800 410, 890 381, 975 368" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-dasharray="12 10" stroke-linecap="round"/>
+
+<!-- Glowing connection lines -->
+<path d="M180 540 Q 250 440 392 368" fill="none" stroke="#4fc3e8" stroke-width="3" opacity=".35"/>
+<path d="M180 540 Q 250 440 392 368" fill="none" stroke="#4fc3e8" stroke-width="2.4" stroke-dasharray="2 8" stroke-linecap="round" opacity=".85"/>
+<path d="M440 540 Q 470 420 552 322" fill="none" stroke="#4fc3e8" stroke-width="3" opacity=".35"/>
+<path d="M440 540 Q 470 420 552 322" fill="none" stroke="#4fc3e8" stroke-width="2.4" stroke-dasharray="2 8" stroke-linecap="round" opacity=".85"/>
+<path d="M566 550 Q 620 400 704 266" fill="none" stroke="#4fc3e8" stroke-width="3" opacity=".35"/>
+<path d="M566 550 Q 620 400 704 266" fill="none" stroke="#4fc3e8" stroke-width="2.4" stroke-dasharray="2 8" stroke-linecap="round" opacity=".85"/>
+<path d="M760 492 Q 830 330 892 196" fill="none" stroke="#4fc3e8" stroke-width="3" opacity=".35"/>
+<path d="M760 492 Q 830 330 892 196" fill="none" stroke="#4fc3e8" stroke-width="2.4" stroke-dasharray="2 8" stroke-linecap="round" opacity=".85"/>
+<circle cx="392" cy="368" r="4" fill="#4fc3e8"/>
+<circle cx="552" cy="322" r="4" fill="#4fc3e8"/>
+<circle cx="704" cy="266" r="4" fill="#4fc3e8"/>
+<circle cx="892" cy="196" r="4" fill="#4fc3e8"/>
+
+<!-- Device 1: room-sized vacuum tube computer -->
+<rect x="150" y="262" width="70" height="146" rx="6" fill="#7f95ab" stroke="#22303f" stroke-width="2.5"/>
+<rect x="160" y="276" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="175" y="276" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="190" y="276" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="205" y="276" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="160" y="300" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="175" y="300" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="190" y="300" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="205" y="300" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="160" y="324" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="175" y="324" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="190" y="324" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="205" y="324" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="158" y="352" width="54" height="42" rx="4" fill="#e8dfd1" stroke="#22303f" stroke-width="2"/>
+<circle cx="170" cy="364" r="3" fill="#c0392b"/>
+<circle cx="185" cy="364" r="3" fill="#2e7d32"/>
+<circle cx="200" cy="364" r="3" fill="#c0392b"/>
+<circle cx="170" cy="380" r="3" fill="#2e7d32"/>
+<circle cx="185" cy="380" r="3" fill="#c0392b"/>
+<circle cx="200" cy="380" r="3" fill="#2e7d32"/>
+<rect x="226" y="274" width="70" height="126" rx="6" fill="#7f95ab" stroke="#22303f" stroke-width="2.5"/>
+<circle cx="245" cy="302" r="14" fill="#ffffff" stroke="#22303f" stroke-width="2.5"/>
+<circle cx="245" cy="302" r="4" fill="#22303f"/>
+<circle cx="277" cy="302" r="14" fill="#ffffff" stroke="#22303f" stroke-width="2.5"/>
+<circle cx="277" cy="302" r="4" fill="#22303f"/>
+<rect x="236" y="330" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="251" y="330" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="266" y="330" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="281" y="330" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="236" y="356" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="251" y="356" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="266" y="356" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="281" y="356" width="8" height="16" rx="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+
+<!-- Device 2: desktop personal computer -->
+<rect x="352" y="286" width="82" height="64" rx="8" fill="#e8dfd1" stroke="#22303f" stroke-width="2.5"/>
+<rect x="362" y="294" width="62" height="44" rx="4" fill="#17457f"/>
+<line x1="370" y1="306" x2="404" y2="306" stroke="#4fc3e8" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="370" y1="316" x2="414" y2="316" stroke="#4fc3e8" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="370" y1="326" x2="396" y2="326" stroke="#4fc3e8" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="383" y="350" width="20" height="10" fill="#e8dfd1" stroke="#22303f" stroke-width="2.5"/>
+<rect x="370" y="358" width="46" height="8" rx="3" fill="#e8dfd1" stroke="#22303f" stroke-width="2.5"/>
+<rect x="442" y="292" width="28" height="66" rx="4" fill="#e8dfd1" stroke="#22303f" stroke-width="2.5"/>
+<line x1="448" y1="304" x2="464" y2="304" stroke="#22303f" stroke-width="2" stroke-linecap="round"/>
+<line x1="448" y1="314" x2="464" y2="314" stroke="#22303f" stroke-width="2" stroke-linecap="round"/>
+<circle cx="456" cy="340" r="4" fill="#2e7d32" stroke="#22303f" stroke-width="2"/>
+
+<!-- Device 3: desktop with Internet globe -->
+<rect x="514" y="244" width="80" height="54" rx="5" fill="#22303f"/>
+<rect x="519" y="249" width="70" height="44" rx="3" fill="#dff1f7"/>
+<circle cx="554" cy="271" r="17" fill="#4fc3e8" stroke="#17457f" stroke-width="2"/>
+<ellipse cx="554" cy="271" rx="7" ry="17" fill="none" stroke="#17457f" stroke-width="2"/>
+<line x1="537" y1="271" x2="571" y2="271" stroke="#17457f" stroke-width="2"/>
+<path d="M541 261 Q 554 265 567 261" fill="none" stroke="#17457f" stroke-width="2"/>
+<path d="M541 281 Q 554 277 567 281" fill="none" stroke="#17457f" stroke-width="2"/>
+<rect x="548" y="298" width="12" height="16" fill="#7f95ab" stroke="#22303f" stroke-width="2"/>
+<rect x="532" y="312" width="44" height="7" rx="3" fill="#7f95ab" stroke="#22303f" stroke-width="2.5"/>
+
+<!-- Device 4: smartphone -->
+<rect x="686" y="194" width="40" height="68" rx="8" fill="#22303f"/>
+<rect x="691" y="202" width="30" height="50" rx="3" fill="#4fc3e8"/>
+<rect x="695" y="207" width="9" height="9" rx="2" fill="#ffffff"/>
+<rect x="708" y="207" width="9" height="9" rx="2" fill="#ffd24a"/>
+<rect x="695" y="220" width="9" height="9" rx="2" fill="#a9dcbe"/>
+<rect x="708" y="220" width="9" height="9" rx="2" fill="#ffffff"/>
+<rect x="695" y="233" width="9" height="9" rx="2" fill="#f0c48c"/>
+<rect x="708" y="233" width="9" height="9" rx="2" fill="#8fc9f2"/>
+<circle cx="706" cy="256" r="2.5" fill="#ffffff"/>
+
+<!-- Device 5: cloud linked to laptop and phone -->
+<path d="M836 162 Q 860 150 878 160" fill="none" stroke="#4fc3e8" stroke-width="2.4" stroke-dasharray="3 7" stroke-linecap="round"/>
+<path d="M826 136 Q 890 116 940 144" fill="none" stroke="#4fc3e8" stroke-width="2.4" stroke-dasharray="3 7" stroke-linecap="round"/>
+<path d="M740 172 Q 722 172 724 156 Q 726 140 744 142 Q 748 124 770 126 Q 788 116 804 130 Q 826 126 830 146 Q 846 150 842 164 Q 838 174 822 172 Z" fill="#ffffff" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M760 160 Q 782 146 806 160" fill="none" stroke="#4fc3e8" stroke-width="3" stroke-linecap="round"/>
+<rect x="872" y="158" width="44" height="30" rx="3" fill="#22303f"/>
+<rect x="876" y="162" width="36" height="22" rx="2" fill="#4fc3e8"/>
+<rect x="866" y="188" width="56" height="6" rx="3" fill="#7f95ab" stroke="#22303f" stroke-width="2"/>
+<rect x="936" y="142" width="20" height="32" rx="4" fill="#22303f"/>
+<rect x="939" y="146" width="14" height="24" rx="2" fill="#4fc3e8"/>
+
+<!-- Self-driving car with sensor waves -->
+<path d="M872 346 Q 862 366 872 386" fill="none" stroke="#4fc3e8" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M862 340 Q 848 366 862 392" fill="none" stroke="#4fc3e8" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+<path d="M950 346 Q 960 366 950 386" fill="none" stroke="#4fc3e8" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M958 340 Q 970 366 958 392" fill="none" stroke="#4fc3e8" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+<rect x="880" y="356" width="62" height="22" rx="9" fill="#ffffff" stroke="#22303f" stroke-width="2.5"/>
+<path d="M890 357 Q 895 340 911 340 Q 927 340 932 357 Z" fill="#4fc3e8" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="906" y="332" width="10" height="8" rx="3" fill="#c0392b" stroke="#22303f" stroke-width="2"/>
+<circle cx="937" cy="366" r="3" fill="#ffd24a"/>
+<circle cx="894" cy="379" r="7" fill="#22303f"/>
+<circle cx="928" cy="379" r="7" fill="#22303f"/>
+
+<!-- AR phone with floating arrows -->
+<polygon points="740,292 748,280 756,292 751,292 751,298 745,298 745,292" fill="#ffd24a" stroke="#22303f" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="770,312 782,320 770,328 770,323 764,323 764,317 770,317" fill="#ffd24a" stroke="#22303f" stroke-width="2" stroke-linejoin="round"/>
+<rect x="728" y="300" width="38" height="66" rx="7" fill="#22303f"/>
+<rect x="732" y="306" width="30" height="54" rx="3" fill="#dff1f7"/>
+<rect x="734" y="330" width="6" height="22" fill="#8fc9f2"/>
+<rect x="754" y="326" width="6" height="26" fill="#8fc9f2"/>
+<polygon points="736,360 758,360 750,328 744,328" fill="#7f95ab"/>
+<polygon points="747,311 754,319 750,319 750,325 744,325 744,319 740,319" fill="#ffd24a"/>
+
+<!-- Student with VR headset -->
+<g transform="translate(690 410) scale(.65)">
+  <ellipse cx="0" cy="0" rx="30" ry="5" fill="#22303f" opacity=".18"/>
+  <rect x="-13" y="-62" width="11" height="60" rx="4" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="2" y="-62" width="11" height="60" rx="4" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+  <ellipse cx="-9" cy="-2" rx="9" ry="4" fill="#22303f"/>
+  <ellipse cx="9" cy="-2" rx="9" ry="4" fill="#22303f"/>
+  <rect x="-29" y="-116" width="10" height="48" rx="5" fill="#2e7d32" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="-20" y="-120" width="40" height="62" rx="14" fill="#2e7d32" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="16" y="-114" width="32" height="10" rx="5" fill="#2e7d32" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="-24" cy="-66" r="5" fill="#d59f6f" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="50" cy="-109" r="5" fill="#d59f6f" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="0" cy="-138" r="18" fill="#d59f6f" stroke="#22303f" stroke-width="2.5"/>
+  <path d="M -18 -138 Q -19 -160 0 -159 Q 19 -160 18 -138 Q 12 -150 0 -149 Q -12 -150 -18 -138 Z" fill="#2b211c" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="-19" y="-147" width="38" height="15" rx="6" fill="#22303f"/>
+  <rect x="-15" y="-144" width="30" height="9" rx="4" fill="#4fc3e8"/>
+  <path d="M -5 -126 Q 0 -122 5 -126" fill="none" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+
+<!-- Shop with QR payment -->
+<rect x="278" y="530" width="150" height="110" fill="#ffffff" stroke="#22303f" stroke-width="2.5"/>
+<rect x="290" y="545" width="80" height="40" rx="4" fill="#dff1f7" stroke="#22303f" stroke-width="2"/>
+<rect x="272" y="508" width="27" height="26" fill="#c96a1b"/>
+<rect x="299" y="508" width="27" height="26" fill="#ffffff"/>
+<rect x="326" y="508" width="27" height="26" fill="#c96a1b"/>
+<rect x="353" y="508" width="27" height="26" fill="#ffffff"/>
+<rect x="380" y="508" width="27" height="26" fill="#c96a1b"/>
+<rect x="407" y="508" width="27" height="26" fill="#ffffff"/>
+<rect x="272" y="508" width="162" height="26" rx="3" fill="none" stroke="#22303f" stroke-width="2.5"/>
+<rect x="298" y="590" width="40" height="50" rx="14" fill="#2e7d32" stroke="#22303f" stroke-width="2.5"/>
+<circle cx="318" cy="574" r="16" fill="#d59f6f" stroke="#22303f" stroke-width="2.5"/>
+<path d="M 302 574 Q 301 556 318 556 Q 335 556 334 574 Q 328 564 318 564 Q 308 564 302 574 Z" fill="#2b211c" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="313" cy="576" r="2.2" fill="#22303f"/>
+<circle cx="323" cy="576" r="2.2" fill="#22303f"/>
+<path d="M 314 582 Q 318 585 322 582" fill="none" stroke="#22303f" stroke-width="2" stroke-linecap="round"/>
+<rect x="284" y="600" width="112" height="40" fill="#f0c48c" stroke="#22303f" stroke-width="2.5"/>
+<rect x="280" y="596" width="120" height="8" rx="3" fill="#c96a1b" stroke="#22303f" stroke-width="2.5"/>
+<rect x="346" y="568" width="28" height="28" rx="3" fill="#ffffff" stroke="#22303f" stroke-width="2.5"/>
+<rect x="349" y="571" width="8" height="8" fill="#22303f"/>
+<rect x="363" y="571" width="8" height="8" fill="#22303f"/>
+<rect x="349" y="585" width="8" height="8" fill="#22303f"/>
+<rect x="364" y="586" width="3" height="3" fill="#22303f"/>
+<rect x="368" y="590" width="3" height="3" fill="#22303f"/>
+<rect x="360" y="581" width="3" height="3" fill="#22303f"/>
+<rect x="366" y="581" width="3" height="3" fill="#22303f"/>
+
+<!-- Home with desk and window -->
+<polygon points="630,522 728,478 826,522" fill="#c96a1b" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="640" y="520" width="176" height="185" fill="#ffffff" stroke="#22303f" stroke-width="2.5"/>
+<rect x="746" y="532" width="56" height="44" rx="3" fill="#dff1f7" stroke="#22303f" stroke-width="2.5"/>
+<line x1="774" y1="532" x2="774" y2="576" stroke="#22303f" stroke-width="2.5"/>
+<line x1="746" y1="554" x2="802" y2="554" stroke="#22303f" stroke-width="2.5"/>
+<rect x="664" y="576" width="34" height="50" rx="6" fill="#3a2411"/>
+
+<!-- Door with delivery box -->
+<rect x="828" y="510" width="143" height="14" rx="3" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+<rect x="832" y="524" width="133" height="181" fill="#e8dfd1" stroke="#22303f" stroke-width="2.5"/>
+<rect x="842" y="540" width="22" height="26" rx="2" fill="#dff1f7" stroke="#22303f" stroke-width="2"/>
+<rect x="934" y="540" width="22" height="26" rx="2" fill="#dff1f7" stroke="#22303f" stroke-width="2"/>
+<rect x="872" y="578" width="54" height="127" rx="4" fill="#7d4f28" stroke="#22303f" stroke-width="2.5"/>
+<rect x="880" y="590" width="38" height="40" rx="3" fill="none" stroke="#3a2411" stroke-width="2"/>
+<circle cx="918" cy="645" r="4" fill="#ffd24a" stroke="#22303f" stroke-width="2"/>
+<rect x="864" y="698" width="70" height="7" fill="#7f95ab"/>
+<line x1="840" y1="652" x2="856" y2="652" stroke="#2f7fb5" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="846" y1="658" x2="864" y2="658" stroke="#2f7fb5" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="836" y="666" width="32" height="34" rx="3" fill="#f0c48c" stroke="#22303f" stroke-width="2.5"/>
+<rect x="849" y="666" width="6" height="34" fill="#c96a1b"/>
+
+<!-- Bench for tablet learner -->
+<rect x="514" y="660" width="8" height="44" fill="#3a2411"/>
+<rect x="608" y="660" width="8" height="44" fill="#3a2411"/>
+<rect x="505" y="648" width="120" height="12" rx="4" fill="#7d4f28" stroke="#22303f" stroke-width="2.5"/>
+
+<!-- Person 1: student reading messages -->
+<g transform="translate(170 705)">
+  <ellipse cx="0" cy="0" rx="30" ry="5" fill="#22303f" opacity=".18"/>
+  <rect x="-13" y="-62" width="11" height="60" rx="4" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="2" y="-62" width="11" height="60" rx="4" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+  <ellipse cx="-9" cy="-2" rx="9" ry="4" fill="#22303f"/>
+  <ellipse cx="9" cy="-2" rx="9" ry="4" fill="#22303f"/>
+  <rect x="-29" y="-116" width="10" height="32" rx="5" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="19" y="-116" width="10" height="32" rx="5" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="-20" y="-120" width="40" height="62" rx="14" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="-28" y="-94" width="56" height="10" rx="5" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="-8" y="-110" width="16" height="24" rx="3" fill="#22303f"/>
+  <rect x="-5" y="-107" width="10" height="16" rx="2" fill="#4fc3e8"/>
+  <circle cx="-10" cy="-90" r="5" fill="#e8b98d" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="10" cy="-90" r="5" fill="#e8b98d" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="0" cy="-138" r="18" fill="#e8b98d" stroke="#22303f" stroke-width="2.5"/>
+  <path d="M -18 -138 Q -19 -160 0 -159 Q 19 -160 18 -138 Q 12 -150 0 -149 Q -12 -150 -18 -138 Z" fill="#2b211c" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="-6" cy="-135" r="2.2" fill="#22303f"/>
+  <circle cx="6" cy="-135" r="2.2" fill="#22303f"/>
+  <path d="M -5 -128 Q 0 -124 5 -128" fill="none" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<rect x="202" y="548" width="58" height="26" rx="10" fill="#ffffff" stroke="#22303f" stroke-width="2.5"/>
+<polygon points="207,572 198,584 216,574" fill="#ffffff" stroke="#22303f" stroke-width="2" stroke-linejoin="round"/>
+<line x1="212" y1="558" x2="248" y2="558" stroke="#7f95ab" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="212" y1="566" x2="236" y2="566" stroke="#7f95ab" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="210" y="584" width="50" height="22" rx="9" fill="#4fc3e8" stroke="#22303f" stroke-width="2.5"/>
+<line x1="220" y1="595" x2="248" y2="595" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+
+<!-- Person 2: student paying by QR -->
+<g transform="translate(438 705)">
+  <ellipse cx="0" cy="0" rx="30" ry="5" fill="#22303f" opacity=".18"/>
+  <ellipse cx="-9" cy="-3" rx="9" ry="4" fill="#22303f"/>
+  <ellipse cx="9" cy="-3" rx="9" ry="4" fill="#22303f"/>
+  <rect x="16" y="-116" width="10" height="50" rx="5" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+  <path d="M -20 -116 Q -20 -122 -12 -122 L 12 -122 Q 20 -122 20 -116 L 26 -8 Q 0 -2 -26 -8 Z" fill="#17457f" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="-50" y="-114" width="36" height="10" rx="5" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="21" cy="-64" r="5" fill="#e8b98d" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="-62" y="-124" width="12" height="22" rx="3" fill="#22303f"/>
+  <rect x="-60" y="-121" width="8" height="15" rx="1.5" fill="#4fc3e8"/>
+  <circle cx="-52" cy="-109" r="5" fill="#e8b98d" stroke="#22303f" stroke-width="2.5"/>
+  <path d="M -21 -130 Q -22 -162 0 -162 Q 22 -162 21 -130 L 24 -112 Q 0 -104 -24 -112 Z" fill="#ffffff" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="0" cy="-138" r="13" fill="#e8b98d" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="-5" cy="-139" r="2" fill="#22303f"/>
+  <circle cx="5" cy="-139" r="2" fill="#22303f"/>
+  <path d="M -4 -132 Q 0 -129 4 -132" fill="none" stroke="#22303f" stroke-width="2" stroke-linecap="round"/>
+</g>
+
+<!-- Person 3: student in online lesson on tablet -->
+<rect x="550" y="656" width="11" height="46" rx="4" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+<rect x="569" y="656" width="11" height="46" rx="4" fill="#17457f" stroke="#22303f" stroke-width="2.5"/>
+<ellipse cx="554" cy="702" rx="9" ry="4" fill="#22303f"/>
+<ellipse cx="576" cy="702" rx="9" ry="4" fill="#22303f"/>
+<rect x="535" y="592" width="10" height="34" rx="5" fill="#c96a1b" stroke="#22303f" stroke-width="2.5"/>
+<rect x="585" y="592" width="10" height="34" rx="5" fill="#c96a1b" stroke="#22303f" stroke-width="2.5"/>
+<rect x="545" y="588" width="40" height="64" rx="14" fill="#c96a1b" stroke="#22303f" stroke-width="2.5"/>
+<rect x="538" y="604" width="54" height="38" rx="5" fill="#22303f"/>
+<rect x="542" y="608" width="46" height="30" rx="2" fill="#4fc3e8"/>
+<circle cx="555" cy="617" r="4" fill="#ffffff"/>
+<rect x="550" y="622" width="10" height="12" rx="3" fill="#ffffff"/>
+<rect x="566" y="613" width="18" height="12" rx="1" fill="#ffffff"/>
+<circle cx="538" cy="626" r="5" fill="#b57e50" stroke="#22303f" stroke-width="2.5"/>
+<circle cx="592" cy="626" r="5" fill="#b57e50" stroke="#22303f" stroke-width="2.5"/>
+<circle cx="565" cy="570" r="18" fill="#b57e50" stroke="#22303f" stroke-width="2.5"/>
+<path d="M 547 570 Q 546 548 565 549 Q 584 548 583 570 Q 577 558 565 559 Q 553 558 547 570 Z" fill="#2b211c" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="559" cy="573" r="2.2" fill="#22303f"/>
+<circle cx="571" cy="573" r="2.2" fill="#22303f"/>
+<path d="M 560 580 Q 565 584 570 580" fill="none" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+
+<!-- Person 4: working on a laptop at home -->
+<g transform="translate(681 620)">
+  <rect x="-18" y="-40" width="36" height="42" rx="12" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="10" y="-26" width="30" height="9" rx="4" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="42" cy="-22" r="5" fill="#d59f6f" stroke="#22303f" stroke-width="2.5"/>
+  <path d="M -19 -50 Q -20 -80 0 -80 Q 20 -80 19 -50 L 22 -32 Q 0 -26 -22 -32 Z" fill="#17457f" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="0" cy="-56" r="12" fill="#d59f6f" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="-4" cy="-57" r="2" fill="#22303f"/>
+  <circle cx="4" cy="-57" r="2" fill="#22303f"/>
+  <path d="M -4 -51 Q 0 -48 4 -51" fill="none" stroke="#22303f" stroke-width="2" stroke-linecap="round"/>
+</g>
+<rect x="724" y="584" width="46" height="30" rx="3" fill="#22303f"/>
+<rect x="728" y="588" width="38" height="22" rx="2" fill="#4fc3e8"/>
+<rect x="716" y="612" width="60" height="5" rx="2" fill="#7f95ab" stroke="#22303f" stroke-width="2"/>
+<rect x="668" y="628" width="8" height="76" fill="#7d4f28"/>
+<rect x="784" y="628" width="8" height="76" fill="#7d4f28"/>
+<rect x="660" y="618" width="140" height="10" rx="3" fill="#7d4f28" stroke="#22303f" stroke-width="2.5"/>
+
+<!-- Icon row below the panel -->
+<g transform="translate(300 1230)">
+  <line x1="-10" y1="-18" x2="-10" y2="-27" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="0" y1="-18" x2="0" y2="-27" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="10" y1="-18" x2="10" y2="-27" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-10" y1="18" x2="-10" y2="27" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="0" y1="18" x2="0" y2="27" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="10" y1="18" x2="10" y2="27" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-18" y1="-10" x2="-27" y2="-10" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-18" y1="0" x2="-27" y2="0" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-18" y1="10" x2="-27" y2="10" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="18" y1="-10" x2="27" y2="-10" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="18" y1="0" x2="27" y2="0" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="18" y1="10" x2="27" y2="10" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="-18" y="-18" width="36" height="36" rx="5" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="-9" y="-9" width="18" height="18" rx="3" fill="#8fc9f2" stroke="#22303f" stroke-width="2.5"/>
+</g>
+<g transform="translate(460 1230)">
+  <line x1="0" y1="-16" x2="-18" y2="14" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="0" y1="-16" x2="18" y2="14" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="-18" y1="14" x2="18" y2="14" stroke="#22303f" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="0" cy="-16" r="9" fill="#4fc3e8" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="-18" cy="14" r="9" fill="#ffd24a" stroke="#22303f" stroke-width="2.5"/>
+  <circle cx="18" cy="14" r="9" fill="#a9dcbe" stroke="#22303f" stroke-width="2.5"/>
+</g>
+<g transform="translate(620 1230)">
+  <path d="M -24 24 Q -24 2 -11 2 Q 2 2 2 24 Z" fill="#2f7fb5" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="-11" cy="-10" r="8" fill="#e8b98d" stroke="#22303f" stroke-width="2.5"/>
+  <path d="M -1 24 Q -1 -2 12 -2 Q 25 -2 25 24 Z" fill="#2e7d32" stroke="#22303f" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="12" cy="-14" r="8" fill="#d59f6f" stroke="#22303f" stroke-width="2.5"/>
+</g>
+<g transform="translate(780 1230)">
+  <rect x="-12" y="-24" width="32" height="42" rx="4" fill="#ffffff" stroke="#22303f" stroke-width="2.5"/>
+  <rect x="-20" y="-16" width="32" height="42" rx="4" fill="#f0c48c" stroke="#22303f" stroke-width="2.5"/>
+  <line x1="-14" y1="-6" x2="6" y2="-6" stroke="#c96a1b" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="-14" y1="3" x2="6" y2="3" stroke="#c96a1b" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="-14" y1="12" x2="0" y2="12" stroke="#c96a1b" stroke-width="2.4" stroke-linecap="round"/>
+</g>
+
+<!-- Title panel -->
+<rect x="111" y="726" width="870" height="400" rx="28" fill="#22303f" opacity=".18"/>
+<rect x="105" y="720" width="870" height="400" rx="28" fill="#17457f"/>
+
+<text x="935"
+      y="785"
+      direction="rtl"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Tahoma, Arial, Segoe UI, sans-serif"
+      font-size="36"
+      font-weight="bold"
+      fill="#ffd24a">الدرس الثاني</text>
+
+<text x="935"
+      y="850"
+      direction="rtl"
+      unicode-bidi="plaintext"
+      text-anchor="start"
+      font-family="Tahoma, Arial, Segoe UI, sans-serif"
+      font-size="48"
+      font-weight="bold"
+      fill="#ffffff">
+  <tspan x="935" dy="0">تطور تكنولوجيا المعلومات</tspan>
+  <tspan x="935" dy="60">والتحول الاجتماعي</tspan>
+</text>
+
+<text x="935"
+      y="965"
+      direction="ltr"
+      unicode-bidi="plaintext"
+      text-anchor="end"
+      font-family="Segoe Print, Comic Sans MS, Arial, sans-serif"
+      font-size="28"
+      font-weight="bold"
+      fill="#ffd24a">Lesson 2</text>
+
+<text x="935"
+      y="1008"
+      direction="ltr"
+      unicode-bidi="plaintext"
+      text-anchor="end"
+      font-family="Segoe Print, Comic Sans MS, Arial, sans-serif"
+      font-size="34"
+      font-weight="normal"
+      fill="#ffffff">
+  <tspan x="935" dy="0">Development of Information</tspan>
+  <tspan x="935" dy="40">Technology and</tspan>
+  <tspan x="935" dy="40">Social Transformation</tspan>
+</text>
+</svg>
