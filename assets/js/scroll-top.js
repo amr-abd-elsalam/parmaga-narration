@@ -14,6 +14,16 @@
   var progress = btn.querySelector('.pg-top__progress');
   var waiting = false;
 
+  /* الموضع يُقاس على شريط التشغيل نفسه لا على رقم ثابت: ارتفاعه يختلف بين
+     المقاسات، والزر يقف 12px فوق شريط التقدّم دائمًا. */
+  function place() {
+    var chrome = document.querySelector('.viewer-progress') || document.querySelector('.viewer-bar');
+    if (!chrome) { return; }
+    var top = chrome.getBoundingClientRect().top;
+    var offset = Math.max(0, Math.round(window.innerHeight - top + 12));
+    btn.style.insetBlockEnd = offset + 'px';
+  }
+
   function paint() {
     waiting = false;
     var y = window.scrollY || window.pageYOffset || 0;
@@ -45,5 +55,8 @@
   });
 
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', place);
+  window.addEventListener('orientationchange', place);
+  place();
   paint();
 }());

@@ -2601,7 +2601,7 @@ button.action-link { font: inherit; cursor: pointer; }
    مرئي في ترتيب التركيز. ويختفي في وضع العرض والطباعة، حيث لا تمرير. */
 .page-lesson .pg-top {
   position: fixed;
-  inset-block-end: calc(var(--viewer-bar-h, 132px) + 12px + env(safe-area-inset-bottom, 0px));
+  inset-block-end: calc(var(--viewer-bar-h, 132px) + 6px + env(safe-area-inset-bottom, 0px));
   inset-inline-start: 16px;
   z-index: 25;
   inline-size: 52px;
@@ -2643,7 +2643,7 @@ button.action-link { font: inherit; cursor: pointer; }
 
 .page-lesson .pg-top__progress {
   fill: none;
-  stroke: var(--pg-top-accent, #16a34a);
+  stroke: var(--pg-top-accent, var(--pg-wood-700));
   stroke-width: 3;
   stroke-linecap: round;
   transition: stroke-dashoffset 0.15s ease-out;
@@ -2656,13 +2656,13 @@ button.action-link { font: inherit; cursor: pointer; }
   align-items: center;
   justify-content: center;
   color: var(--pg-top-icon, #4b5563);
-  text-shadow: 0 0 8px rgb(22 163 74 / 35%);
+  text-shadow: 0 0 8px rgb(122 78 40 / 35%);
   transition: text-shadow 0.3s, color 0.3s;
 }
 
 .page-lesson .pg-top:hover .pg-top__icon {
-  color: var(--pg-top-accent, #16a34a);
-  text-shadow: 0 0 14px rgb(22 163 74 / 55%);
+  color: var(--pg-top-accent, var(--pg-wood-700));
+  text-shadow: 0 0 14px rgb(122 78 40 / 55%);
 }
 
 .page-lesson .pg-top:focus-visible {
