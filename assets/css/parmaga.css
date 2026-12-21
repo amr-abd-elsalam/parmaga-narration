@@ -2378,6 +2378,17 @@ summary:focus-visible {
    الصفحة الحالية مربّع ممتلئ بنفس لون الزر النشط في الشريط، وموضع لوحة
    المفاتيح إطار رقيق حول المربّع لا يُقرأ كتعبئة فلا يظهر «حاليّان» معًا. */
 .page-lesson #viewer-panel-nav .viewer-picker { position: static; margin-block: 16px 8px; text-align: center; }
+/* الشبكة مفتوحة: تنمو اللوحة إلى أعلى (بسقف لا يتجاوز الشاشة) وتُدفع الحبّة
+   وزر التشغيل إلى أسفلها، فيبقى موضع الحبّة كما هو بالبكسل وتتّسع الشبكة بين
+   صفّ العنوان والحبّة. */
+.page-lesson #viewer-panel-nav.is-jump-open {
+  display: flex;
+  flex-direction: column;
+  block-size: min(78vh, 520px);
+}
+/* الهامش السفلي للحبّة يُصفَّر في العمود المرن: الهوامش لا تنطبق هناك كما في
+   التدفّق العادي، فتصغيرها هنا هو ما يُبقي الحبّة في موضعها بالبكسل. */
+.page-lesson #viewer-panel-nav.is-jump-open .viewer-picker { margin-block-start: auto; margin-block-end: 0; }
 /* الشبكة طبقة معلّقة فوق اللوحة، فلا تُقصّ عند حدّها. محتوى اللوحة نفسه
    لا يفيض، فإظهار الفائض لا يضيف شريط تمرير ولا يغيّر ارتفاعها. */
 .page-lesson #viewer-panel-nav { padding-block-end: 16px; overflow: visible; }

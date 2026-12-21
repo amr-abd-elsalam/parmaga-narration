@@ -3881,11 +3881,25 @@
     var top = box.top + px('borderTopWidth') + px('paddingTop');
     var head = sheet.querySelector('.viewer-sheet-head');
     if (head) { top = head.getBoundingClientRect().bottom + 6; }
+    /* أسفل الشبكة هو أعلى الحبّة: الحبّة وزر التشغيل يبقيان ظاهرين تحتها. */
+    var bottom = box.bottom - px('paddingBottom');
+    if (el.jump) {
+      var pill = el.jump.getBoundingClientRect();
+      if (pill.height) { bottom = pill.top - 8; }
+    }
     el.jumpList.style.insetBlockStart = Math.round(top - box.top) + 'px';
-    el.jumpList.style.insetBlockEnd = Math.round(px('paddingBottom')) + 'px';
+    el.jumpList.style.insetBlockEnd = Math.round(box.bottom - bottom) + 'px';
     el.jumpList.style.insetInlineStart = Math.round(px('paddingInlineStart')) + 'px';
     el.jumpList.style.insetInlineEnd = Math.round(px('paddingInlineEnd')) + 'px';
     el.jumpList.style.maxBlockSize = 'none';
+  }
+
+  /* اللوحة تنمو إلى أعلى والشبكة مفتوحة، والحبّة وزر التشغيل مثبّتان أسفلها،
+     فيبقى موضع الحبّة كما هو بالبكسل. */
+  function growJumpSheet(on) {
+    if (!el.jumpList) { return; }
+    var sheet = el.jumpList.closest('.viewer-sheet');
+    if (sheet) { sheet.classList.toggle('is-jump-open', !!on); }
   }
 
   function openJump() {
@@ -3896,6 +3910,7 @@
     el.jumpList.hidden = false;
     el.jumpList.removeAttribute('data-kbd');
     if (el.jump) { el.jump.setAttribute('aria-expanded', 'true'); }
+    growJumpSheet(true);
     placeJumpList();
     var opts = jumpOptions();
     var at = 0;
@@ -3914,6 +3929,7 @@
   function closeJump() {
     if (!el.jumpList || !jumpOpen()) { return; }
     el.jumpList.hidden = true;
+    growJumpSheet(false);
     var opts = jumpOptions();
     for (var i = 0; i < opts.length; i += 1) { opts[i].removeAttribute('data-active'); }
     if (el.jump) {
