@@ -1808,6 +1808,8 @@ summary:focus-visible {
      الترانسكربت وترويسة الدرس وتذييله مستبعدة في الطباعة وحدها. */
   .page-lesson .lesson-head,
   .page-lesson .lesson-foot,
+  .page-lesson .lesson-switch,
+  .page-lesson .lesson-next,
   .page-lesson .lesson-transcript {
     display: none;
   }
