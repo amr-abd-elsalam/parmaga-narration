@@ -2378,7 +2378,9 @@ summary:focus-visible {
    الصفحة الحالية مربّع ممتلئ بنفس لون الزر النشط في الشريط، وموضع لوحة
    المفاتيح إطار رقيق حول المربّع لا يُقرأ كتعبئة فلا يظهر «حاليّان» معًا. */
 .page-lesson #viewer-panel-nav .viewer-picker { position: relative; margin-block: 16px 8px; text-align: center; }
-.page-lesson #viewer-panel-nav { padding-block-end: 16px; }
+/* الشبكة طبقة معلّقة فوق اللوحة، فلا تُقصّ عند حدّها. محتوى اللوحة نفسه
+   لا يفيض، فإظهار الفائض لا يضيف شريط تمرير ولا يغيّر ارتفاعها. */
+.page-lesson #viewer-panel-nav { padding-block-end: 16px; overflow: visible; }
 
 .page-lesson #viewer-panel-nav .viewer-picker__button {
   display: inline-flex;
