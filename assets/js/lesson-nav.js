@@ -1,4 +1,5 @@
-/* التنقل بين الدروس: الشريط أعلى الدرس، ولوحة «الدروس»، وبطاقة ما بعد آخر صفحة.
+/* التنقل بين الدروس: سهمان في الشريط أعلى الدرس، ولوحة «الدروس»، وبطاقة ما بعد
+   آخر صفحة.
    الروابط كلها روابط HTML أصلية تعمل وحدها بلا هذا الملف؛ الملف يضيف فتح
    اللوحة، وتعطيل الطرفين حين لا يوجد درس قبله أو بعده، وحفظ موضع القراءة
    لكل درس على حدة حتى يرجع الطالب إلى الصفحة التي وصل إليها. */
@@ -34,6 +35,7 @@
         node: node,
         id: node.getAttribute('data-lesson-id') || '',
         code: node.getAttribute('data-lesson-code') || '',
+        label: node.getAttribute('data-lesson-label') || '',
         title: node.getAttribute('data-lesson-title') || '',
         pages: parseInt(node.getAttribute('data-lesson-pagecount'), 10) || 0,
         href: link ? link.getAttribute('href') : ''
@@ -112,33 +114,31 @@
     var code = document.querySelector('[data-lesson-here]');
     var meta = document.querySelector('[data-lesson-meta]');
     var current = index >= 0 ? items[index] : null;
-    if (code) { code.textContent = current ? ('الدرس ' + current.code) : 'الدروس'; }
-    /* الصيغة واحدة دائمًا: «درس N من M · X صفحة»، حتى مع درس واحد، فيفرّق
-       الطالب بين واحد من واحد وواحد من أربعين. */
+    /* الاسم كما هو مكتوب في القائمة: «الوحدة الأولى ـ الدرس الأول». لا يُركَّب
+       من الرمز 1-1، فالرمز للرابط لا للقارئ. */
+    if (code) {
+      code.textContent = current
+        ? (current.label || ('الدرس ' + current.code))
+        : 'الدروس';
+    }
+    /* الاسم يقول أي درس، فالسطر الثاني لا يعيده: عدد الصفحات وحده، ومع أكثر
+       من درس يبقى «درس N من M» لأنه معلومة لا توجد في الاسم. ومع درس واحد
+       يقول السطر ذلك صراحةً، وهو سبب تعطيل السهمين. */
     if (meta) {
       if (!current) { meta.textContent = items.length + ' دروس'; }
       else {
-        var of = 'درس ' + (index + 1) + ' من ' + items.length;
-        meta.textContent = current.pages ? (of + ' · ' + current.pages + ' صفحة') : of;
+        var parts = [];
+        if (items.length > 1) { parts.push('درس ' + (index + 1) + ' من ' + items.length); }
+        if (current.pages) { parts.push(current.pages + ' صفحة'); }
+        if (items.length <= 1) { parts.push('درس واحد متاح'); }
+        meta.textContent = parts.join(' · ');
       }
     }
-    var openBtn = document.querySelector('[data-lesson-switch] [data-lesson-picker]');
-    if (openBtn) {
-      openBtn.setAttribute('aria-label', current
-        ? ('الدروس: الدرس ' + current.code + ' — ' + current.title)
-        : 'الدروس');
-    }
-    /* درس واحد: لا سهمان لا يفعلان شيئًا، بل سطر يقول الحال، ونفس السطر في
-       اللوحة. */
+    /* السهمان يبقيان في الشريط دائمًا؛ المعطّل منهما يقول إنه لا درس في ذلك
+       الاتجاه، وسطر الحال تحت الاسم يقول السبب. */
     var single = (items.length <= 1);
-    var note = document.querySelector('[data-lesson-single-note]');
-    if (note) { note.hidden = !single; }
     var sheetNote = document.querySelector('[data-lesson-single-sheet]');
     if (sheetNote) { sheetNote.hidden = !single; }
-    var prevBtn = document.querySelector('[data-lesson-prev]');
-    var nextBtn = document.querySelector('[data-lesson-next]');
-    if (prevBtn) { prevBtn.hidden = single; }
-    if (nextBtn) { nextBtn.hidden = single; }
     var prev = index > 0 ? items[index - 1] : null;
     var next = (index >= 0 && index < items.length - 1) ? items[index + 1] : null;
     setStep('[data-lesson-prev]', prev);

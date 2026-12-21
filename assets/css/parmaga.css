@@ -2419,35 +2419,38 @@ summary:focus-visible {
   }
 }
 
-.lesson-switch-step,
-.lesson-switch-open {
+.lesson-switch-step {
+  flex: 0 0 auto;
   min-block-size: var(--pg-touch-target);
+  min-inline-size: var(--pg-touch-target);
   border: var(--pg-border-width-strong, 2px) solid var(--pg-navy-700);
   border-radius: var(--pg-radius-control);
   background: var(--pg-paper-2);
   color: var(--pg-navy-700);
   font: inherit;
+  font-size: 20px;
+  line-height: 1;
   cursor: pointer;
 }
 
-.lesson-switch-step {
-  flex: 0 0 auto;
-  min-inline-size: var(--pg-touch-target);
-  font-size: 20px;
-  line-height: 1;
-}
-
-.lesson-switch-open {
+/* ما بين السهمين: اسم الوحدة والدرس، لا زر. لا شيء يفتح من هنا، فالسهمان
+   وحدهما يفعلان، ولوحة الدروس تُفتح من آخر الدرس حيث تُقرأ. */
+.lesson-switch-here {
   flex: 1 1 auto;
-  display: flex;
-  align-items: center;
-  gap: var(--pg-space-1);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1px;
   min-inline-size: 0;
-  padding-inline: var(--pg-space-3);
-  text-align: start;
+  padding-inline: var(--pg-space-2);
+  text-align: center;
 }
 
 .lesson-switch-code { font-weight: 700; white-space: nowrap; }
+
+@media screen and (max-width: 359px) {
+  .lesson-switch-code { font-size: 13px; }
+}
 
 .lesson-switch-meta {
   overflow: hidden;
@@ -2461,8 +2464,7 @@ summary:focus-visible {
 
 .lesson-switch-step[disabled] { opacity: 0.4; cursor: default; }
 
-.lesson-switch-step:not([disabled]):active,
-.lesson-switch-open:active {
+.lesson-switch-step:not([disabled]):active {
   background: var(--pg-navy-700);
   color: var(--pg-paper);
 }
@@ -2566,47 +2568,10 @@ button.action-link { font: inherit; cursor: pointer; }
   overscroll-behavior: contain;
 }
 
-/* الشريط: سطران داخل زر واحد — ماذا يفتح، ثم موضع الدرس. والقشدة وحدها لم
-   تكن تلميحًا كافيًا، فصار الاسم مكتوبًا. */
-.lesson-switch-open {
-  display: grid;
-  align-content: center;
-  gap: 1px;
-}
-
-.lesson-switch-line {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-  min-inline-size: 0;
-}
-
-.lesson-switch-sep { color: var(--pg-slate-600); }
-
-.lesson-switch-open-label {
-  color: var(--pg-navy-700);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 .lesson-switch-meta {
   font-size: 11px;
   line-height: 1.2;
 }
-
-/* درس واحد: لا سهمين معطّلين بلا سبب، بل سطر يقول الحال. */
-.lesson-switch-note {
-  display: flex;
-  align-items: center;
-  margin: var(--pg-space-0);
-  padding-inline: var(--pg-space-1);
-  color: var(--pg-slate-600);
-  font-size: 11px;
-  line-height: 1.2;
-  text-align: center;
-}
-
-.lesson-switch-note[hidden] { display: none !important; }
 
 .lesson-picker-empty { color: var(--pg-slate-600); }
 .lesson-picker-empty[hidden] { display: none !important; }
