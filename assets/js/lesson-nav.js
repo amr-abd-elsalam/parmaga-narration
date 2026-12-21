@@ -160,6 +160,15 @@
     if (target && target !== '#') { window.location.href = target; }
   }
 
+  /* عدّاد الصفحات في سطر التعريف تحت العنوان يتبع العدد الحقيقي لصفحات
+     الدرس، فلا يكذب السطر إذا صار الدرس أقل أو أكثر من 49 صفحة. */
+  function paintPageTotal() {
+    var total = document.querySelector('[data-page-total]');
+    if (!total) { return; }
+    var pages = document.querySelectorAll('[data-lesson-pages] .lesson-page');
+    if (pages.length) { total.textContent = String(pages.length); }
+  }
+
   function wire() {
     var pickers = document.querySelectorAll('[data-lesson-picker]');
     for (var i = 0; i < pickers.length; i += 1) {
@@ -193,6 +202,7 @@
     if (prev) { prev.addEventListener('click', function () { go('[data-lesson-prev]'); }); }
     if (next) { next.addEventListener('click', function () { go('[data-lesson-next]'); }); }
 
+    paintPageTotal();
     paintSwitch();
     paintStates();
 
