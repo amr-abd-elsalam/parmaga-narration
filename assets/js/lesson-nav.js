@@ -1,5 +1,5 @@
-/* التنقل بين الدروس: سهمان في الشريط أعلى الدرس، ولوحة «الدروس»، وبطاقة ما بعد
-   آخر صفحة.
+/* التنقل بين الدروس: سهمان في الشريط أعلى الدرس، واسم الدرس بينهما يُلمس
+   فيفتح لوحة «الدروس». لا تنقّل آخر في أسفل الصفحة.
    الروابط كلها روابط HTML أصلية تعمل وحدها بلا هذا الملف؛ الملف يضيف فتح
    اللوحة، وتعطيل الطرفين حين لا يوجد درس قبله أو بعده، وحفظ موضع القراءة
    لكل درس على حدة حتى يرجع الطالب إلى الصفحة التي وصل إليها. */
@@ -134,31 +134,17 @@
     var next = (index >= 0 && index < items.length - 1) ? items[index + 1] : null;
     setStep('[data-lesson-prev]', prev);
     setStep('[data-lesson-next]', next);
-    setStep('[data-lesson-prev-link]', prev, true);
-    setStep('[data-lesson-next-link]', next, true);
-    var note = document.querySelector('[data-lesson-next-note]');
-    if (note) {
-      if (next) { note.hidden = true; }
-      else { note.hidden = false; note.textContent = 'لا توجد دروس أخرى متاحة الآن.'; }
-    }
-    var label = document.querySelector('[data-lesson-next-label]');
-    if (label && next) { label.textContent = 'الدرس التالي: ' + next.code + ' — ' + next.title; }
   }
 
-  /* خطوة واحدة في الشريط (زر) أو في التذييل (رابط): تُعطَّل حين لا يوجد درس. */
-  function setStep(selector, target, isLink) {
+  /* خطوة واحدة في الشريط: تُعطَّل حين لا يوجد درس في ذلك الاتجاه. */
+  function setStep(selector, target) {
     var nodes = document.querySelectorAll(selector);
     for (var i = 0; i < nodes.length; i += 1) {
       var node = nodes[i];
       if (target && target.href) {
         node.removeAttribute('disabled');
         node.removeAttribute('aria-disabled');
-        node.setAttribute('href', target.href);
-        if (!isLink) { node.setAttribute('data-lesson-target', target.href); }
-        if (isLink) { node.hidden = false; }
-      } else if (isLink) {
-        node.hidden = true;
-        node.removeAttribute('href');
+        node.setAttribute('data-lesson-target', target.href);
       } else {
         node.setAttribute('disabled', 'disabled');
         node.setAttribute('aria-disabled', 'true');
@@ -206,37 +192,6 @@
     var next = document.querySelector('[data-lesson-next]');
     if (prev) { prev.addEventListener('click', function () { go('[data-lesson-prev]'); }); }
     if (next) { next.addEventListener('click', function () { go('[data-lesson-next]'); }); }
-
-    var restart = document.querySelector('[data-lesson-restart]');
-    if (restart) {
-      restart.addEventListener('click', function () {
-        /* «من الأول» يعني الصفر فعلًا: الموضع المحفوظ يُصفَّر مع الانتقال إلى
-           الصفحة الأولى، فلا تعود العودة التالية إلى آخر صفحة. */
-        try { window.localStorage.setItem(STORE_PREFIX + here + ':page', '1'); }
-        catch (err) { /* بلا تخزين */ }
-        var target = window.location.pathname + window.location.search + '#page-1';
-        if (window.location.hash === '#page-1') {
-          try { window.location.reload(); } catch (err2) { window.location.href = target; }
-        } else {
-          window.location.href = target;
-        }
-      });
-    }
-
-    /* فعل واحد لكل غرض: زر «الدروس» في التذييل مكرّر لكارت النهاية على بعد
-       بكسلات، فيُخفى حين يكون الكارت على الشاشة ويعود حين يغيب. */
-    var card = document.querySelector('[data-lesson-next-card]');
-    var footAll = document.querySelector('.lesson-nav-home');
-    if (card && footAll) {
-      if ('IntersectionObserver' in window) {
-        var io = new window.IntersectionObserver(function (entries) {
-          footAll.hidden = entries[0].isIntersecting;
-        }, { root: null, threshold: 0.01 });
-        io.observe(card);
-      } else {
-        footAll.hidden = true;
-      }
-    }
 
     paintSwitch();
     paintStates();

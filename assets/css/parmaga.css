@@ -1214,6 +1214,13 @@ summary:focus-visible {
     grid-column: 3;
   }
 
+  /* بلا كارت نهاية ولا صف تنقّل، الفراغ الذي كانا يشغلانه يصير صفحة بيضاء
+     طويلة بعد آخر صفحة، كأن الدرس لم يكتمل. حشوة الجسم وحدها تكفي شريط
+     التشغيل، فتُرفع حشوة main السفلية في القراءة وحدها. */
+  .page-lesson:not([data-viewer-stage="on"]) main {
+    padding-bottom: var(--pg-space-0);
+  }
+
   /* Extra scroll room while the existing fixed viewer panel is open. */
   .page-lesson main:has(.lesson-viewer-controls[data-panel-open]:not([hidden])) .lesson-foot {
     padding-block-end: 60vh;
