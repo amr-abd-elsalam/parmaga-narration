@@ -1284,21 +1284,6 @@ summary:focus-visible {
   max-inline-size: none;
   margin-inline: 0;
 }
-.page-lesson .lesson-zoom-hint {
-  /* ثابت فوق الشريط: يظل مرئيًا أيًّا كان موضع التمرير أو التكبير. */
-  position: fixed;
-  inset-block-end: 120px;
-  inset-inline: 0;
-  margin: 0 auto;
-  inline-size: max-content;
-  max-inline-size: calc(100% - 24px);
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: rgba(27, 42, 74, .88);
-  color: #fff;
-  font: 700 13px/1.4 var(--pg-font, Arial, Tahoma, sans-serif);
-  pointer-events: none;
-}
 /* مساحة تمرير أسفل الصفحة في وضع العرض، فتستطيع آخر أسطر الصفحة أن تصعد
    فوق الشريط بدل أن يقف التمرير عند آخر المستند. */
 .page-lesson[data-viewer-stage="on"] .lesson-stage { margin-block-end: 55vh; }

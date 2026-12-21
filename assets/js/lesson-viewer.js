@@ -3168,8 +3168,6 @@
   /* ---------- تكبير الصفحة: نقرة مزدوجة على الصفحة نفسها ----------
      التكبير يوسّع الصفحة داخل غلافها (لا transform)، فمحاور SVG وقلمها
      تتغيّر معها معًا وتبقى إحداثيات القلم صحيحة بلا أي حساب إضافي. */
-  var ZOOM_KEY = 'pg-viewer-zoom-hint';
-  var zoomHintDismissed = false;
   var lastTapAt = 0;
   var lastTapX = 0;
   var lastTapY = 0;
@@ -3192,7 +3190,6 @@
     } else if (!on) {
       try { el.zoomWrap.scrollLeft = 0; } catch (err) { reportSoft(err); }
     }
-    hideZoomHint(true);
   }
 
   function toggleZoom(originX) {
@@ -3216,7 +3213,6 @@
       return;
     }
     tapStart = null;
-    hideZoomHint(false);
     var near = Math.abs(x - lastTapX) < 32 && Math.abs(y - lastTapY) < 32;
     if (now - lastTapAt < 320 && near) {
       lastTapAt = 0;
@@ -3224,28 +3220,6 @@
       return;
     }
     lastTapAt = now; lastTapX = x; lastTapY = y;
-  }
-
-  /* تلميح مرة واحدة على شاشة لمس: فوق الصفحة لا داخل اللوحة، وخارج ترتيب
-     Tab لأنه نص ساكن بلا تركيز. */
-  function zoomHintUsed() {
-    try { return window.localStorage && window.localStorage.getItem(ZOOM_KEY) === '1'; }
-    catch (err) { return true; }
-  }
-
-  function hideZoomHint(remember) {
-    zoomHintDismissed = true;
-    if (!el.zoomHint) { return; }
-    el.zoomHint.hidden = true;
-    if (remember) {
-      try { window.localStorage.setItem(ZOOM_KEY, '1'); } catch (err) { reportSoft(err); }
-    }
-  }
-
-  function showZoomHint() {
-    if (!el.zoomHint || zoomHintDismissed || zoomHintUsed() || isZoomed()) { return; }
-    if (window.matchMedia && !window.matchMedia('(hover: none) and (pointer: coarse)').matches) { return; }
-    el.zoomHint.hidden = false;
   }
 
   function landOnSheet() {
@@ -3543,7 +3517,6 @@
       applyViewMode();
       paintProgress();
       landOnSheet();
-      showZoomHint();
 
       var plan;
       try {
@@ -4316,13 +4289,6 @@
       zoomWrap.appendChild(stage);
       el.zoomWrap = zoomWrap;
       el.stage = stage;
-
-      var zoomHint = document.createElement('p');
-      zoomHint.className = 'lesson-zoom-hint';
-      zoomHint.hidden = true;
-      zoomHint.textContent = 'اضغط مرتين للتكبير';
-      zoomWrap.appendChild(zoomHint);
-      el.zoomHint = zoomHint;
 
       var notice = document.createElement('p');
       notice.className = 'lesson-notice';
