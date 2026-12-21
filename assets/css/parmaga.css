@@ -2649,7 +2649,14 @@ button.action-link { font: inherit; cursor: pointer; }
 
 .page-lesson .pg-top__ring {
   position: absolute;
-  inset: 0;
+  /* SVG عنصر مستبدل: المقاس المكتوب في وسمه (52×52) يغلب inset:0، فيبقى
+     مربعًا 52px داخل حشوة 50px ويُثبَّت على أعلى/يمين في RTL — فتنزاح
+     الحلقة 1px يسارًا و1px لأسفل، وتلتصق بحدّ القرص من أسفل ويسار بينما
+     تترك 2.5px من أعلى ويمين. المقاس صريح هنا (48px داخل 50px) فتبقى
+     متحدة المركز، والفجوة بين الحلقة وحدّ القرص 3.4px من كل جهة. */
+  inset: 1px;
+  inline-size: calc(100% - 2px);
+  block-size: calc(100% - 2px);
   transform: rotate(-90deg);
   pointer-events: none;
 }
