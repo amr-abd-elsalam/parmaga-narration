@@ -64,9 +64,16 @@
     paintStates();
     if (typeof dialog.showModal === 'function') { dialog.showModal(); }
     else { dialog.setAttribute('open', 'open'); }
-    if (trigger) { trigger.setAttribute('aria-expanded', 'true'); }
+    setExpanded(true);
     var first = dialog.querySelector('[aria-current="page"] a[href]') || dialog.querySelector('a[href]');
     if (first) { try { first.focus(); } catch (err) { /* بلا تركيز */ } }
+  }
+
+  function setExpanded(on) {
+    var all = document.querySelectorAll('[data-lesson-picker]');
+    for (var i = 0; i < all.length; i += 1) {
+      all[i].setAttribute('aria-expanded', on ? 'true' : 'false');
+    }
   }
 
   function closePicker() {
@@ -106,11 +113,32 @@
     var meta = document.querySelector('[data-lesson-meta]');
     var current = index >= 0 ? items[index] : null;
     if (code) { code.textContent = current ? ('الدرس ' + current.code) : 'الدروس'; }
+    /* الصيغة واحدة دائمًا: «درس N من M · X صفحة»، حتى مع درس واحد، فيفرّق
+       الطالب بين واحد من واحد وواحد من أربعين. */
     if (meta) {
       if (!current) { meta.textContent = items.length + ' دروس'; }
-      else if (items.length <= 1) { meta.textContent = (current.pages ? current.pages + ' صفحة' : 'درس واحد'); }
-      else { meta.textContent = 'درس ' + (index + 1) + ' من ' + items.length + (current.pages ? ' · ' + current.pages + ' صفحة' : ''); }
+      else {
+        var of = 'درس ' + (index + 1) + ' من ' + items.length;
+        meta.textContent = current.pages ? (of + ' · ' + current.pages + ' صفحة') : of;
+      }
     }
+    var openBtn = document.querySelector('[data-lesson-switch] [data-lesson-picker]');
+    if (openBtn) {
+      openBtn.setAttribute('aria-label', current
+        ? ('الدروس: الدرس ' + current.code + ' — ' + current.title)
+        : 'الدروس');
+    }
+    /* درس واحد: لا سهمان لا يفعلان شيئًا، بل سطر يقول الحال، ونفس السطر في
+       اللوحة. */
+    var single = (items.length <= 1);
+    var note = document.querySelector('[data-lesson-single-note]');
+    if (note) { note.hidden = !single; }
+    var sheetNote = document.querySelector('[data-lesson-single-sheet]');
+    if (sheetNote) { sheetNote.hidden = !single; }
+    var prevBtn = document.querySelector('[data-lesson-prev]');
+    var nextBtn = document.querySelector('[data-lesson-next]');
+    if (prevBtn) { prevBtn.hidden = single; }
+    if (nextBtn) { nextBtn.hidden = single; }
     var prev = index > 0 ? items[index - 1] : null;
     var next = (index >= 0 && index < items.length - 1) ? items[index + 1] : null;
     setStep('[data-lesson-prev]', prev);
@@ -169,9 +197,18 @@
     if (dialog) {
       /* النقر خارج اللوحة يغلقها: الهدف في هذه الحالة هو عنصر الـdialog نفسه. */
       dialog.addEventListener('click', function (evt) { if (evt.target === dialog) { closePicker(); } });
-      dialog.addEventListener('close', function () {
-        var opened = document.querySelectorAll('[data-lesson-picker][aria-expanded="true"]');
-        for (var k = 0; k < opened.length; k += 1) { opened[k].setAttribute('aria-expanded', 'false'); }
+      dialog.addEventListener('close', function () { setExpanded(false); });
+    }
+    var links = document.querySelectorAll('[data-lesson-list] a[href]');
+    for (var li = 0; li < links.length; li += 1) {
+      if (links[li].getAttribute('data-lesson-wired') === '1') { continue; }
+      links[li].setAttribute('data-lesson-wired', '1');
+      links[li].addEventListener('click', function (evt) {
+        var item = evt.currentTarget.closest('[data-lesson-id]');
+        if (item && item.getAttribute('data-lesson-id') === here) {
+          evt.preventDefault();
+          closePicker();
+        }
       });
     }
     var prev = document.querySelector('[data-lesson-prev]');

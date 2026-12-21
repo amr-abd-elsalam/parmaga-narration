@@ -2389,7 +2389,7 @@ summary:focus-visible {
 /* على 320x640 الشريط 49px أي 7.7% من الشاشة، فيبقى دون الثمانية في المئة
    مع صف واحد وأزرار 44. */
 @media screen and (max-width: 359px) {
-  .page-lesson { --pg-strip-pad: 2px; }
+  .page-lesson { --pg-strip-pad: 0px; }
 }
 
 @media screen {
@@ -2557,3 +2557,48 @@ button.action-link { font: inherit; cursor: pointer; }
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+
+/* الشريط: سطران داخل زر واحد — ماذا يفتح، ثم موضع الدرس. والقشدة وحدها لم
+   تكن تلميحًا كافيًا، فصار الاسم مكتوبًا. */
+.lesson-switch-open {
+  display: grid;
+  align-content: center;
+  gap: 1px;
+}
+
+.lesson-switch-line {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-inline-size: 0;
+}
+
+.lesson-switch-sep { color: var(--pg-slate-600); }
+
+.lesson-switch-open-label {
+  color: var(--pg-navy-700);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lesson-switch-meta {
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+/* درس واحد: لا سهمين معطّلين بلا سبب، بل سطر يقول الحال. */
+.lesson-switch-note {
+  display: flex;
+  align-items: center;
+  margin: var(--pg-space-0);
+  padding-inline: var(--pg-space-1);
+  color: var(--pg-slate-600);
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.lesson-switch-note[hidden] { display: none !important; }
+
+.lesson-picker-empty { color: var(--pg-slate-600); }
+.lesson-picker-empty[hidden] { display: none !important; }
