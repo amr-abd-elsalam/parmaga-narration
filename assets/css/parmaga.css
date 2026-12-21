@@ -2371,7 +2371,44 @@ summary:focus-visible {
   max-inline-size: 560px;
   margin-inline: auto;
   direction: rtl;
-  margin-block: var(--pg-space-2) var(--pg-space-5);
+  margin-block: var(--pg-space-0) var(--pg-space-5);
+}
+
+/* الشريط يلتصق بأعلى الشاشة أثناء القراءة: درس من 49 صفحة يعني آلاف
+   البكسلات بين الطالب وبين أي تنقّل، والالتصاق يضع «الدروس» على بعد لمسة
+   واحدة في أي موضع. الطبقة 20 أدنى من أدوات العارض (30) والشريط السفلي
+   (40)، والحشوة الرأسية تحمل المسافة بدل الهامش حتى لا يظهر شريط من المحتوى
+   يمرّ فوق حافة الشريط. وفي وضع العرض يختفي كما كان. */
+/* ارتفاع الشريط متغير واحد: الحشوة + هدف لمس 44 + حد. يستخدمه الشريط نفسه
+   ويستخدمه scroll-margin للصفحات، فلا تختفي بداية صفحة تحت الشريط. */
+.page-lesson {
+  --pg-strip-pad: var(--pg-space-2);
+  --pg-strip-h: calc(var(--pg-touch-target) + (2 * var(--pg-strip-pad)) + var(--pg-border-width));
+}
+
+/* على 320x640 الشريط 49px أي 7.7% من الشاشة، فيبقى دون الثمانية في المئة
+   مع صف واحد وأزرار 44. */
+@media screen and (max-width: 359px) {
+  .page-lesson { --pg-strip-pad: 2px; }
+}
+
+@media screen {
+  .lesson-switch {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 20;
+    padding-block: var(--pg-strip-pad);
+    background: var(--pg-paper);
+    border-block-end: var(--pg-border-width) solid var(--pg-rule);
+    box-shadow: 0 6px 12px rgb(60 40 20 / 8%);
+  }
+
+  /* كل ما يمرّر صفحة إلى الأعلى يترك حدّها العلوي تحت الشريط لا خلفه: تحميل
+     #page-N، والعودة إلى موضع محفوظ، وتنقّل التاريخ. وفي وضع العرض يختفي
+     الشريط فلا هامش. */
+  .page-lesson:not([data-viewer-stage="on"]) .lesson-page {
+    scroll-margin-block-start: calc(var(--pg-strip-h) + 4px);
+  }
 }
 
 .lesson-switch-step,
