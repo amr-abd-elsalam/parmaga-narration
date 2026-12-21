@@ -1163,40 +1163,6 @@ summary:focus-visible {
   cursor: pointer;
 }
 
-/* مفتاح واحد للدرس كله: صفّ لكل صفحة كان 49 صفًا، والمفتاح يُظهر النصوص كلها
-   أو يطويها كلها ويحفظ الاختيار. */
-.lesson-transcripts-row {
-  margin: var(--pg-space-0) var(--pg-space-0) var(--pg-space-6);
-}
-
-.lesson-transcripts-toggle {
-  min-height: var(--pg-touch-target);
-  padding: var(--pg-space-2) var(--pg-space-4);
-  border: var(--pg-border-width) solid var(--pg-navy-700);
-  border-radius: var(--pg-radius-control);
-  background-color: var(--pg-paper);
-  color: var(--pg-navy-700);
-  font: inherit;
-  cursor: pointer;
-}
-
-.lesson-transcripts-toggle[aria-pressed="true"] {
-  background-color: var(--pg-navy-700);
-  color: var(--pg-paper);
-}
-
-/* النص ظاهر افتراضيًا: الصفحة تعرض نصها تحت صورتها بلا ضغط، والمفتاح يطفئه
-   لكل الدرس ولمن لا يريده. السمة تحمل الاختيار صراحة، فحالة «مطفي» وحدها تُخفي. */
-.page-lesson[data-transcripts="off"] .lesson-transcript {
-  display: none;
-}
-
-.transcript-title {
-  margin: var(--pg-space-0);
-  padding: var(--pg-space-3) var(--pg-space-4) var(--pg-space-2);
-  color: var(--pg-slate-600);
-}
-
 .transcript-body {
   padding: var(--pg-space-0) var(--pg-space-4) var(--pg-space-4);
 }
@@ -1275,12 +1241,9 @@ summary:focus-visible {
    السمة يضعها العارض وحده عند تركيب المسرح، ورفعها يعيد الترويسة كما كانت. */
 .page-lesson[data-viewer-stage="on"] .lesson-head { display: none; }
 
-/* وضع العرض: الطالب يشاهد لا يقرأ، فلا نص صفحة تحت المسرح ولا مفتاح له. */
-.page-lesson[data-viewer-stage="on"] .lesson-transcript,
-.page-lesson[data-viewer-stage="on"] .lesson-transcripts-row { display: none; }
-
 /* وليس تحته كارت نهاية الدرس ولا تذييل التنقل: في وضع العرض تُعرض الصفحة الحالية
-   وحدها، فما يأتي بعدها في القائمة كان يظهر تحت الصفحة 1 كأن الدرس انتهى. */
+   وحدها، فما يأتي بعدها في القائمة كان يظهر تحت الصفحة 1 كأن الدرس انتهى.
+   نص الصفحة يبقى كما هو: الدرس لا يُخفي نصه في أي وضع. */
 .page-lesson[data-viewer-stage="on"] .lesson-next,
 .page-lesson[data-viewer-stage="on"] .lesson-foot { display: none; }
 
@@ -1853,7 +1816,6 @@ summary:focus-visible {
   .page-lesson .lesson-foot,
   .page-lesson .lesson-switch,
   .page-lesson .lesson-next,
-  .page-lesson .lesson-transcripts-row,
   .page-lesson .lesson-transcript {
     display: none;
   }
